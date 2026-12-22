@@ -31,3 +31,9 @@
 .quick-searches button:hover,.quick-searches button:focus-visible{border-color:#a7d5ff;color:white}
 .case-sources a{overflow-wrap:anywhere}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v1.5: symptom-aware search guidance */
+.search-insights{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;font-size:12px;color:#99bad8;margin:-7px 0 13px}
+.search-insights button{color:#a8dcff;background:#17293e;border:1px solid #416887;border-radius:7px;padding:3px 8px;font-size:12px}
+.case mark{background:#385d7d;color:#f2f9ff;border-radius:3px;padding:0 1px}
+@media(max-width:520px){.search-insights{margin:3px 0 14px}.nav button{min-height:52px}.hero-actions{gap:8px}}

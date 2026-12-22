@@ -42,3 +42,10 @@
 - Added one-tap common problem searches and 4-way dashboard stats to clearly separate local UCity case records from general advice.
 - Linked appropriate general questions to the existing interactive training labs; 11 labs unchanged.
 - Reviewed the new cases for duplicate IDs, missing steps, categories and non-HTTPS outbound links.
+
+## v1.5 — December 22, 2026
+
+- Build Sunday interactive practice environment, library-first / MultiTracks fallback song search, reorderable simulated service flow.
+- 23 additional ProPresenter and OBS troubleshooting guides, step-by-step manufacturer links.
+- Offline typo-tolerant symptom ranking in knowledge base and reference search; related-issue suggestions.
+- GitHub Actions structural and synonym-search regression tests.

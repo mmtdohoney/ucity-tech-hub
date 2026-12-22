@@ -113,3 +113,13 @@ When documenting another device, require a visible model label before adding mod
 - The **Guides & videos** page now has **43 curated resources**. Additional reference links are shown directly inside applicable articles.
 - Homepage offers common-search shortcuts and a separate **General references** filter. Some new issues link to an existing safe interactive simulator when one is relevant.
 - See [docs/COMMON_ISSUES.md](docs/COMMON_ISSUES.md) for the full new topic index and all source links.
+
+
+## v1.5 — Sunday service builder and smarter troubleshooting search
+
+- Added an independent **Build Sunday** training page: editable running order (announcement loop, countdown, worship, announcements, community break, sermon, closing worship and benediction), sample-library search, MultiTracks import *simulation*, add/remove/reorder items, checklist and local save/copy. Sample songs do not sync with UCity's actual MultiTracks or ProPresenter accounts.
+- The recommended real-world workflow is **search existing prepared ProPresenter Libraries first** (⌘ F → Libraries → choose/drag into the Sunday Playlist). Then use the **MultiTracks** Quick Search source to import a song only when absent. MultiTracks permissions/lyric import depend on the church's connected account.
+- Added **23 in-depth general help references** (13 ProPresenter, 10 OBS/YouTube) with official documentation and safe step-by-step checks. New total: **86 help articles** (13 real UCity incidents + 73 general references).
+- Main Knowledge Base and Guides & Videos searches now rank symptoms, related terms and common typos instead of relying on exact JSON substring matching. Troubleshooting search uses a lightweight offline keyword/synonym ranker, not AI or an external API.
+- Simulators remain isolated from actual production equipment. All user-entered practice playlist details stay in that device's browser local storage.
+- Training material: [Sunday service and OBS reference index](docs/SERVICE_AND_OBS_GUIDES.md).
