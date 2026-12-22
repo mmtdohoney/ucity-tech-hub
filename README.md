@@ -43,25 +43,32 @@ See [`docs/TRAINING_LABS.md`](docs/TRAINING_LABS.md) for design notes, test requ
 
 ## Current release and QA
 
-Version **1.2** adds a ProPresenter Looks training scenario and safe-by-default Cloudflare Pages builds, with a private-hosting launch guide. All 11 successful paths, representative incorrect actions, Reset functionality, and 390px/320px responsive layouts passed automated headless browser tests. The test runner is in [`tests/smoke.py`](tests/smoke.py).
+Version **1.3** keeps all 11 practice labs and adds a straightforward, public, read-only GitHub Pages launch path plus an automated credential-pattern scan. The private Cloudflare/Access instructions remain available as an optional alternative. All 11 successful paths, representative incorrect actions, Reset functionality, and 390px/320px responsive layouts passed automated headless browser tests. The test runner is in [`tests/smoke.py`](tests/smoke.py).
 
 See [`CHANGELOG.md`](CHANGELOG.md) for release history and [`docs/ROADMAP.md`](docs/ROADMAP.md) for upcoming experiments.
 
 ## Important limits
 
-- The code is published to the **private** [GitHub repository](https://github.com/mmtdohoney/ucity-tech-hub). The volunteer website is **not hosted online** yet; see [private hosting guide](docs/PRIVATE_HOSTING.md).
+- Source code is maintained in the [GitHub repository](https://github.com/mmtdohoney/ucity-tech-hub). **A public website is not live until GitHub Pages is enabled by a repository administrator.** Start with the [public launch instructions](docs/PUBLISH_GITHUB_PAGES.md).
 - Notes, bookmarks, and checklist ticks are stored **only in that browser's localStorage**. They do not sync to GitHub, the Google Doc, or other volunteers.
 - The report tool generates copyable text but does **not** automatically submit a GitHub issue.
-- Photos, equipment layouts, and troubleshooting details can be sensitive to a church. **Do not publish this unreviewed to a public repository or public Pages site.** Use a private team repository or a site with real access control for internal material.
-- A private GitHub repository alone does **not** necessarily make a GitHub Pages site private. Site access controls need to be evaluated before publishing.
+- UCity's operator has approved a publicly viewable training website. **Do not upload passwords, wireless/network admin credentials, livestream stream keys, private URLs with tokens, account recovery information, or staff personal data.**
+- Visitors to the public site can view and use simulations; they **cannot edit GitHub files or control the real equipment** unless separately granted privileged access. Simulator state lives entirely in their browser.
+- The repository includes a heuristic credential scanner (`python tests/public_content_check.py`). It catches common secret formats but cannot replace human review.
 
-## Next deployment steps
+## Publish the website (recommended: GitHub Pages)
 
-1. Create a Cloudflare Pages project from the existing private GitHub repository using the instructions in [docs/PRIVATE_HOSTING.md](docs/PRIVATE_HOSTING.md). The default build publishes **only a safe holding page**.
-2. Secure **production and preview** URLs with Cloudflare Access; test sign-in and incognito denial before enabling full content.
-3. Set the build variable `UCITY_SITE_RELEASE=full` and redeploy after access protection is verified.
-4. Test mobile layouts, images, all practice labs, and links behind authentication.
-5. For shared report submissions, add GitHub Issues, PR review, and a secure back end or a vetted workflow; this static version is not multi-user.
+See **[Publish UCity Tech Hub](docs/PUBLISH_GITHUB_PAGES.md)** for the exact two GitHub settings to change.
+
+1. Open **Repository Settings → Pages**. If GitHub permits Pages with your current private repository plan, keep the code private and publish the website normally.
+2. If Pages is unavailable for a private repo, change the repository visibility to **Public** in **Settings → General → Danger Zone → Change repository visibility**. Review the photos and text first; there are no known credentials in the current text files.
+3. In **Settings → Pages**, select **Deploy from a branch**, branch **main**, folder **/(root)**, then **Save**.
+4. Verify the real site and all labs at `https://mmtdohoney.github.io/ucity-tech-hub/`. That address is **an expected URL, not a claim the site is live**.
+5. GitHub hosts the website read-only to visitors; only users with GitHub write privileges can change its files. Every new commit to `main` updates the published site.
+
+**Alternative:** Cloudflare Pages from a private repository is also supported; see [optional access-controlled instructions](docs/PRIVATE_HOSTING.md). Cloudflare's legacy deployment build intentionally defaults to a holding page.
+
+Local QA: `python tests/structure_check.py`, `python tests/public_content_check.py`, and browser tests in `tests/smoke.py` where Playwright/Chromium is available.
 
 ## Add and update an article
 

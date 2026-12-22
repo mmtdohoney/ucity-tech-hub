@@ -17,3 +17,5 @@ jobs:
           python-version: '3.12'
       - name: Check static site, simulation wiring and secure build
         run: python tests/structure_check.py
+      - name: Look for accidentally committed credential patterns
+        run: python tests/public_content_check.py

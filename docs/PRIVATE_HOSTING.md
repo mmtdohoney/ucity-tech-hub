@@ -1,4 +1,6 @@
-# UCity Tech Hub — private hosting launch checklist
+# UCity Tech Hub — OPTIONAL private hosting launch checklist
+
+> Public read-only GitHub Pages is now the recommended low-friction route. See [the public publishing guide](PUBLISH_GITHUB_PAGES.md). This Cloudflare setup is only needed if UCity later wants a login-protected website.
 
 **Status: GitHub code is private; the website is NOT live yet.**
 

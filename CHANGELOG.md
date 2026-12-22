@@ -20,3 +20,11 @@
 - Added safe-by-default Cloudflare Pages build: placeholder-only until Access production and preview policies are verified and `UCITY_SITE_RELEASE=full` is explicitly enabled.
 - Added `docs/PRIVATE_HOSTING.md` with Cloudflare Access deployment steps and verification checklist.
 - Added GitHub Actions validation and standard-library static site structure tests.
+
+## v1.3 — December 22, 2026
+
+- Adopted a public, read-only GitHub Pages deployment path with explicit opt-in by the repository administrator. No Cloudflare account required.
+- Added `.nojekyll` to support direct branch hosting of the current static site.
+- Added `docs/PUBLISH_GITHUB_PAGES.md` with phone-friendly setup, repository visibility caveats, expected URL and smoke checks.
+- Added a heuristic public content/credential scan and hooked it into GitHub Actions validation.
+- Retained optional Cloudflare Access/private hosting documentation and its holding-page build for anyone who prefers it.

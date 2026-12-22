@@ -22,13 +22,14 @@
 - Every training diagnosis must distinguish planted simulation causes from confirmed UCity equipment repairs.
 - Automated smoke tests for every successful completion path plus critical wrong paths; 320px mobile support.
 
-### Next: private launch and improved simulator realism
+### Next: public launch and improved simulator realism
 
 - [x] Publish source and photos to private GitHub.
 - [x] Safe holding page for first Cloudflare Pages deployment.
 - [x] Separate ProPresenter projector and Lower Thirds Looks simulator.
-- [ ] Connect Cloudflare account to GitHub and deploy holding page.
-- [ ] Protect both production and preview deployments with Access policies and test without login.
-- [ ] Turn on full training deployment and share to approved UCity volunteers.
+- [x] Prepare GitHub Pages launch instructions and a public credential-pattern scan.
+- [ ] Repository administrator: enable GitHub Pages for main / (root); change repo visibility to Public only if required by account plan.
+- [ ] Verify the public URL, each interactive training lab, and all photographs on mobile.
+- [ ] Share the read-only website with UCity volunteers.
 - [ ] Add actual console screenshots with permission and mark interactive controls clearly simulated.
 - [ ] Add more structured ProPresenter Groups/Arrangements/Reflow exercises and service lighting GO/Release practice.
