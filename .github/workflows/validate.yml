@@ -21,5 +21,7 @@ jobs:
         run: python tests/common_library_check.py
       - name: Verify service builder and symptom search
         run: python tests/builder_check.py
+      - name: Verify search-first homepage wiring
+        run: python tests/home_structure_check.py
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py

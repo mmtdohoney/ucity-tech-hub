@@ -1,0 +1,22 @@
+"""GitHub Actions: search-first homepage stays wired to the existing help system."""
+from pathlib import Path
+import re
+root=Path(__file__).resolve().parents[1]
+html=(root/'index.html').read_text(encoding='utf-8')
+app=(root/'assets/app.js').read_text(encoding='utf-8')
+js=(root/'assets/home.js').read_text(encoding='utf-8')
+css=(root/'assets/home.css').read_text(encoding='utf-8')
+assert 'id="home-page"' in html and 'id="library-page" class="hidden"' in html
+assert 'id="home-search-form"' in html and 'id="home-search-results"' in html
+assert html.count('data-home-category=') == 4
+assert html.count('data-home-page=') >= 6
+assert 'id="mobile-menu-button"' in html
+assert 'class="mobile-menu-button"' in html
+assert 'const pages=[\'home\',\'library\'' in app
+assert 'window.UCITY_OPEN_CASE' in app
+assert 'window.UCITY_SMART_SEARCH' in js
+assert 'dispatchEvent(new Event(\'input\'' in js
+assert '.home-topic-grid' in css and 'grid-template-columns:minmax(0,1fr)' in css
+assert re.search(r'assets/home\.css',html) and re.search(r'assets/home\.js',html)
+assert html.index('assets/app.js') < html.index('assets/home.js')
+print('PASS: home search, categories, learning tools, navigation, search integration, and mobile layout wiring')

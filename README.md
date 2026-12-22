@@ -123,3 +123,13 @@ When documenting another device, require a visible model label before adding mod
 - Main Knowledge Base and Guides & Videos searches now rank symptoms, related terms and common typos instead of relying on exact JSON substring matching. Troubleshooting search uses a lightweight offline keyword/synonym ranker, not AI or an external API.
 - Simulators remain isolated from actual production equipment. All user-entered practice playlist details stay in that device's browser local storage.
 - Training material: [Sunday service and OBS reference index](docs/SERVICE_AND_OBS_GUIDES.md).
+
+
+## v1.6 — Search-first volunteer homepage
+
+- The site now opens on a new, friendly **Home** screen instead of a long wall of technical cases. A large search box suggests relevant existing guides as you type; choosing a suggestion opens the specific issue, while pressing **Find help** takes the query to the full ranked Knowledge Base.
+- Four large topic cards: **ProPresenter, Sound & microphones, Video & livestream, Lighting**. They open the existing Knowledge Base with the correct category filter already selected.
+- Six immediate tools: **Build Sunday, Practice labs, Before service, Equipment, Guides & videos, All help articles**. Separate **Log a problem** action. No content was removed or replaced.
+- Mobile navigation is now a compact, accessible **Menu** rather than a wall of small icons. Refreshed homepage uses readable light backgrounds, warm accent colors, strong contrast, and responsive cards; detailed production pages keep their familiar dark visual style.
+- The homepage uses the existing local offline search index; no server-side AI, account sign-in, or connection to real church equipment is introduced.
+- Inspired by search-and-category patterns from [Apple Support](https://support.apple.com/), [iFixit](https://www.ifixit.com/), and [Renewed Vision Support](https://support.renewedvision.com/hc/en-us). See [docs/HOME_DESIGN.md](docs/HOME_DESIGN.md) for design notes.

@@ -49,3 +49,11 @@
 - 23 additional ProPresenter and OBS troubleshooting guides, step-by-step manufacturer links.
 - Offline typo-tolerant symptom ranking in knowledge base and reference search; related-issue suggestions.
 - GitHub Actions structural and synonym-search regression tests.
+
+## v1.6 — December 22, 2026
+
+- Added search-first, friendly UCity Tech landing page with category cards and contextual search suggestions.
+- Added separate Home navigation entry and mobile menu; existing Knowledge Base, 86 articles, 11 labs, Sunday builder, and equipment references preserved.
+- Warm and inviting light home page with four color-coded technical categories, six task shortcuts, and report-issue entry.
+- Browser-tested search suggestions, direct article navigation, category filters, menu behavior, and phone-width overflow at 320px and 390px.
+- Added automated homepage structure checks in GitHub Actions.
