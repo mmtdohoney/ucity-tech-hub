@@ -104,3 +104,12 @@ Future work should establish one source of truth and automate publication/sync r
 Click **Guides & videos** in the Tech Hub or **Browse references** on any equipment card. Resources are external original manufacturer sources; no copyrighted manuals or press images have been redistributed in the starter. UCity photos in the inventory were supplied by the operator.
 
 When documenting another device, require a visible model label before adding model-specific firmware, reset or lamp instructions. Original reference materials can change, so recheck manufacturer pages before major updates.
+
+
+## v1.4 — expanded common troubleshooting library
+
+- The searchable Knowledge Base now contains **63 total articles**: **13 real UCity incident records** (confirmed fixes, workarounds and open cases) plus **50 general reference guides** based on common production problems. General guides carry a separate **Reference** status and should NOT be represented as locally verified repairs.
+- New cases span **Audio (16), Video / OBS / YouTube (12), Lighting / Hog / AXION (8), and ProPresenter (14)**. Each includes symptoms, plausible causes, safe first checks, a caution and links to manufacturer or support resources.
+- The **Guides & videos** page now has **43 curated resources**. Additional reference links are shown directly inside applicable articles.
+- Homepage offers common-search shortcuts and a separate **General references** filter. Some new issues link to an existing safe interactive simulator when one is relevant.
+- See [docs/COMMON_ISSUES.md](docs/COMMON_ISSUES.md) for the full new topic index and all source links.

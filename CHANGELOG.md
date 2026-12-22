@@ -34,3 +34,11 @@
 - Improved small-screen navigation with visible names beneath all six navigation icons, addressing feedback from a real phone screenshot of the deployed UCity GitHub Pages site.
 - Added a prominent Practice labs button on the Knowledge Base home screen, using the existing on-page navigation system.
 - Kept the full website static and entirely separate from any production device controls.
+
+## v1.4 — December 22, 2026
+
+- Added 50 manufacturer-informed general reference articles, all tagged Reference rather than Confirmed.
+- Added 17 distinct reference links to existing 26-item library (43 total), plus per-article direct official/manual links and source attribution.
+- Added one-tap common problem searches and 4-way dashboard stats to clearly separate local UCity case records from general advice.
+- Linked appropriate general questions to the existing interactive training labs; 11 labs unchanged.
+- Reviewed the new cases for duplicate IDs, missing steps, categories and non-HTTPS outbound links.
