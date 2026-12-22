@@ -145,3 +145,11 @@ When documenting another device, require a visible model label before adding mod
 - The Knowledge Base now shows 12 articles at a time with **Show more guides**, avoiding a massive initial scroll while preserving full-text search across every record.
 - Reference patterns came from [Linear](https://linear.app/now/how-we-redesigned-the-linear-ui), [Notion](https://www.notion.com/help/navigate-with-the-sidebar), and [Apple's Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/design-principles); implementation and visual identity are UCity-specific.
 - See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for shared tokens, accessibility guidance, and design notes.
+
+
+## v1.8 — real UCity branding and one-tap home navigation
+
+- Replaced the temporary letter-'U' brand mark with UCity Church's user-provided circular black-and-white script logo, displayed beside the **Tech Hub** name.
+- The logo and name now form a proper keyboard-accessible **Home** button everywhere in the website. Tapping it returns to the landing page and dismisses the mobile menu.
+- Added the supplied mark as the website favicon and mobile home-screen icon, using size-optimized copies without recoloring or redesigning the artwork.
+- Added regression checks for branding assets, accessible home navigation, and lightweight compatible image formats.

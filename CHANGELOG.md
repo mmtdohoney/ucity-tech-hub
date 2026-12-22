@@ -66,3 +66,9 @@
 - Replaced home card emojis with simple consistent inline SVG icons.
 - Added progressive browsing (12 guides, then Show more) rather than rendering all 86 articles immediately.
 - Added design system documentation and automated theme/browsing checks.
+
+## v1.8 — December 22, 2026
+
+- Use authentic UCity Church supplied mark in the site header, favicon and home-screen shortcut icon.
+- Whole logo + Tech Hub name becomes a Home navigation button across pages, with keyboard focus and mobile menu behavior.
+- Preserve original logo artwork in both site-wide light and dark themes.

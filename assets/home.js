@@ -140,6 +140,7 @@
       menuButton.setAttribute('aria-expanded', String(open));
     });
     side.querySelectorAll('.nav [data-page]').forEach(btn => btn.addEventListener('click', closeMenu));
+    side.querySelector('.brand-home')?.addEventListener('click', closeMenu);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
     document.addEventListener('click', e => { if (!side.contains(e.target)) closeMenu(); });
   }
