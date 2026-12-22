@@ -1,0 +1,13 @@
+# Never commit credentials or temporary data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+.pytest_cache/
+*.log
+*.tmp
