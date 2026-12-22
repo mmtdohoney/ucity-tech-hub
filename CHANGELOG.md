@@ -13,3 +13,10 @@
 
 - Seven browser-only interactive practice labs built from real UCity troubleshooting sessions.
 - Searchable incident guides, device inventory, official references, photos, checklists and local notes.
+
+## v1.2 — December 22, 2026
+
+- Added eleventh interactive lab: **ProPresenter Looks**, independent Projector/Lower Thirds slide themes, media layers, BMD HDMI routing, and preview verification. Includes a safe projector regression scenario.
+- Added safe-by-default Cloudflare Pages build: placeholder-only until Access production and preview policies are verified and `UCITY_SITE_RELEASE=full` is explicitly enabled.
+- Added `docs/PRIVATE_HOSTING.md` with Cloudflare Access deployment steps and verification checklist.
+- Added GitHub Actions validation and standard-library static site structure tests.

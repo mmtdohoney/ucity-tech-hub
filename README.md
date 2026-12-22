@@ -12,12 +12,12 @@ A mobile-friendly, offline-viewable starter for UCity Church worship-production 
 - Pre-service checklist.
 - Local-device bookmarks and personal notes.
 - Copyable incident report for future additions.
-- **Ten interactive practice labs**, accessible from the new Practice labs navigation item and matching real incident articles. Realistic but deliberately simplified video, ProPresenter, audio, lighting and scheduling exercises.
+- **Eleven interactive practice labs**, accessible from the new Practice labs navigation item and matching real incident articles. Realistic but deliberately simplified video, ProPresenter, audio, lighting and scheduling exercises.
 - Per-browser completion markers, progressive hints, reset buttons and safe simulated feedback. No hardware-control endpoints exist.
 
 **Use:** Open `index.html` in a modern web browser. No build tools, accounts, third-party scripts, or hosting required. It also works on any ordinary static web host.
 
-## Interactive training labs (v1.1, December 2026)
+## Interactive training labs (v1.2, December 2026)
 
 Open the **Practice labs** tab in the website. Each exercise begins in a broken or incomplete state. Change virtual controls and watch both the preview and the explanation change. Get a hint, reset, or read the corresponding real UCity incident.
 
@@ -26,6 +26,7 @@ Open the **Practice labs** tab in the website. Each exercise begins in a broken 
 | Lower Thirds | Mirrored BMD HDMI and disconnected ProPresenter output | Extend the display, assign output, keep camera on Program, enable KEY 1. |
 | Pastor camera | HDMI 2 black; successful temporary workaround on HDMI 5 | Check camera LCD, move to alternate input, view in Preview while maintaining a working Program. |
 | ProPresenter song | Groups/Arrangements and changing fonts or copying slides | Label chorus and bridge, enter Edit mode, change typography, copy/paste formatted slide, return to Show. |
+| Separate Lower Thirds Look | Sanctuary lyrics are fine but livestream format is wrong | Choose the Lower Thirds screen, apply the correct Theme and layers, route to BMD HDMI and verify both outputs. |
 | Livestream vocals | Only one vocalist present on stream | Select a **simulated** Stream Aux and adjust a missing vocalist send, without altering house faders. Actual UCity stream routing is unverified. |
 | Vocal dynamics | Gate, compression and makeup gain confusion | Compare a soft phrase and belting, observe gain reduction, change makeup gain and note simulated clipping. This is not an audio processor or preset. |
 | Stage lighting | HedgeHog group/fader confusion and AXION back-wall flicker | Distinguish house from stage lighting, disable the mock flickering fixture and record four imaginary service cues. |
@@ -42,13 +43,13 @@ See [`docs/TRAINING_LABS.md`](docs/TRAINING_LABS.md) for design notes, test requ
 
 ## Current release and QA
 
-Version **1.1** adds three simulations (TV transmitter, pastor microphone, and stream echo) and connects their UCity incident guides to those labs. All 10 successful paths, representative incorrect actions, Reset functionality, and 390px/320px responsive layouts passed automated headless browser tests. The test runner is in [`tests/smoke.py`](tests/smoke.py).
+Version **1.2** adds a ProPresenter Looks training scenario and safe-by-default Cloudflare Pages builds, with a private-hosting launch guide. All 11 successful paths, representative incorrect actions, Reset functionality, and 390px/320px responsive layouts passed automated headless browser tests. The test runner is in [`tests/smoke.py`](tests/smoke.py).
 
 See [`CHANGELOG.md`](CHANGELOG.md) for release history and [`docs/ROADMAP.md`](docs/ROADMAP.md) for upcoming experiments.
 
 ## Important limits
 
-- The GitHub repository is **not yet created or published**. See [GitHub setup](docs/GITHUB_SETUP.md) to create a private repository, grant the connected GitHub app access, and publish the project safely.
+- The code is published to the **private** [GitHub repository](https://github.com/mmtdohoney/ucity-tech-hub). The volunteer website is **not hosted online** yet; see [private hosting guide](docs/PRIVATE_HOSTING.md).
 - Notes, bookmarks, and checklist ticks are stored **only in that browser's localStorage**. They do not sync to GitHub, the Google Doc, or other volunteers.
 - The report tool generates copyable text but does **not** automatically submit a GitHub issue.
 - Photos, equipment layouts, and troubleshooting details can be sensitive to a church. **Do not publish this unreviewed to a public repository or public Pages site.** Use a private team repository or a site with real access control for internal material.
@@ -56,11 +57,11 @@ See [`CHANGELOG.md`](CHANGELOG.md) for release history and [`docs/ROADMAP.md`](d
 
 ## Next deployment steps
 
-1. Create a new **private** GitHub repository named `ucity-tech-hub` in the desired owner account. See [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
-2. Grant the ChatGPT GitHub app access to that repository; then publish the unpacked files (not the ZIP as one file), including the `assets/images` folder.
-3. Decide how your team will authenticate before making internal diagrams/screenshots publicly accessible.
-4. If hosting is enabled, test mobile layouts, images, and all view buttons. Confirm who can actually view the site.
-5. If the team wants shared live submissions and edits, add GitHub Issues, PR review, and a secure back end or a vetted workflow; this static version is not multi-user.
+1. Create a Cloudflare Pages project from the existing private GitHub repository using the instructions in [docs/PRIVATE_HOSTING.md](docs/PRIVATE_HOSTING.md). The default build publishes **only a safe holding page**.
+2. Secure **production and preview** URLs with Cloudflare Access; test sign-in and incognito denial before enabling full content.
+3. Set the build variable `UCITY_SITE_RELEASE=full` and redeploy after access protection is verified.
+4. Test mobile layouts, images, all practice labs, and links behind authentication.
+5. For shared report submissions, add GitHub Issues, PR review, and a secure back end or a vetted workflow; this static version is not multi-user.
 
 ## Add and update an article
 

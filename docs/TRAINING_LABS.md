@@ -58,3 +58,11 @@ A headless Chromium test exercised all ten success paths and checked both 390px 
 ## Publishing and privacy
 
 Do not publish UCity internal pictures or exact booth maps to public GitHub Pages without a review. Private GitHub repos do **not** automatically mean the deployed Pages site is access-restricted. Use authorized secure hosting for internal training if necessary. Browsers save progress locally; multiple volunteers cannot see each other’s progress in this version.
+
+## v1.2 ProPresenter Looks lab
+
+`screen-looks` teaches that Projector and Lower Thirds are independent screen outputs. A student chooses the output to edit, selects its Theme, switches the Slide and Media layers, assigns the physical Lower Thirds output to BMD HDMI, and verifies both previews. Changing projector formatting creates a recoverable danger state. This is a conceptual ProPresenter Looks model, not a pixel-exact UI or live control surface.
+
+## Safe website publishing
+
+See `docs/PRIVATE_HOSTING.md`. Source code may be private on GitHub while a deployment is still publicly reachable. `scripts/build_site.py` defaults to a non-sensitive holding page. The full site is opt-in via `UCITY_SITE_RELEASE=full` **only after** the production and preview URLs are protected by an authentication layer.

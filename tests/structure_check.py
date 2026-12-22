@@ -1,0 +1,31 @@
+"""Standard-library checks that run in GitHub Actions without browser dependencies."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+root=Path(__file__).resolve().parents[1]
+app=(root/'index.html').read_text()
+labs=(root/'assets/labs.js').read_text()
+lab_ids=re.findall(r"\{id:'([^']+)',cat:", labs)
+assert len(lab_ids)==11, (len(lab_ids),lab_ids)
+assert len(set(lab_ids))==len(lab_ids)
+for name in ('data.js','app.js','resources.js','labs.js'):
+    assert f'src="assets/{name}"' in app, name
+for name in ('style.css','labs.css'):
+    assert f'href="assets/{name}"' in app, name
+for img in re.findall(r"pic:'([^']+)'", labs):
+    assert (root/'assets/images'/f'{img}.jpg').is_file(),img
+assert 'screen-looks' in labs and 'renderScreenLooks' in labs
+for name in ('labs.js','app.js','resources.js','data.js'):
+    result=subprocess.run(['node','--check',str(root/'assets'/name)],capture_output=True,text=True)
+    if result.returncode: raise AssertionError(result.stderr)
+subprocess.run([sys.executable,str(root/'scripts/build_site.py')],check=True)
+assert (root/'dist/index.html').is_file()
+assert not (root/'dist/assets').exists(), 'Holding site leaked private assets'
+subprocess.run([sys.executable,str(root/'scripts/build_site.py')],env={'UCITY_SITE_RELEASE':'full'},check=True)
+assert (root/'dist/assets/labs.js').is_file()
+assert len(list((root/'dist/assets/images').glob('*.jpg')))==19
+assert not (root/'dist/.github').exists()
+assert not (root/'dist/docs').exists()
+assert not (root/'dist/tests').exists()
+print('PASS: 11 labs, required JS/CSS, 19 images, safe holding/full build isolation.')
