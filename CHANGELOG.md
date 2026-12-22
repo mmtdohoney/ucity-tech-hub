@@ -57,3 +57,12 @@
 - Warm and inviting light home page with four color-coded technical categories, six task shortcuts, and report-issue entry.
 - Browser-tested search suggestions, direct article navigation, category filters, menu behavior, and phone-width overflow at 320px and 390px.
 - Added automated homepage structure checks in GitHub Actions.
+
+## v1.7 — December 22, 2026
+
+- Unified the welcoming light palette across every technical section; added a persistent, accessible dark-mode option.
+- Introduced subtle shared cards, buttons, typography, category colors, and navigation, leaving simulated physical-console screens intentionally dark.
+- Added search access throughout the app, including '/' and Ctrl/⌘+K shortcuts.
+- Replaced home card emojis with simple consistent inline SVG icons.
+- Added progressive browsing (12 guides, then Show more) rather than rendering all 86 articles immediately.
+- Added design system documentation and automated theme/browsing checks.

@@ -133,3 +133,15 @@ When documenting another device, require a visible model label before adding mod
 - Mobile navigation is now a compact, accessible **Menu** rather than a wall of small icons. Refreshed homepage uses readable light backgrounds, warm accent colors, strong contrast, and responsive cards; detailed production pages keep their familiar dark visual style.
 - The homepage uses the existing local offline search index; no server-side AI, account sign-in, or connection to real church equipment is introduced.
 - Inspired by search-and-category patterns from [Apple Support](https://support.apple.com/), [iFixit](https://www.ifixit.com/), and [Renewed Vision Support](https://support.renewedvision.com/hc/en-us). See [docs/HOME_DESIGN.md](docs/HOME_DESIGN.md) for design notes.
+
+
+## v1.7 — Unified interface with light and dark themes
+
+- Applied the same design language to **all sections**: homepage, knowledge base, service builder, training labs, equipment, resources, checklist, and incident detail views. Hardware simulation screens retain dark console visuals where useful.
+- Added a persistent **Dark / Light mode** switch in the navigation; preference is saved on the visitor's device. The default is light, matching the welcoming homepage.
+- Added **search from anywhere** in the sidebar or mobile header, plus **/** and **Ctrl/⌘+K** keyboard shortcuts.
+- Redesigned 10 homepage icons as consistent inline outline artwork, without third-party libraries or decorative emoji.
+- Split navigation into clear **Get started** and **Resources** sections, with accessible labels and focus states.
+- The Knowledge Base now shows 12 articles at a time with **Show more guides**, avoiding a massive initial scroll while preserving full-text search across every record.
+- Reference patterns came from [Linear](https://linear.app/now/how-we-redesigned-the-linear-ui), [Notion](https://www.notion.com/help/navigate-with-the-sidebar), and [Apple's Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/design-principles); implementation and visual identity are UCity-specific.
+- See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for shared tokens, accessibility guidance, and design notes.

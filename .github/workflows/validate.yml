@@ -23,5 +23,7 @@ jobs:
         run: python tests/builder_check.py
       - name: Verify search-first homepage wiring
         run: python tests/home_structure_check.py
+      - name: Check unified theme, navigation and progressive browsing
+        run: python tests/theme_check.py
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py
