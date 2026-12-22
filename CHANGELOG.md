@@ -28,3 +28,9 @@
 - Added `docs/PUBLISH_GITHUB_PAGES.md` with phone-friendly setup, repository visibility caveats, expected URL and smoke checks.
 - Added a heuristic public content/credential scan and hooked it into GitHub Actions validation.
 - Retained optional Cloudflare Access/private hosting documentation and its holding-page build for anyone who prefers it.
+
+## v1.3.1 — December 22, 2026
+
+- Improved small-screen navigation with visible names beneath all six navigation icons, addressing feedback from a real phone screenshot of the deployed UCity GitHub Pages site.
+- Added a prominent Practice labs button on the Knowledge Base home screen, using the existing on-page navigation system.
+- Kept the full website static and entirely separate from any production device controls.

@@ -6,3 +6,18 @@
 
 /* Equipment inventory and curated resources */
 .equip{padding:0;overflow:hidden;display:flex;flex-direction:column}.equip>img{width:100%;height:175px;object-fit:cover;background:#0b121c;display:block}.equip>div{padding:18px}.equip .equip-guides{font-size:12px;margin-top:6px}.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px 0 25px}.resource{padding:19px;border:1px solid var(--stroke);border-radius:13px;background:#141d29}.resource-header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.refkind{font-size:11px;color:#eac994;background:#302817;padding:4px 7px;border-radius:6px;white-space:nowrap}.resource h3{font-size:17px;line-height:1.25;margin:13px 0 9px}.resource h3 a{color:#c5e3ff;text-decoration:none}.resource h3 a:hover{text-decoration:underline}.resource p{color:var(--muted);margin:0;font-size:13px}@media(max-width:750px){.resource-grid{grid-template-columns:1fr}}
+
+/* v1.3.1: make training discoverable and mobile navigation readable */
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-actions button{min-height:44px}
+@media(max-width:520px){
+  .side{flex-wrap:wrap;align-content:start;padding:9px 12px 8px;gap:7px}
+  .brand{width:100%;padding:0 0 2px}
+  .brand b{font-size:15px}
+  .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 100%;margin:0;gap:4px;overflow:visible;width:100%}
+  .nav button{min-width:0;min-height:53px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;font-size:17px;line-height:1.1;text-align:center;border:1px solid transparent}
+  .nav button.active{border-color:#46678b}
+  .nav button span{display:block;font-size:11px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+  .hero-actions{width:100%}
+  .hero-actions button{flex:1 1 auto;justify-content:center}
+}
