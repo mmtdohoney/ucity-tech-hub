@@ -150,3 +150,9 @@
 - Channel level, segmented indicators and both simulated output readouts now follow the fader as it moves; completion and feedback update when released. Both house faders must remain unchanged to complete the stream-only fault exercise.
 - Added rotatable photo cutouts of the actual Keys ME-1 volume knob for Local Mic and Master Level, with simple dropdowns retained. The photo is from UCity, and the exercise uses symbolic volume values only.
 - Linked the official S5000 images and documentation page without copying or modifying manufacturer stock photography. Existing UCity photos remain the image source for the manipulable parts.
+
+## v1.20 — December 23, 2026
+
+- Upgraded the dLive livestream exercise with the supplied close-up's silver fader cap and hardware-style Mute, Sel, Mix and PAFL keys.
+- Added independent direct mute and Vocal DCA mute, channel-level group mute LEDs, input Mix send mode, channel selection and visual headphone solo.
+- Added concise explanations, larger touch targets, live output feedback and a full close-up reference. The training routing and levels remain examples, not a live console connection.

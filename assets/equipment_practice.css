@@ -145,3 +145,47 @@ html[data-theme="dark"] .rehearsal-danger{color:#ffce80}
 .me1-photo-rotary input[type="range"]{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
 .me1-photo-rotary:focus-within{outline:2px solid #a8ddf1;outline-offset:3px}
 @media(max-width:390px){.me1-photo-rotary{flex-basis:46px;width:46px;height:46px}.me1-photo-knob::before{background-size:430px 930px;background-position:-82px -530px}}
+
+/* v1.20 — User-supplied, upright photo of an actual channel strip.
+   Isolate the silver cap (x176..258, y735..868), not the stationary track.
+   Button faces use small crops from the same reference, with legible labels
+   and independently modeled illumination. No reproduction of touchscreen UI. */
+.dlive-photo-fader::-webkit-slider-thumb{width:48px;height:78px;background-image:url("images/dlive-strip-reference.webp");background-size:500.54px 890.88px;background-position:-102.08px -426.3px;clip-path:polygon(6% 0,88% 0,98% 14%,96% 97%,5% 100%,0 86%);border-radius:3px}
+.dlive-photo-fader::-moz-range-thumb{width:48px;height:78px;background-image:url("images/dlive-strip-reference.webp");background-size:500.54px 890.88px;background-position:-102.08px -426.3px;clip-path:polygon(6% 0,88% 0,98% 14%,96% 97%,5% 100%,0 86%);border-radius:3px}
+.dlive-strip-body{height:260px}
+.dlive-fader-slot,.dlive-tick-scale{top:39px;bottom:39px}
+.dlive-leds{margin:39px 0}
+.dlive-scribble{min-height:49px;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center}
+.dlive-scribble small{font-size:.65rem;font-weight:650;color:#22433f}
+.dlive-key-bank{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px;align-self:stretch}
+.dlive-key{position:relative;isolation:isolate;display:grid;place-items:center;min-height:44px;width:100%;max-width:100px;padding:0;border:0;background:transparent;color:#172027;cursor:pointer;font:800 .75rem/1 system-ui,sans-serif;touch-action:manipulation}
+.dlive-key::before{content:"";position:absolute;inset:4px calc(50% - 28px);border:1px solid #aaaeb2;border-radius:6px;background:linear-gradient(#dddde5aa,#a1a9b2aa),url("images/dlive-strip-reference.webp") no-repeat;background-size:auto,690.4px 1228.8px;background-position:center,-166px -201px;box-shadow:0 2px 2px #101112a8;z-index:-1}
+.dlive-key-sel::before{border-radius:50%;background-image:linear-gradient(#40b5c2b5,#2c858ab5),url("images/dlive-strip-reference.webp");background-position:center,-165px -282px;border-color:#58b9c0}
+.dlive-key-mix::before{background-image:linear-gradient(#89b5ecbf,#598bc9c9),url("images/dlive-strip-reference.webp");background-position:center,-164px -344px;border-color:#95b8e8}
+.dlive-key-pafl::before{border-radius:50%;inset:3px calc(50% - 21px);background-image:linear-gradient(#e7e0d9c9,#bcb6b4aa),url("images/dlive-strip-reference.webp");background-position:center,-165px -403px}
+.dlive-key-mute[aria-pressed="true"]::before,.dca-master[aria-pressed="true"] b{background:linear-gradient(#ff9aa2,#e4334f);border-color:#ffbac3;box-shadow:0 0 10px #ff4b64b0}
+.dlive-key-sel[aria-pressed="true"]::before{background:linear-gradient(#8af3d9,#21bfb5);border-color:#9cfff1;box-shadow:0 0 9px #4be7e6b0}
+.dlive-key-mix[aria-pressed="true"]::before,.dlive-master[aria-pressed="true"]:not(.dca-master) b{background:linear-gradient(#a4ddff,#3b8bde);border-color:#c6e8ff;box-shadow:0 0 10px #6ebdffb0}
+.dlive-key-pafl[aria-pressed="true"]::before{background:linear-gradient(#fff0b9,#ecb642);border-color:#fff3b5;box-shadow:0 0 10px #ffcc61b0}
+.dlive-group-indicator{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.64rem;color:#eee;font-weight:700;min-height:16px;white-space:nowrap}
+.dlive-group-indicator i{display:inline-block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#19191a;border:1px solid #888}
+.dlive-group-indicator i.on{background:#ff4e60;border-color:#ffabb7;box-shadow:0 0 7px #ff4e60}
+.dlive-master-keys{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.dlive-master{flex:1 1 95px;min-height:54px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#29343c;border:1px solid #687780;border-radius:6px;color:#eef4f7;font-size:.76rem;font-weight:750;cursor:pointer;padding:6px;touch-action:manipulation}
+.dlive-master b{display:grid;place-items:center;color:#172027;background:linear-gradient(#b4c9e2,#829dbc);border:1px solid #b7c9db;border-radius:4px;padding:4px 14px;font-size:.72rem;min-width:48px}
+.dca-master b{background:linear-gradient(#e7e1df,#aeb5b9)}
+.dlive-mode,.dlive-monitor-readout{display:flex;flex-direction:column;gap:3px;border:1px solid #58636e;background:#101c29;border-radius:6px;padding:9px 11px;color:#def1f1;font-size:.83rem}
+.dlive-mode small,.dlive-monitor-readout span{color:#bdcbd3;font-size:.77rem}
+.dlive-monitor-readout{margin-top:10px;gap:4px}
+.dlive-monitor-readout strong:not(:first-child){margin-top:6px}
+.dlive-quick-help{color:#e6eef4;font-size:.82rem;border:1px solid #566777;border-radius:6px;padding:8px 11px;margin-top:10px}
+.dlive-quick-help summary{cursor:pointer;font-weight:750;min-height:30px;display:list-item}
+.dlive-quick-help dt{font-weight:750;color:#a6d9ed;margin-top:10px}
+.dlive-quick-help dd{margin:2px 0 7px;line-height:1.45}
+.dlive-send-panel{margin-top:8px;border:1px solid #74899a;border-radius:6px;padding:10px;color:#d5eaf5;font-size:.84rem}
+.dlive-aux-strip{width:min(145px,100%);margin:8px auto 0}
+.dlive-key:focus-visible,.dlive-master:focus-visible{outline:2px solid #c1eaff;outline-offset:2px}
+@media(max-width:365px){.dlive-strip-body{height:232px}.dlive-group-indicator{font-size:.58rem}.dlive-key-bank{gap:1px}}
+.dlive-mini-output{display:flex;flex-direction:column;gap:3px;align-self:stretch;font-size:.7rem;color:#c6d7e1;background:#232a30;border-radius:4px;padding:5px 6px}
+.dlive-mini-output span{display:flex;justify-content:space-between;gap:3px;white-space:nowrap}
+.dlive-mini-output b{color:#f0f8fa;font-variant-numeric:tabular-nums}
