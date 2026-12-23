@@ -27,5 +27,8 @@ jobs:
         run: python tests/theme_check.py
       - name: Test search navigation and common prompts
         run: node tests/search_behavior_check.js
+      - name: Verify cache-busting and published-version detection
+        run: node tests/release_check.js
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py
+

@@ -104,3 +104,9 @@
 - Clarify ambiguous audio searches; show results rather than opening weak or near-tied free-text matches.
 - Added 3 audio reference guides (AUD-121–123), curated related-guide navigation, and contextual official tutorials.
 - Prominent live-site link in README. 94 guides and 71 resources.
+
+## v1.13 — December 22, 2026
+
+- Permanent URL with a visible current-release status, no-cache published release checks on load/return/interval, and a manual check.
+- Notify volunteers when a newer release is detected; one-tap fresh reload preserves the current route and never disrupts active troubleshooting automatically.
+- Version all local scripts and stylesheets together, and enforce manifest/HTML consistency in validation. Network failures and older CDN responses are not reported as current.

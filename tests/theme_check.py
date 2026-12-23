@@ -10,8 +10,8 @@ js = (root / 'assets/theme.js').read_text()
 app = (root / 'assets/app.js').read_text()
 
 assert re.search(r'href="assets/theme\.css(?:\?[^"]*)?"',html)
-assert 'src="assets/theme.js"' in html
-assert html.index('href="assets/home.css"') < html.index('href="assets/theme.css')
+assert re.search(r'src="assets/theme\.js(?:\?[^"]*)?"',html)
+assert html.index('href="assets/home.css') < html.index('href="assets/theme.css')
 
 for ident in ('theme-toggle', 'home-search', 'home-page', 'library-page', 'browse-more'):
     assert 'id="' + ident + '"' in html, ident

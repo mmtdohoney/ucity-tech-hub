@@ -316,3 +316,19 @@ html[data-theme="dark"] .site-searchbar .home-search-form button {color:#101722}
 .suggested-local-label {flex:0 0 100%;font-size:12px;color:var(--app-muted);font-weight:650}
 .suggested-local-label[hidden] {display:none}
 .home-chip[data-popular-guide],#quick-searches [data-popular-guide] {max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+
+/* Release verification is visible throughout the app, with no forced reload. */
+.release-status {
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;
+ margin:-8px 0 16px;padding:2px 0;color:var(--app-muted);font-size:12px;line-height:1.4;
+}
+.release-status > div {flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.release-status button {background:var(--surface);color:var(--app-accent);border:1px solid var(--app-line);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:650;min-height:34px}
+.release-status button[hidden] {display:none}
+.release-status button:hover {background:var(--surface-hover)}
+.release-status button:disabled {opacity:.6;cursor:wait}
+.release-status[data-state="update"] {background:var(--app-accent-soft);color:var(--app-text);border:1px solid var(--app-strong-line);border-radius:12px;padding:10px 12px}
+.release-status[data-state="update"] #release-message {font-weight:650}
+.release-status[data-state="update"] #release-reload {background:var(--app-accent);color:var(--surface);border-color:transparent}
+html[data-theme="dark"] .release-status[data-state="update"] #release-reload {color:#101722}
+@media(max-width:420px){.release-status{gap:4px 8px;margin-top:-4px}.release-status > div{flex-basis:140px}.release-status button{min-height:36px}}

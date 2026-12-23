@@ -186,3 +186,9 @@ Help articles became ordinary navigable pages; Home, global search, library resu
 - Added AUD-121 (individual FOH source), AUD-122 (stream audio path), and AUD-123 (entire house PA). Reference guides, not confirmed UCity incidents.
 - In-guide cross-links offer alternate signal paths and related issues; relevant manufacturer tutorial/manual links open separately. ME-1 official operation/setup videos and dLive Routing guide added to the resource library.
 - 94 guides, 71 resources, 11 practice labs. Popularity remains separate from relevance.
+
+## v1.13 — Published-version checks
+
+The permanent live URL stays the same. The current release number appears beneath the main search bar, and the app checks the published release manifest without using the browser HTTP cache. Checks run at opening, when returning to a visible tab, periodically while visible, and on demand. If a newer release is found, **Load latest version** reloads with a fresh URL while retaining the current guide/page route. It never reloads automatically in the middle of troubleshooting or a report. Browser-local bookmarks and notes remain intact. Unreachable checks say verification is unavailable, rather than claiming the current copy is fresh.
+
+**Release procedure:** bump the version in `assets/release.json`, the `data-release` attribute in `index.html`, and every first-party JS/CSS query version in that HTML in the same commit. CI tests enforce consistency. Wait for GitHub Pages to publish before announcing a new release. GitHub Pages/CDN propagation and a completely offline device can still delay updates, and clients cached before v1.13 need one refresh to receive the checker.

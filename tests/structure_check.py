@@ -12,7 +12,7 @@ assert len(set(lab_ids))==len(lab_ids)
 for name in ('data.js','app.js','resources.js','labs.js'):
     assert re.search(r'src="assets/'+re.escape(name)+r'(?:\?[^"]*)?"',app),name
 for name in ('style.css','labs.css'):
-    assert f'href="assets/{name}"' in app, name
+    assert re.search(r'href="assets/'+re.escape(name)+r'(?:\?[^"]*)?"',app),name
 for img in re.findall(r"pic:'([^']+)'", labs):
     assert (root/'assets/images'/f'{img}.jpg').is_file(),img
 assert 'screen-looks' in labs and 'renderScreenLooks' in labs
@@ -24,6 +24,8 @@ assert (root/'dist/index.html').is_file()
 assert not (root/'dist/assets').exists(), 'Holding site leaked private assets'
 subprocess.run([sys.executable,str(root/'scripts/build_site.py')],env={'UCITY_SITE_RELEASE':'full'},check=True)
 assert (root/'dist/assets/labs.js').is_file()
+assert (root/'dist/assets/release.json').is_file()
+assert (root/'dist/assets/release.js').is_file()
 assert len(list((root/'dist/assets/images').glob('*.jpg')))==19
 assert (root/'dist/assets/images/me1-keys.webp').read_bytes().startswith(b'RIFF')
 assert not (root/'dist/.github').exists()
