@@ -110,3 +110,9 @@
 - Permanent URL with a visible current-release status, no-cache published release checks on load/return/interval, and a manual check.
 - Notify volunteers when a newer release is detected; one-tap fresh reload preserves the current route and never disrupts active troubleshooting automatically.
 - Version all local scripts and stylesheets together, and enforce manifest/HTML consistency in validation. Network failures and older CDN responses are not reported as current.
+
+## v1.14 — December 22, 2026
+
+- Added SLD-115: UCity volunteer's confidence-lyrics Stage Layout fix with two original UCity photos; reference procedure rather than an independently confirmed output test.
+- Confidence-screen context search, related SLD-110 output diagnosis, official Stage Screen documentation, and rehearsal checklist.
+- 95 troubleshooting guides and 72 resources.

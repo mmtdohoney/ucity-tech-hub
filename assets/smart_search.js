@@ -121,6 +121,16 @@
    const results=ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).map((item,i)=>({item,score:100-i*10,coverage:1,why:scope}));
    return {...base,results,scope,needsChoice:!autoOpen,autoOpen:results.length>0&&autoOpen};
   };
+  // Stage/Confidence output is a different destination from both the
+  // congregation projector and the camera/livestream lyrics overlay.
+  const confidence=/\b(?:confidence(?: screen| monitor| display)?|stage (?:screen|monitor|display|layout|layouts|action)|musician(?:s)? screen|worship team screen)\b/.test(q);
+  if(confidence){
+   const hardware=/\b(?:no signal|disconnected|desktop|wallpaper|not detected|not connected|cable|hdmi|mac display|system settings|display settings|display arrangement|resolution)\b/.test(q);
+   const layout=/\b(?:background|intro slide|media slide|mirr(?:or|ors|ored|oring)|projector|audience|layout|layouts|stage action|wrong content|wrong lyrics|lyrics|words|next lyric|next slide)\b/.test(q);
+   if(hardware||black&&!layout)return choose(['SLD-110','SLD-115','SLD-113'],'Confidence / Stage display output');
+   if(layout)return choose(['SLD-115','SLD-110','SLD-105'],'Confidence / Stage Layout action');
+   return choose(['SLD-110','SLD-115'],'Confidence / Stage display — choose the symptom',false);
+  }
   if(/\b(?:lights?|lighting|fixtures?|dmx|hedgehog|hog)\b/.test(q)){
    if(/\b(?:wash(?:es|ing)? out|too bright|spill|glare)\b/.test(q)&&projector)return choose(['LGT-002','LGT-108','LGT-107'],'Lighting affecting projection');
    if(/\b(?:flicker(?:s|ing)?|flash(?:es|ing)?|blink(?:s|ing)?)\b/.test(q)){
@@ -169,7 +179,9 @@
   'AUD-006':['AUD-108','AUD-119','AUD-118','AUD-121'],
   'AUD-122':['AUD-001','VID-204','AUD-121','AUD-108','AUD-110'],
   'AUD-123':['AUD-121','AUD-101','AUD-107'],
-  'VID-001':['VID-103','SLD-103','SLD-104','VID-003']
+  'VID-001':['VID-103','SLD-103','SLD-104','VID-003'],
+  'SLD-115':['SLD-110','SLD-105','SLD-103','SLD-104'],
+  'SLD-110':['SLD-115','SLD-104','SLD-113','SLD-114']
  };
  function relatedGuides(items,id){
   const ids=directRelations[id]||relationSets.filter(group=>group.includes(id)).flat().filter(x=>x!==id);

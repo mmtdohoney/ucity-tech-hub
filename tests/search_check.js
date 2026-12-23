@@ -83,3 +83,24 @@ assert.equal(search(window.UCITY_CASES,'black screen').autoOpen,false);
 const related=window.UCITY_SMART_SEARCH.relatedGuides(window.UCITY_CASES,'AUD-121');
 assert.deepEqual(related.map(x=>x.id),['AUD-101','AUD-107','AUD-123','AUD-108','AUD-122']);
 console.log('PASS: video output and lighting context, ambiguous screen and related guides');
+
+for(const q of [
+ 'confidence screen mirroring background instead of lyrics',
+ 'confidence screen mirrors projector',
+ 'lyrics not showing on confidence monitor',
+ 'stage display shows projector when background added',
+ 'confidence screen background slide lyrics',
+ 'confidence stage layout lyrics'
+]){
+ const found=search(window.UCITY_CASES,q);
+ assert.equal(found.results[0]?.item.id,'SLD-115',q);
+ assert.equal(found.autoOpen,true,q);
+}
+for(const q of ['confidence screen no signal','confidence monitor black screen','confidence display showing mac desktop']){
+ const found=search(window.UCITY_CASES,q);
+ assert.equal(found.results[0]?.item.id,'SLD-110',q);
+ assert.equal(found.autoOpen,true,q);
+}
+assert.equal(search(window.UCITY_CASES,'confidence monitor').autoOpen,false);
+assert.ok(window.UCITY_SMART_SEARCH.relatedGuides(window.UCITY_CASES,'SLD-110').some(x=>x.id==='SLD-115'));
+console.log('PASS: confidence-screen layout versus physical output search and related guides');

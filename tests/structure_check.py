@@ -28,6 +28,8 @@ assert (root/'dist/assets/release.json').is_file()
 assert (root/'dist/assets/release.js').is_file()
 assert len(list((root/'dist/assets/images').glob('*.jpg')))==19
 assert (root/'dist/assets/images/me1-keys.webp').read_bytes().startswith(b'RIFF')
+for photo in ('confidence-add-action.webp','confidence-lyrics-layout.webp'):
+    assert (root/'dist/assets/images'/photo).read_bytes().startswith(b'RIFF')
 assert not (root/'dist/.github').exists()
 assert not (root/'dist/docs').exists()
 assert not (root/'dist/tests').exists()

@@ -192,3 +192,9 @@ Help articles became ordinary navigable pages; Home, global search, library resu
 The permanent live URL stays the same. The current release number appears beneath the main search bar, and the app checks the published release manifest without using the browser HTTP cache. Checks run at opening, when returning to a visible tab, periodically while visible, and on demand. If a newer release is found, **Load latest version** reloads with a fresh URL while retaining the current guide/page route. It never reloads automatically in the middle of troubleshooting or a report. Browser-local bookmarks and notes remain intact. Unreachable checks say verification is unavailable, rather than claiming the current copy is fresh.
 
 **Release procedure:** bump the version in `assets/release.json`, the `data-release` attribute in `index.html`, and every first-party JS/CSS query version in that HTML in the same commit. CI tests enforce consistency. Wait for GitHub Pages to publish before announcing a new release. GitHub Pages/CDN propagation and a completely offline device can still delay updates, and clients cached before v1.13 need one refresh to receive the checker.
+
+## v1.14 — Confidence screen / Stage Layouts
+
+- New **SLD-115** UCity volunteer-documented procedure with both supplied photos: right-click background or intro slide → Add Action → Stage → Stage Layouts → Confidence → Lyrics. Edit the existing Stage action when present. Stage Layout selection is separate from Slide Destination, Audience Look and physical output mirroring.
+- SLD-110 distinguishes actual Stage output/connection/desktop problems from a working confidence screen with the wrong layout. Search routes confidence-screen symptoms to the appropriate guide and links between them.
+- Added a confidence-screen rehearsal check and one-tap confidence lyrics search. Linked Renewed Vision's official Stage Screen guide. 95 help guides, 72 references, 11 labs.
