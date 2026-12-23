@@ -80,3 +80,11 @@
 - Removed homepage marketing introduction and duplicate search button; left topic cards and training shortcuts intact.
 - Simplified Knowledge Base intro and eliminated duplicate library search field, preserving a hidden query filter for result navigation.
 - Added search routing regression tests, kept keyboard navigation and light/dark theming.
+
+
+## v1.10 — December 22, 2026
+
+- Replaced the scroll-locking troubleshooting modal with a regular guide page, accessible from search results, suggested problems and common prompts.
+- Kept shared search, UCity Home logo, mobile menu and all main navigation available while reading any guide; added clear Back to help guides and Home exits.
+- Added browser Back and Forward routing with restoration of guide and library state, plus directly linkable guides.
+- Retained bookmarks, per-device notes, copy guide, training links, content and both appearance modes.

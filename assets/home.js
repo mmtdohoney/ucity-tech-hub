@@ -124,6 +124,9 @@
   }
 
   input.addEventListener('input', renderMatches);
+  document.addEventListener('click', event => {
+    if (!form.contains(event.target) && !results.contains(event.target)) results.hidden = true;
+  });
   input.addEventListener('keydown', event => {
     if (event.key === 'Escape') { results.hidden = true; input.blur(); }
   });

@@ -1,6 +1,7 @@
 """Unified visual system and progressive help browsing static regression checks."""
 from pathlib import Path
 import subprocess
+import re
 
 root = Path(__file__).resolve().parents[1]
 html = (root / 'index.html').read_text()
@@ -8,9 +9,9 @@ css = (root / 'assets/theme.css').read_text()
 js = (root / 'assets/theme.js').read_text()
 app = (root / 'assets/app.js').read_text()
 
-assert 'href="assets/theme.css"' in html
+assert re.search(r'href="assets/theme\.css(?:\?[^"]*)?"',html)
 assert 'src="assets/theme.js"' in html
-assert html.index('href="assets/home.css"') < html.index('href="assets/theme.css"')
+assert html.index('href="assets/home.css"') < html.index('href="assets/theme.css')
 
 for ident in ('theme-toggle', 'home-search', 'home-page', 'library-page', 'browse-more'):
     assert 'id="' + ident + '"' in html, ident
@@ -40,3 +41,4 @@ for name in ('theme.js', 'app.js', 'home.js', 'labs.js', 'service_builder.js'):
     assert result.returncode == 0, name + ': ' + result.stderr
 
 print('PASS: site-wide light/dark themes, quick search, accessible icons, article paging and JS syntax.')
+

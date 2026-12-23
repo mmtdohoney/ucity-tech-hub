@@ -29,3 +29,10 @@ assert 'data-home-query' in html
 assert 'window.UCITY_OPEN_FIRST_SEARCH' in js
 assert 'UCITY_OPEN_FIRST_SEARCH(b.dataset.query)' in app
 assert '.site-searchbar' in (root/'assets/theme.css').read_text(encoding='utf-8')
+
+
+# Guides live inside the shared navigation shell, not a scroll-locking modal.
+assert 'id="guide-page"' in html and 'id="close-detail"' in html
+assert html.index('id="guide-page"') < html.index('</main>')
+assert 'role="dialog"' not in html and 'id="detail-bg"' not in html
+assert "document.body.style.overflow='hidden'" not in app

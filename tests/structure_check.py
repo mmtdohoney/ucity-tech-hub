@@ -10,7 +10,7 @@ lab_ids=re.findall(r"\{id:'([^']+)',cat:", labs)
 assert len(lab_ids)==11, (len(lab_ids),lab_ids)
 assert len(set(lab_ids))==len(lab_ids)
 for name in ('data.js','app.js','resources.js','labs.js'):
-    assert f'src="assets/{name}"' in app, name
+    assert re.search(r'src="assets/'+re.escape(name)+r'(?:\?[^"]*)?"',app),name
 for name in ('style.css','labs.css'):
     assert f'href="assets/{name}"' in app, name
 for img in re.findall(r"pic:'([^']+)'", labs):
@@ -29,3 +29,4 @@ assert not (root/'dist/.github').exists()
 assert not (root/'dist/docs').exists()
 assert not (root/'dist/tests').exists()
 print('PASS: 11 labs, required JS/CSS, 19 images, safe holding/full build isolation.')
+

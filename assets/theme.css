@@ -299,3 +299,15 @@ html[data-theme="dark"] .site-searchbar .home-search-form button {color:#101722}
  .site-searchbar .home-search-form button {padding:0 10px;font-size:12px}
  .site-searchbar .home-search-mark {font-size:18px;padding-left:5px}
 }
+
+
+/* v1.10: inline guide pages keep the sticky app navigation and search usable. */
+.guide-navigation {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.guide-navigation button {min-height:44px}
+#guide-page .guide-article {max-width:900px;max-height:none;overflow:visible;box-shadow:var(--app-shadow);margin:0;width:100%;overflow-wrap:anywhere}
+#guide-page .detail-h {align-items:center}
+#guide-page .detail h2:focus {outline:none}
+@media(max-width:520px){
+ #guide-page .detail-pad {padding:16px}
+ .guide-navigation button {font-size:13px;padding:9px 11px}
+}
