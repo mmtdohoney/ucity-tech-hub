@@ -163,3 +163,16 @@ When documenting another device, require a visible model label before adding mod
 - Kept four concise prompts underneath the search on Home; removed redundant explanatory text and the duplicate sidebar search button. Keyboard shortcuts **/** and **Ctrl/⌘+K** now focus the persistent search instead of moving the visitor to Home.
 - Simplified the Knowledge Base heading and kept its filtering controls, with global search always accessible.
 - Added a Node regression test exercising direct search and common prompt routing.
+
+
+## v1.10 — Guide navigation repair
+
+Help articles became ordinary navigable pages; Home, global search, library results and browser history remain accessible.
+
+## v1.11 — ME-1 / in-ear monitor troubleshooting
+
+- **AUD-006:** documented the real UCity Keys station recovery on December 22; workaround, not verified safe final gain setup.
+- **AUD-108, AUD-117–120:** local personal mixer vs console-fed Aux routing; missing signals; stereo balance and hearing protection; preset safety; gain and clipping.
+- Equipment inventory includes a UCity photo of Keys' ME-1 and links to its official manuals. The exact ME network/patch map is not yet confirmed.
+- New quick search and service checklist step. **91 help articles** (14 local incidents + 77 general references), 68 resource entries and 11 labs. See [ME-1 stage monitoring notes](docs/ME1_MONITORS.md).
+- Common-problem prompts adapt per device after two opens of a guide within 30 days; most-used guides take priority over curated defaults. This is localStorage-only, with no central analytics or raw search logging.

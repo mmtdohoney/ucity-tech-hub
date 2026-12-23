@@ -88,3 +88,12 @@
 - Kept shared search, UCity Home logo, mobile menu and all main navigation available while reading any guide; added clear Back to help guides and Home exits.
 - Added browser Back and Forward routing with restoration of guide and library state, plus directly linkable guides.
 - Retained bookmarks, per-device notes, copy guide, training links, content and both appearance modes.
+
+## v1.11 — December 22, 2026
+
+- Documented the Keys station Allen & Heath ME-1 personal mixer using the supplied UCity photo. Added official operating, patching and hearing-conservation references.
+- Added local incident AUD-006 (two absent vocalists; source assignment and mix adjustments restored audio, safe listening verification pending). Do not conflate a one-ear listening choice with failed hardware.
+- Added four reference guides for total signal loss, one-sided/too loud audio, preset/source assignment, and clipping/weak mixes. Revised AUD-108 to distinguish a local ME-1 from a console-fed Aux.
+- Made missing in-ear vocals a quick search on Home and Help, with natural-language search coverage and a new personal-monitor check appended to the service checklist.
+- 91 guides, 68 resource entries, 11 existing labs; no change to live equipment or shared patching.
+- Added locally adaptive common-problem suggestions on Home and Help. Repeated guide opens in the last 30 days replace less-used default prompts; no raw search text or shared telemetry is collected. Browser history and reload do not inflate counts.

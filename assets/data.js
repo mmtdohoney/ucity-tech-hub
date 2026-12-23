@@ -332,5 +332,64 @@ window.UCITY_CASES = [
       "Use PAFL/RTA and targeted EQ only after the source is isolated."
     ],
     "safety": "Avoid drastic global EQ changes that hurt all vocalists."
+  },
+  {
+    "id": "AUD-006",
+    "title": "Keyboard player cannot hear two vocalists in in-ears",
+    "category": "Audio",
+    "equipment": [
+      "Allen & Heath ME-1",
+      "Personal monitor / IEM",
+      "dLive S5000"
+    ],
+    "status": "workaround",
+    "date": "2026-12-22",
+    "summary": "At UCity, Keys could hear bass, drums and one vocalist, but two voices were missing from the ME-1 personal monitor. Correct source assignment and level/pan changes restored audibility.",
+    "symptoms": [
+      "Only the keyboard player's in-ear mix was reported to be affected; bass, drums and one vocalist were audible.",
+      "Other musicians could hear the keyboard player.",
+      "The player deliberately wore the right earpiece only to hear the house with the other ear.",
+      "The correct sources were assigned and the vocals were panned right; high channel/master settings were needed to hear them."
+    ],
+    "diagnosis": "The missing microphones required correct ME-1 key/source assignment. The rightward pan was intentional, not proof of failed headphones. Audibility was restored, but safe listening level, channel map, upstream patch and whether both ears work have not yet been verified.",
+    "steps": [
+      "Confirm who is affected and which sources are missing. If only one ME-1 lacks the sources while the others receive them, start at that player's unit; do not change house faders or preamps.",
+      "Lower the ME-1 Master Level and Local Mic before changing source assignments, rewiring or recalling a preset. Check the selected numbered key and its display name.",
+      "Hold Shift and press Group to enter Setup; choose Key Setup / Source with the rotary, select the intended numbered key, then choose the correct incoming microphone source. Check against a known-good player or verified channel map; do not guess from the label alone. Exit using Group.",
+      "Choose the repaired vocal key. Confirm Mute is off, listen and turn the Level/Pan rotary to adjust that source gradually. Press and turn the rotary to adjust pan; prefer both earphones and centered vocals. If a group is selected, inspect its member sources and levels too.",
+      "Rebalance competing instruments before increasing the entire mix. Use two well-fitting earpieces at low comfortable level and cautiously blend stage ambience with Local Mic instead of leaving an ear uncovered. Master Level changes the entire program mix, not just the missing vocal; Local Mic has its own level and is not shown on the program meter.",
+      "Verify the actual keyboard player's mix and the FOH mix. During a quiet rehearsal, check both headphone outputs/earpieces if needed, review peaks and limiter, and store an agreed starting preset without overwriting someone else's mix."
+    ],
+    "safety": "The observed right-ear/high-volume workaround restored audio but is NOT a recommended normal listening arrangement. One uncovered ear can encourage excessive monitor volume. Lower Master before testing; keep both ears protected, avoid clipping and use the lowest useful level. A limiter or meter does not certify safe sound pressure at the ear. Never raise preamps or repatch shared ME outputs merely to fix one player.",
+    "sources": [
+      {
+        "label": "Allen & Heath ME-1 operating and setup guide",
+        "url": "https://support.allen-heath.com/hc/en-gb/articles/40901208174481-ME-1-Getting-Started-Guide"
+      },
+      {
+        "label": "Allen & Heath ME-1 PDF user guide",
+        "url": "https://www.allen-heath.com/content/uploads/2023/06/ME-1-User-Guide-AP8997_3.pdf"
+      },
+      {
+        "label": "Shure: why both in-ear monitors should be worn",
+        "url": "https://help.shure.com/en-US/insights/fact-vs-fiction-tim-vear-explodes-audio-myths-2"
+      },
+      {
+        "label": "CDC/NIOSH: hearing conservation for musicians",
+        "url": "https://www.cdc.gov/niosh/bulletin/2015/musicians-hearing-loss.html"
+      },
+      {
+        "label": "Allen & Heath: ME-1 ambient microphone",
+        "url": "https://support.allen-heath.com/hc/en-gb/articles/4403298301457-ME-1-Can-I-talk-directly-to-the-other-performers"
+      }
+    ],
+    "images": [
+      "me1-keys"
+    ],
+    "tags": [
+      "keys keyboard singer vocalists missing singers missing vocals in ears iem personal mixer me1 me-1 mic assignment channels only one"
+    ],
+    "priority": "high"
   }
 ];
+

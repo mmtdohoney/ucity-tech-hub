@@ -311,3 +311,8 @@ html[data-theme="dark"] .site-searchbar .home-search-form button {color:#101722}
  #guide-page .detail-pad {padding:16px}
  .guide-navigation button {font-size:13px;padding:9px 11px}
 }
+
+/* Device-local frequently opened help guides. */
+.suggested-local-label {flex:0 0 100%;font-size:12px;color:var(--app-muted);font-weight:650}
+.suggested-local-label[hidden] {display:none}
+.home-chip[data-popular-guide],#quick-searches [data-popular-guide] {max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}

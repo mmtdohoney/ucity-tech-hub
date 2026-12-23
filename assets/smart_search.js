@@ -3,6 +3,9 @@
  const normalized=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const stop=new Set('a an the i my our we have has had is are to of for from in on at it with that this how why what when and or do does can could would not no aint its there then if please someone help got thing'.split(' '));
  const aliases=[
+  {match:/\b(in ears?|inear|iems?|me ?1|personal monitor|headphone mix|earpieces?|earbuds?)\b/,words:['iem','personal','monitor','me','earphone','ears']},
+  {match:/\b(one ear|left ear|right ear|one side|earbuds?|earpieces?)\b/,words:['pan','earphones','balance','hearing']},
+
   {match:/\b(no sound|cant hear|cannot hear|silent|no audio|no vocals|mic not working|voice missing)\b/,words:['audio','microphone','vocal','mute','signal']},
   {match:/\b(lyrics? (not|wont|doesnt) (show|appear)|missing lyrics|no words|lower thirds|overlay)\b/,words:['lyrics','lower','thirds','key','propresenter','atem']},
   {match:/\b(black screen|no picture|black camera|no video|blank screen|no signal|check tx)\b/,words:['hdmi','camera','display','signal','video','projector']},
@@ -18,6 +21,7 @@
   {match:/\b(duplicate audio|doubling|echo|reverb too much)\b/,words:['audio','echo','stream','monitoring','delay']},
  ];
  const related={
+  vocalist:['vocal','singer'], vocalists:['vocals','singers'], singers:['vocalists','vocals'], iem:['in','ears','monitor','personal'], me1:['me','monitor','personal'], keys:['keyboard','player'],
   mic:['microphone','vocal','shure','audio'], mics:['microphone','wireless'],
   slides:['propresenter','presentation'],slide:['propresenter','presentation'],
   tv:['monitor','video','display','hdmi'],tvs:['monitor','video','signal'],

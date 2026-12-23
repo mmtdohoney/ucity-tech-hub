@@ -25,8 +25,9 @@ assert not (root/'dist/assets').exists(), 'Holding site leaked private assets'
 subprocess.run([sys.executable,str(root/'scripts/build_site.py')],env={'UCITY_SITE_RELEASE':'full'},check=True)
 assert (root/'dist/assets/labs.js').is_file()
 assert len(list((root/'dist/assets/images').glob('*.jpg')))==19
+assert (root/'dist/assets/images/me1-keys.webp').read_bytes().startswith(b'RIFF')
 assert not (root/'dist/.github').exists()
 assert not (root/'dist/docs').exists()
 assert not (root/'dist/tests').exists()
-print('PASS: 11 labs, required JS/CSS, 19 images, safe holding/full build isolation.')
+print('PASS: 11 labs, required JS/CSS, 19 JPG photos + original ME-1 WebP, safe holding/full build isolation.')
 

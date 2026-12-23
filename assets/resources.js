@@ -206,5 +206,54 @@ window.UCITY_RESOURCES = [
     "title": "Furman product manual library",
     "url": "https://furmanpower.com/pages/product-manuals",
     "kind": "Official manuals"
+  },
+  {
+    "category": "Audio",
+    "equipment": "Allen & Heath ME-1",
+    "purpose": "Control guide, numbered key source assignments, Level/Pan, Group, Solo, Mute, presets and limiter.",
+    "title": "ME-1 official operating and setup guide",
+    "url": "https://support.allen-heath.com/hc/en-gb/articles/40901208174481-ME-1-Getting-Started-Guide",
+    "kind": "Official guide"
+  },
+  {
+    "category": "Audio",
+    "equipment": "Allen & Heath ME-1",
+    "purpose": "Full manual for connectors, monitoring levels, local ambient mic and personal mixer configuration.",
+    "title": "ME-1 full user manual (PDF)",
+    "url": "https://www.allen-heath.com/content/uploads/2023/06/ME-1-User-Guide-AP8997_3.pdf",
+    "kind": "Official manual"
+  },
+  {
+    "category": "Audio",
+    "equipment": "Allen & Heath ME-1 / dLive S5000",
+    "purpose": "ME output patch and stereo linking; verify actual UCity routing before changing it.",
+    "title": "dLive firmware reference guide",
+    "url": "https://www.allen-heath.com/content/uploads/2024/06/dLive-Firmware-Reference-Guide-V2.0.pdf",
+    "kind": "Official manual"
+  },
+  {
+    "category": "Audio",
+    "equipment": "Allen & Heath ME-1 / in-ear monitors",
+    "purpose": "Why two properly fitted earphones and careful volume are recommended.",
+    "title": "Shure: safe two-ear personal monitoring",
+    "url": "https://help.shure.com/en-US/insights/fact-vs-fiction-tim-vear-explodes-audio-myths-2",
+    "kind": "Manufacturer education"
+  },
+  {
+    "category": "Audio",
+    "equipment": "In-ear monitors / hearing protection",
+    "purpose": "Hearing conservation, exposure duration, and musician hearing assessments.",
+    "title": "NIOSH: protecting musicians' hearing",
+    "url": "https://www.cdc.gov/niosh/bulletin/2015/musicians-hearing-loss.html",
+    "kind": "Hearing safety"
+  },
+  {
+    "category": "Audio",
+    "equipment": "Allen & Heath ME-1",
+    "purpose": "Local Mic is ambience for the local analog mix, not talkback over the ME network.",
+    "title": "ME-1 built-in ambient microphone",
+    "url": "https://support.allen-heath.com/hc/en-gb/articles/4403298301457-ME-1-Can-I-talk-directly-to-the-other-performers",
+    "kind": "Official help"
   }
 ];
+

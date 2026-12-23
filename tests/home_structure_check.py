@@ -36,3 +36,10 @@ assert 'id="guide-page"' in html and 'id="close-detail"' in html
 assert html.index('id="guide-page"') < html.index('</main>')
 assert 'role="dialog"' not in html and 'id="detail-bg"' not in html
 assert "document.body.style.overflow='hidden'" not in app
+
+assert 'id="home-common-questions"' in html
+assert 'id="home-common-label"' in html
+assert html.index('assets/suggestions.js') < html.index('assets/app.js')
+assert 'UCITY_POPULAR_GUIDES?.record(id)' in app
+assert 'UCITY_REFRESH_SUGGESTIONS' in js
+assert 'data-home-query="missing vocals in in-ears"' in html

@@ -1,6 +1,6 @@
 # Common questions — reference library
 
-Added 2026-12-22. 50 **reference** troubleshooting pages, separate from 13 UCity local incidents.
+Added 2026-12-22. 54 **reference** troubleshooting pages in this index, separate from 14 UCity local incidents and 23 advanced reference guides.
 
 The steps are safe starting points and tests, not universal proven diagnoses. Equipment model and version-specific links are provided inside each page. Before editing live show files, recording lighting cues, changing stream configuration or patching audio, make a copy of the working setup.
 
@@ -27,7 +27,7 @@ The steps are safe starting points and tests, not universal proven diagnoses. Eq
 - **AUD-105** Popping P and B sounds on a spoken mic
 - **AUD-106** Hum or buzz appears on a channel
 - **AUD-107** Mic works on stage but disappears at the console
-- **AUD-108** Musician hears no instrument in in-ear monitors
+- **AUD-108** Musician cannot hear an instrument or channel in in-ears
 - **AUD-109** Drum microphones trigger each other
 - **AUD-110** Livestream sounds doubled or phasy
 - **AUD-111** Compressor is constantly pumping or crushing voice
@@ -36,6 +36,12 @@ The steps are safe starting points and tests, not universal proven diagnoses. Eq
 - **AUD-114** Click or backing track leaks into house speakers
 - **AUD-115** Wireless mic cuts out only at certain positions
 - **AUD-116** Wireless RF good but transmitter audio is silent
+- **AUD-117** ME-1 personal mixer has no sound at all
+- **AUD-118** In-ears too loud, only one ear, or left/right balance is wrong
+- **AUD-119** ME-1 presets or channel assignments change after recall
+- **AUD-120** ME-1 in-ear mix clips, distorts, or is too quiet
+
+Local UCity case: **AUD-006** Keyboard player cannot hear two vocalists in in-ears (audibility restored; follow-up hearing-level checks pending).
 ### Lighting
 - **LGT-101** One stage light refuses to respond
 - **LGT-102** Fixture is on but color is unexpected
@@ -91,3 +97,4 @@ The steps are safe starting points and tests, not universal proven diagnoses. Eq
 - [ETC: Turn a Hog fixture on or off](https://support.etcconnect.com/HES/Consoles/Hog_4/Software_and_Programming/Turn_a_fixture_on_or_off_from_a_Hog_4_console_or_Hog_4_PC)
 - [ETC: Stop cuelists from releasing when changing pages](https://support.etcconnect.com/HES/Consoles/Hog_4/Software_and_Programming/Stop_cuelists_or_scenes_from_releasing_when_changing_pages)
 - [ETC: DMX512 information and troubleshooting](https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/DMX512-Info)
+

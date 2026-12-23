@@ -153,6 +153,65 @@
   document.querySelectorAll('[data-home-article]').forEach(button => {
     button.addEventListener('click', () => openGuide(button.dataset.homeArticle));
   });
+  // Replace lower-use prompt slots with genuinely popular guide IDs on this device.
+  // Retain the curated defaults until repeated real opens provide a useful signal.
+  const homePrompts = $('#home-common-questions');
+  const libraryPrompts = $('#quick-searches');
+  const surfaces = [
+    {root: homePrompts, defaults: homePrompts ? Array.from(homePrompts.querySelectorAll('button[data-home-query]')) : [], home: true},
+    {root: libraryPrompts, defaults: libraryPrompts ? Array.from(libraryPrompts.querySelectorAll('button[data-query]')) : [], home: false}
+  ];
+  function openSuggested(item) {
+    input.value = item.title;
+    prepareLibrary(item.title);
+    openGuide(item.id);
+  }
+  const defaultGuideIds = new Map();
+  const renderedSuggestions = new Map();
+  function refreshSuggestions() {
+    if (!window.UCITY_POPULAR_GUIDES) return;
+    const ranked = window.UCITY_POPULAR_GUIDES.rank(window.UCITY_CASES || []);
+    for (const {root, defaults, home} of surfaces) {
+      if (!root || !defaults.length) continue;
+      const selected = ranked.slice(0, defaults.length);
+      const signature = selected.map(x => x.item.id).join(',');
+      if (renderedSuggestions.get(root) === signature) continue;
+      if (!selected.length && !renderedSuggestions.has(root)) {
+        renderedSuggestions.set(root, signature);
+        continue;
+      }
+      renderedSuggestions.set(root, signature);
+      const ids = new Set(selected.map(x => x.item.id));
+      const fallback = !selected.length ? defaults : defaults.filter(btn => {
+        if (!defaultGuideIds.has(btn)) {
+          defaultGuideIds.set(btn, currentMatches(home ? btn.dataset.homeQuery : btn.dataset.query)[0]?.id);
+        }
+        return !ids.has(defaultGuideIds.get(btn));
+      });
+      root.querySelectorAll('button').forEach(btn => btn.remove());
+      for (const {item} of selected) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        if (home) btn.className = 'home-chip';
+        btn.dataset.popularGuide = item.id;
+        btn.textContent = item.title;
+        btn.title = 'Frequently opened on this device';
+        btn.addEventListener('click', () => openSuggested(item));
+        root.append(btn);
+      }
+      fallback.slice(0, defaults.length - selected.length).forEach(btn => root.append(btn));
+      if (home) {
+        const label = $('#home-common-label');
+        if (label) label.hidden = !selected.length;
+        root.setAttribute('aria-label', selected.length ? 'Frequently opened on this device and common questions' : 'Common questions');
+      } else {
+        const label = root.querySelector('b');
+        if (label) label.textContent = selected.length ? 'Common searches · on this device' : 'Common searches';
+      }
+    }
+  }
+  window.UCITY_REFRESH_SUGGESTIONS = refreshSuggestions;
+  refreshSuggestions();
   if (menuButton && side) {
     menuButton.addEventListener('click', () => {
       const open = side.classList.toggle('mobile-menu-open');

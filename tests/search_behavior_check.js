@@ -137,7 +137,8 @@ console.log('PASS: search submit, prompt selection, first-ranked article and no-
  };
  const cases=[{id:'AUD-003',title:'Wireless headset crackle',category:'Audio',date:'2026-12-22',status:'confirmed',summary:'Mic cutting out',equipment:['Shure'],symptoms:['Crackle'],diagnosis:'Cable',steps:['Check cable'],safety:'Verify first'},
  {id:'VID-001',title:'Lower thirds missing',category:'Video',date:'2026-12-22',status:'reference',summary:'No lyrics',equipment:[],symptoms:[],diagnosis:'Check overlay',steps:['Check key'],safety:'Verify first'}];
- const win={UCITY_CASES:cases,UCITY_RESOURCES:[],UCITY_SMART_SEARCH:{tokens:()=>[],search:(data,q)=>({results:data.filter(x=>x.summary.toLowerCase().includes(q.toLowerCase())).map(item=>({item})),suggestions:[]})}};
+ const counted=[];
+ const win={UCITY_POPULAR_GUIDES:{record:id=>counted.push(id)},UCITY_CASES:cases,UCITY_RESOURCES:[],UCITY_SMART_SEARCH:{tokens:()=>[],search:(data,q)=>({results:data.filter(x=>x.summary.toLowerCase().includes(q.toLowerCase())).map(item=>({item})),suggestions:[]})}};
  const document={
   querySelector:get,
   querySelectorAll:s=>s==='[data-page]'?nav:s==='[data-cat]'?cats:[],
@@ -186,5 +187,39 @@ console.log('PASS: search submit, prompt selection, first-ranked article and no-
  assertPage('library');
  win.UCITY_OPEN_CASE('missing-id');
  assertPage('library');
+ assert.deepEqual(counted,['AUD-003','VID-001','AUD-003']);
+ assert.match(get('#equip-grid').innerHTML,/assets\/images\/me1-keys\.webp/);
  console.log('PASS: real guide routes, persistent navigation, Back/Forward, notes, bookmarks, and Escape');
+}
+
+
+// Popularity is local, counts real opens, prefers higher frequency, expires old
+// events, keeps curated defaults at low use, and tolerates unavailable storage.
+{
+ const local = new Map();
+ const win = {};
+ const ctx={window:win,localStorage:{getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v)},Date};
+ vm.runInNewContext(fs.readFileSync('assets/suggestions.js','utf8'),ctx);
+ const {record,rank}=win.UCITY_POPULAR_GUIDES;
+ const day=86400000, now=day*20000, items=[
+  {id:'AUD-006',title:'Missing in-ear vocals'},
+  {id:'AUD-117',title:'No in-ear sound'},
+  {id:'VID-001',title:'Missing lyrics'}
+ ];
+ assert.equal(rank(items,now).length,0);
+ record('AUD-006',now);
+ assert.equal(rank(items,now).length,0);
+ record('AUD-006',now+1);
+ record('AUD-117',now+2);
+ record('AUD-117',now+3);
+ assert.equal(rank(items,now+3)[0].item.id,'AUD-117','recent opens break frequency ties');
+ record('AUD-006',now+4);
+ assert.equal(rank(items,now+4)[0].item.id,'AUD-006','more frequent guide wins');
+ assert.equal(rank(items,now+4)[0].count,3);
+ record('personal raw search text',now+5);
+ assert.ok(![...local.values()].join('').includes('personal raw search text'));
+ assert.equal(rank(items,now+day*30).length,0,'old activity expires');
+ local.set('ucity:guidePopularity:v1','invalid JSON');
+ assert.equal(rank(items,now).length,0);
+ console.log('PASS: private per-device popularity, repeat threshold, ranking, expiration and invalid storage');
 }
