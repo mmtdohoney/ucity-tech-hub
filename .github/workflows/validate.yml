@@ -25,5 +25,7 @@ jobs:
         run: python tests/home_structure_check.py
       - name: Check unified theme, navigation and progressive browsing
         run: python tests/theme_check.py
+      - name: Test search navigation and common prompts
+        run: node tests/search_behavior_check.js
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py

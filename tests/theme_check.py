@@ -12,7 +12,7 @@ assert 'href="assets/theme.css"' in html
 assert 'src="assets/theme.js"' in html
 assert html.index('href="assets/home.css"') < html.index('href="assets/theme.css"')
 
-for ident in ('theme-toggle', 'global-find', 'home-page', 'library-page', 'browse-more'):
+for ident in ('theme-toggle', 'home-search', 'home-page', 'library-page', 'browse-more'):
     assert 'id="' + ident + '"' in html, ident
 assert html.count('<svg ') >= 10, 'Missing outline icons'
 assert 'data-theme="dark"' in css and 'data-theme="light"' in css

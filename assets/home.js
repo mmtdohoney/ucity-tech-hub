@@ -17,9 +17,7 @@
     closeMenu();
   }
 
-  function searchLibrary(phrase) {
-    const query = String(phrase || '').trim();
-    if (!query) { input.focus(); return; }
+  function prepareLibrary(query) {
     const field = $('#search');
     const status = $('#status-filter');
     if (status) status.value = 'all';
@@ -29,10 +27,28 @@
     if (field) {
       field.value = query;
       field.dispatchEvent(new Event('input', {bubbles: true}));
-      field.focus({preventScroll: true});
     }
     results.hidden = true;
   }
+
+  function searchLibrary(phrase) {
+    const query = String(phrase || '').trim();
+    if (!query) { input.focus(); return; }
+    prepareLibrary(query);
+  }
+
+  // Enter or tapping a common prompt opens the top-ranked help guide directly.
+  // If there are no matches, show the full library instead of guessing.
+  function openFirst(phrase) {
+    const query = String(phrase || '').trim();
+    if (!query) { input.focus(); return; }
+    input.value = query;
+    const matches = currentMatches(query);
+    if (!matches.length) { searchLibrary(query); return; }
+    prepareLibrary(query);
+    openGuide(matches[0].id);
+  }
+  window.UCITY_OPEN_FIRST_SEARCH = openFirst;
 
   function categoryLibrary(category) {
     navigate('library');
@@ -66,7 +82,7 @@
     results.hidden = false;
     const intro = document.createElement('div');
     intro.className = 'home-search-result-heading';
-    intro.textContent = 'Suggested help articles';
+    intro.textContent = 'Best matches';
     results.append(intro);
     const matches = currentMatches(q);
     if (!matches.length) {
@@ -113,16 +129,16 @@
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    searchLibrary(input.value);
+    openFirst(input.value);
   });
   results.addEventListener('click', event => {
     const button = event.target.closest('[data-home-guide]');
-    if (button) openGuide(button.dataset.homeGuide);
+    if (button) { prepareLibrary(input.value.trim()); openGuide(button.dataset.homeGuide); }
   });
   document.querySelectorAll('[data-home-query]').forEach(button => {
     button.addEventListener('click', () => {
       input.value = button.dataset.homeQuery;
-      searchLibrary(input.value);
+      openFirst(input.value);
     });
   });
   document.querySelectorAll('[data-home-category]').forEach(button => {

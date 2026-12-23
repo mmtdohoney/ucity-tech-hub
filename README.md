@@ -153,3 +153,13 @@ When documenting another device, require a visible model label before adding mod
 - The logo and name now form a proper keyboard-accessible **Home** button everywhere in the website. Tapping it returns to the landing page and dismisses the mobile menu.
 - Added the supplied mark as the website favicon and mobile home-screen icon, using size-optimized copies without recoloring or redesigning the artwork.
 - Added regression checks for branding assets, accessible home navigation, and lightweight compatible image formats.
+
+
+## v1.9 — Sticky search and direct answers
+
+- Replaced the oversized Home introduction with a **single compact search box**, visible at the top of every page, including the labs, Sunday builder, equipment and checklists.
+- Entering a question or tapping an existing common prompt now opens the **highest-ranked matching help article directly**. Typing continues to show multiple suggested matches; visitors can choose another guide or use **See all matching guides** when needed.
+- A question with no matches opens the full Knowledge Base filtered by that phrase instead of guessing.
+- Kept four concise prompts underneath the search on Home; removed redundant explanatory text and the duplicate sidebar search button. Keyboard shortcuts **/** and **Ctrl/⌘+K** now focus the persistent search instead of moving the visitor to Home.
+- Simplified the Knowledge Base heading and kept its filtering controls, with global search always accessible.
+- Added a Node regression test exercising direct search and common prompt routing.

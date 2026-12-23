@@ -1,30 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="UCity Tech Hub — practical worship production troubleshooting knowledge base"><title>UCity Tech Hub</title><link rel="icon" type="image/png" href="assets/ucity-icon.png"><link rel="apple-touch-icon" href="assets/ucity-icon.png"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/labs.css"><link rel="stylesheet" href="assets/service_builder.css"><link rel="stylesheet" href="assets/home.css"><link rel="stylesheet" href="assets/theme.css"><script src="assets/theme.js"></script></head><body>
-<div class="shell"><aside class="side"><button type="button" class="brand brand-home" data-page="home" aria-label="UCity Tech Hub — return to homepage"><img class="brand-logo" src="assets/ucity-logo.webp" alt="" width="48" height="48" decoding="async"><span class="brand-copy"><b>Tech Hub</b><small>WORSHIP PRODUCTION</small></span></button><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="mode-icon" aria-hidden="true">☾</span><span class="mode-label">Dark mode</span></button><button id="global-find" class="global-find" type="button" title="Search everything"><span class="find-icon" aria-hidden="true">⌕</span><span class="search-label">Search anything</span><kbd>/</kbd></button><button id="mobile-menu-button" class="mobile-menu-button" type="button" aria-controls="primary-navigation" aria-expanded="false">☰ Menu</button><nav class="nav" id="primary-navigation" aria-label="Main navigation"><span class="nav-section-label">Get started</span><button data-page="home" class="active">⌂ <span>Home</span></button><button data-page="library">⌕ <span>Find help</span></button><button data-page="training">◈ <span>Practice labs</span></button><button data-page="builder">▤ <span>Build Sunday</span></button><span class="nav-separator"></span><span class="nav-section-label">Resources</span><button data-page="equipment">▣ <span>Equipment</span></button><button data-page="resources">▶ <span>Guides & videos</span></button><button data-page="checklist">✓ <span>Service checklist</span></button><button data-page="report">＋ <span>Log an issue</span></button></nav><div class="side-bottom">For UCity production volunteers.<br>Confirm changes at rehearsal, not mid-service.<br><br><a id="doc-link" href="https://docs.google.com/document/d/1KtJIplYoLapMphvUACzoCZfeL9IqHzxYaZRRClpVs8M/edit" target="_blank" rel="noopener">↗ Living Google Doc</a></div></aside>
-<main class="main"><section id="home-page" aria-label="UCity Tech Hub home">
-  <div class="home-hero">
-    <p class="home-overline">UCity Church · Worship production help</p>
-    <h1>What can we help you with?</h1>
-    <p class="home-lede">Something not working? Trying to learn a new skill? Tell us what you're seeing, or choose a topic below. No tech jargon required.</p>
-    <div class="home-search-wrap">
-      <form id="home-search-form" class="home-search-form" role="search">
-        <span class="home-search-mark" aria-hidden="true">⌕</span>
-        <label class="sr-only" for="home-search">Describe your problem or question</label>
-        <input id="home-search" type="search" placeholder="What isn't working?" autocomplete="off" aria-controls="home-search-results" />
-        <button type="submit">Find help</button>
-      </form>
-      <div class="home-search-results" id="home-search-results" aria-label="Suggested help guides" hidden></div>
-    </div>
-    <div class="home-help-examples" aria-label="Popular questions">
-      <span>Try asking:</span>
-      <button type="button" class="home-chip" data-home-query="no lyrics over camera">No lyrics on the stream</button>
-      <button type="button" class="home-chip" data-home-query="mic cutting out">Mic cutting out</button>
-      <button type="button" class="home-chip" data-home-query="add song from multitracks">Add a song</button>
-      <button type="button" class="home-chip" data-home-query="obs wrong youtube event">Wrong livestream event</button>
-    </div>
+<div class="shell"><aside class="side"><button type="button" class="brand brand-home" data-page="home" aria-label="UCity Tech Hub — return to homepage"><img class="brand-logo" src="assets/ucity-logo.webp" alt="" width="48" height="48" decoding="async"><span class="brand-copy"><b>Tech Hub</b><small>WORSHIP PRODUCTION</small></span></button><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="mode-icon" aria-hidden="true">☾</span><span class="mode-label">Dark mode</span></button><button id="mobile-menu-button" class="mobile-menu-button" type="button" aria-controls="primary-navigation" aria-expanded="false">☰ Menu</button><nav class="nav" id="primary-navigation" aria-label="Main navigation"><span class="nav-section-label">Get started</span><button data-page="home" class="active">⌂ <span>Home</span></button><button data-page="library">⌕ <span>Find help</span></button><button data-page="training">◈ <span>Practice labs</span></button><button data-page="builder">▤ <span>Build Sunday</span></button><span class="nav-separator"></span><span class="nav-section-label">Resources</span><button data-page="equipment">▣ <span>Equipment</span></button><button data-page="resources">▶ <span>Guides & videos</span></button><button data-page="checklist">✓ <span>Service checklist</span></button><button data-page="report">＋ <span>Log an issue</span></button></nav><div class="side-bottom">For UCity production volunteers.<br>Confirm changes at rehearsal, not mid-service.<br><br><a id="doc-link" href="https://docs.google.com/document/d/1KtJIplYoLapMphvUACzoCZfeL9IqHzxYaZRRClpVs8M/edit" target="_blank" rel="noopener">↗ Living Google Doc</a></div></aside>
+<main class="main"><div class="site-searchbar" role="region" aria-label="Search help guides">
+  <div class="home-search-wrap">
+    <form id="home-search-form" class="home-search-form" role="search">
+      <span class="home-search-mark" aria-hidden="true">⌕</span>
+      <label class="sr-only" for="home-search">Search all UCity help guides</label>
+      <input id="home-search" type="search" placeholder="What's the issue or question?" autocomplete="off" aria-controls="home-search-results" aria-autocomplete="list">
+      <button type="submit">Search</button>
+    </form>
+    <div class="home-search-results" id="home-search-results" aria-label="Suggested help guides" hidden></div>
   </div>
-
-  <div class="home-section-top"><h2>Browse by topic</h2><p>Find the right guide, even if you're brand new.</p></div>
+</div>
+<section id="home-page" aria-label="UCity Tech Hub home">
+  <div class="home-help-examples" aria-label="Common questions">
+    <button type="button" class="home-chip" data-home-query="no lyrics over camera">No lyrics on the stream</button>
+    <button type="button" class="home-chip" data-home-query="mic cutting out">Mic cutting out</button>
+    <button type="button" class="home-chip" data-home-query="add song from multitracks">Add a song</button>
+    <button type="button" class="home-chip" data-home-query="obs wrong youtube event">Wrong livestream event</button>
+  </div>
+  <div class="home-section-top"><h2>Browse by topic</h2></div>
   <div class="home-topic-grid" aria-label="Technical help categories">
     <button type="button" class="home-topic home-topic--slides" data-home-category="ProPresenter">
       <span class="home-topic-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8h10M7 12h7"/></svg></span><span class="home-topic-arrow" aria-hidden="true">↗</span>
@@ -44,7 +39,7 @@
     </button>
   </div>
 
-  <div class="home-section-top"><h2>Learn, prepare &amp; practice</h2><p>Everything else, just a tap away.</p></div>
+  <div class="home-section-top"><h2>Learn, prepare &amp; practice</h2></div>
   <div class="home-feature-grid" aria-label="Training and planning tools">
     <button type="button" class="home-feature" data-home-page="builder"><span class="home-feature-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6"/></svg></span><span><b>Build Sunday</b><small>Practice assembling a full service</small></span><span aria-hidden="true">↗</span></button>
     <button type="button" class="home-feature" data-home-page="training"><span class="home-feature-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6M10 2v7L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 9V2M8 15h8"/></svg></span><span><b>Practice labs</b><small>Break and fix simulated equipment</small></span><span aria-hidden="true">↗</span></button>
@@ -58,7 +53,7 @@
     <button type="button" data-home-page="report">＋ Log a problem</button>
   </div>
 </section>
-<section id="library-page" class="hidden"><div class="mast"><div class="eyebrow">Worship production • Field guide</div><div class="headerline"><div><h1>Answers when <span class="hero-accent">it matters.</span></h1><p>Search local UCity repairs alongside practical manufacturer-based troubleshooting guides for the booth, stage, and livestream. Every general guide is marked as a reference, not a tested UCity fix.</p></div><div class="hero-actions"><button type="button" class="primary-btn" data-page="training">◈ Practice labs · 11 interactive</button><button type="button" class="outline-btn" data-page="builder">▤ Build Sunday</button><button id="copy-report-top" class="outline-btn">＋ Log issue</button></div></div></div><div class="stats" id="stats"></div><div id="quick-searches" class="quick-searches" aria-label="Common searches"><b>Common searches</b><button data-query="silent mic">Silent microphone</button><button data-query="black">Black screen</button><button data-query="warning triangle">Slide warning</button><button data-query="wireless">Wireless dropouts</button><button data-query="echo">Echo / doubled audio</button><button data-query="DMX">Lighting / DMX</button><button data-query="YouTube">YouTube livestream</button></div><div class="toolrow"><label class="sr-only" for="search">Search entries</label><input id="search" class="search" type="search" placeholder="Describe what went wrong, e.g. “no lyrics over camera”…" autocomplete="off"><label class="sr-only" for="status-filter">Filter status</label><select id="status-filter"><option value="all">All statuses</option><option value="confirmed">Confirmed</option><option value="workaround">Workarounds</option><option value="open">Open UCity cases</option><option value="reference">General references</option><option value="saved">My saved</option></select></div><div class="tags" id="filters"></div><div id="search-insights" class="search-insights" role="status" aria-live="polite"></div><div class="results" id="case-grid"></div><button type="button" class="browse-more" id="browse-more" hidden>Show more help guides ↓</button><p class="footline">Local bookmarks and notes are saved only on this device; this starter does not sync between volunteers.</p></section>
+<section id="library-page" class="hidden"><div class="library-intro"><h1>Help guides</h1><div class="hero-actions"><button type="button" class="outline-btn" data-page="training">Practice labs</button><button type="button" class="outline-btn" data-page="builder">Build Sunday</button><button id="copy-report-top" class="outline-btn">Log issue</button></div></div><div class="stats" id="stats"></div><div id="quick-searches" class="quick-searches" aria-label="Common searches"><b>Common searches</b><button data-query="silent mic">Silent microphone</button><button data-query="black">Black screen</button><button data-query="warning triangle">Slide warning</button><button data-query="wireless">Wireless dropouts</button><button data-query="echo">Echo / doubled audio</button><button data-query="DMX">Lighting / DMX</button><button data-query="YouTube">YouTube livestream</button></div><div class="toolrow"><input id="search" type="hidden" value=""><label class="sr-only" for="status-filter">Filter status</label><select id="status-filter"><option value="all">All statuses</option><option value="confirmed">Confirmed</option><option value="workaround">Workarounds</option><option value="open">Open UCity cases</option><option value="reference">General references</option><option value="saved">My saved</option></select></div><div class="tags" id="filters"></div><div id="search-insights" class="search-insights" role="status" aria-live="polite"></div><div class="results" id="case-grid"></div><button type="button" class="browse-more" id="browse-more" hidden>Show more help guides ↓</button><p class="footline">Local bookmarks and notes are saved only on this device; this starter does not sync between volunteers.</p></section>
 <section id="training-page" class="hidden">
   <div class="eyebrow">UCity production training · hands-on safe zone</div>
   <h1 class="section-title lab-page-title">Break it here. Fix it here. Learn it here.</h1>

@@ -72,3 +72,11 @@
 - Use authentic UCity Church supplied mark in the site header, favicon and home-screen shortcut icon.
 - Whole logo + Tech Hub name becomes a Home navigation button across pages, with keyboard focus and mobile menu behavior.
 - Preserve original logo artwork in both site-wide light and dark themes.
+
+## v1.9 — December 22, 2026
+
+- Made one search bar persist across all app sections, sticky below the phone header.
+- Search submission and predefined prompt taps open the highest-ranked guide; zero matches fall back to full results and typed suggestions still offer alternatives.
+- Removed homepage marketing introduction and duplicate search button; left topic cards and training shortcuts intact.
+- Simplified Knowledge Base intro and eliminated duplicate library search field, preserving a hidden query filter for result navigation.
+- Added search routing regression tests, kept keyboard navigation and light/dark theming.

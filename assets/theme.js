@@ -25,9 +25,8 @@
       refresh();
     });
     const focusFind=()=>{
-      document.querySelector('.nav [data-page="home"]')?.click();
       const input=document.getElementById('home-search');
-      if(input){input.focus({preventScroll:true});input.scrollIntoView({block:'center',behavior:'smooth'});}
+      if(input){input.focus({preventScroll:true});input.scrollIntoView({block:'nearest',behavior:'smooth'});}
     };
     find?.addEventListener('click',focusFind);
     document.addEventListener('keydown',e=>{
