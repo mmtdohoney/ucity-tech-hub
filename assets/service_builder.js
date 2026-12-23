@@ -32,7 +32,7 @@ const defaults=()=>[
 ].map((x,i)=>({...x,id:'s-'+i}));
 const key='ucity:service-builder:v2';let state;
 try{let s=JSON.parse(localStorage.getItem(key)||'null');state=s&&Array.isArray(s.items)&&s.items.length<80?s:{name:'Sunday service — practice',items:defaults(),selected:2,tab:'Library',query:'',counter:50};}catch{state={name:'Sunday service — practice',items:defaults(),selected:2,tab:'Library',query:'',counter:50};}
-let feedback='', previewIndex=0;const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
+const rehearsal=window.UCITY_SUNDAY_REHEARSAL;let feedback='', previewIndex=0, mobilePane='playlist', run=rehearsal?.create();const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
 function stats(){const missing=state.items.filter(x=>!x.ready).length;return {missing,total:state.items.length,done:state.items.length-missing};}
 function available(){const q=state.query.trim().toLowerCase();return originals.filter(x=>(state.tab!=='MultiTracks'||x.kind==='Song')&&(!q||x.title.toLowerCase().includes(q)));}
 function moveItem(from,to){
@@ -48,7 +48,7 @@ function samplePreview(item){
  previewIndex=Math.min(previewIndex,slides.length-1);
  return '<div class="builder-preview"><div class="builder-preview-heading"><b>Presentation preview</b><small>Example slides only</small></div><div class="builder-preview-screen"><span>'+esc(item.ready?item.title:'Choose content for this item')+'</span><small>'+esc(slides[previewIndex])+'</small></div><div class="builder-thumbnails">'+slides.map((label,i)=>'<button type="button" class="builder-thumb" data-preview="'+i+'" aria-pressed="'+(i===previewIndex)+'"><span class="builder-thumb-screen">'+esc(label)+'</span><small>'+(i+1)+' · '+esc(label)+'</small></button>').join('')+'</div></div>';
 }
-function render(){const s=stats(),selected=state.items[state.selected];root.innerHTML=`
+function render(){const s=stats(),selected=state.items[state.selected];if(rehearsal)previewIndex=Math.max(0,Math.min(previewIndex,rehearsal.slides(selected).length-1));root.innerHTML=`
 
 <h1 class="section-title">Build a Sunday service</h1>
 <p class="lede">Practice building a service: find songs, fill the playlist and check the order. Nothing here changes real equipment or songs.</p>
@@ -62,7 +62,9 @@ function render(){const s=stats(),selected=state.items[state.selected];root.inne
 <li>Use <b>Reflow</b> to adjust slide/line breaks and <b>Edit</b> or a <b>Theme</b> for typography. Return to <b>Show</b> when finished. Verify both Projector and Lower Thirds Looks before rehearsal.</li>
 <li>Walk the whole playlist in order, checking missing-media warnings, sermon slides, announcements, timers, cues, and a blank/clear moment before the message. Make a rehearsal-safe backup.</li>
 </ol><p><a href="https://support.renewedvision.com/hc/en-us/articles/9808905773715-How-to-Use-Quick-Search-within-ProPresenter" target="_blank" rel="noopener noreferrer">Official Quick Search guide ↗</a> · <a href="https://support.renewedvision.com/hc/en-us/articles/360041344234-Building-your-Playlist-in-ProPresenter" target="_blank" rel="noopener noreferrer">Official playlist guide ↗</a> · <a href="https://support.renewedvision.com/hc/en-us/articles/4412207810323-MultiTracks-Integration" target="_blank" rel="noopener noreferrer">Official MultiTracks integration ↗</a></p></details></div>
-<div class="builder-workspace-bar"><span>▤ Service workspace</span><span>${s.done} of ${s.total} items ready</span></div><div class="builder-layout"><section class="builder-panel" aria-label="Service running order">
+<div class="builder-workspace-bar"><span>▤ Service workspace</span><span>${s.done} of ${s.total} items ready</span></div>
+<div class="builder-pane-tabs" aria-label="Workshop areas">${[['playlist','1. Playlist'],['library','2. Find content'],['slides','3. Slides & outputs']].map(([tab,label])=>'<button type="button" data-pane="'+tab+'" aria-pressed="'+(tab===mobilePane)+'">'+label+'</button>').join('')}</div>
+${feedback?'<div class="builder-feedback builder-workspace-feedback" role="status">'+esc(feedback)+'</div>':''}<div class="builder-layout" data-pane="${mobilePane}"><section class="builder-panel builder-playlist-panel" aria-label="Service running order">
 <div class="builder-header"><h2>Service playlist</h2><span>${s.done}/${s.total} assigned</span></div>
 <label for="builder-name" class="builder-label">Rehearsal playlist name</label><input id="builder-name" class="builder-input" value="${esc(state.name)}" maxlength="100">
 <p class="builder-muted">Tap a row to select it. Hold the grip ⠿ and drag to move it, or use ↑ / ↓.</p>
@@ -78,12 +80,11 @@ function render(){const s=stats(),selected=state.items[state.selected];root.inne
 <div class="builder-library">${available().length?available().map(x=>`<div class="builder-result"><div><b>${esc(x.title)}</b><small>${esc(x.kind)} · ${state.tab==='Library'?'existing presentation example':'catalog example'}</small></div><button type="button" data-pick="${esc(x.title)}">${state.tab==='Library'?'Use':'Import sample'}</button></div>`).join(''):`<p class="builder-muted">No sample match. ${state.tab==='Library'?'Try another title or use MultiTracks.':'A real MultiTracks account may have more songs than this demo.'}</p>`}</div>
 <div class="builder-custom"><label for="builder-custom-title" class="builder-label">Can't find it? Add a practice title</label><input id="builder-custom-title" class="builder-input" placeholder="Song title or custom item"><button type="button" class="builder-primary" data-action="custom">Use custom title</button></div>
 ${selected?`<div class="builder-slot"><label><input id="builder-ready" type="checkbox" ${selected.ready?'checked':''}> Mark selected item as linked / checked</label><small>Useful for rehearsing a manual announcement or a non-song item.</small></div>`:''}
-${samplePreview(selected)}<button type="button" class="builder-find-mobile outline-btn" data-action="playlist">↑ Back to playlist</button></section></div>
-${feedback?`<div class="builder-feedback" role="status">${esc(feedback)}</div>`:''}
+${rehearsal?'<button type="button" class="outline-btn builder-open-slides" data-action="slides">Practice slides &amp; outputs →</button>':samplePreview(selected)}<button type="button" class="builder-find-mobile outline-btn" data-action="playlist">↑ Back to playlist</button></section>${rehearsal?rehearsal.render(selected,previewIndex,run):''}</div>
 <div class="builder-help"><h2>Before Sunday, verify these</h2><ul><li>Correct scheduled date and service order; no leftover slides from last week.</li><li>Songs use existing prepared UCity presentations wherever possible.</li><li>Song arrangements match worship leader's plan; each repeat uses the right verse/chorus order.</li><li>Announcements, Community Break, Sermon, Closing Worship and Benediction are present.</li><li>No missing media, wrong timers, accidental audio tracks or unnecessary transitions.</li><li>Projector, confidence screen and Lower Thirds each show their intended Looks.</li><li>OBS/YouTube planned event date is independently confirmed.</li></ul></div>`;
 if(window.UCITY_GLOSSARY){
  const glossary=window.UCITY_GLOSSARY;
- for(const selector of ['.builder-guide','.builder-help']){
+ for(const selector of ['.builder-guide','.builder-help','.rehearsal-mission']){
   const panel=root.querySelector(selector);if(!panel)continue;
   let count=0;for(const item of panel.querySelectorAll('li'))count+=glossary.decorate(item,'ProPresenter');
   if(count){const target=panel.querySelector('details')||panel;glossary.addHint(target,target.querySelector('ol,ul'))}
@@ -94,18 +95,26 @@ root.querySelector('#builder-search').addEventListener('input',e=>{state.query=e
 const section=root.querySelector('.builder-library');const rows=available();section.innerHTML=rows.length?rows.map(x=>`<div class="builder-result"><div><b>${esc(x.title)}</b><small>${esc(x.kind)} · ${state.tab==='Library'?'existing presentation example':'catalog example'}</small></div><button type="button" data-pick="${esc(x.title)}">${state.tab==='Library'?'Use':'Import sample'}</button></div>`).join(''):'<p class="builder-muted">No sample match; try a different title or the other tab.</p>';});
 }
 root.addEventListener('click',async e=>{const el=e.target.closest('button,[data-choose]');if(!el)return;
+if(el.dataset.pane){mobilePane=el.dataset.pane;render();return}
 if(el.dataset.move!==undefined){const i=Number(el.dataset.move);moveItem(i,i+Number(el.dataset.dir));return}
 if(el.dataset.dragIndex!==undefined)return;
-if(el.dataset.action==='find'){root.querySelector('#builder-content-panel').scrollIntoView({block:'start',behavior:'smooth'});return}
-if(el.dataset.action==='playlist'){root.querySelector('.builder-workspace-bar').scrollIntoView({block:'start',behavior:'smooth'});return}
-if(el.dataset.remove!==undefined){const i=Number(el.dataset.remove);state.items.splice(i,1);state.selected=Math.max(0,Math.min(state.selected,state.items.length-1));feedback='Removed from the simulated playlist only.';save();render();return}
+if(el.dataset.action==='find'){mobilePane='library';render();root.querySelector('#builder-content-panel').scrollIntoView({block:'start',behavior:'smooth'});return}
+if(el.dataset.action==='playlist'||el.dataset.action==='slides'){mobilePane=el.dataset.action;render();root.querySelector(el.dataset.action==='slides'?'#builder-rehearsal-panel':'.builder-workspace-bar').scrollIntoView({block:'start',behavior:'smooth'});return}
+if(rehearsal&&['show-slide','next-slide','clear-screens','verify-screens'].includes(el.dataset.action)){
+ const item=state.items[state.selected],act=el.dataset.action;
+ if(act==='clear-screens'){rehearsal.clear(run);feedback='Sample screens cleared. The active layout is unchanged.'}
+ else if(act==='verify-screens'){feedback=rehearsal.verify(run,item)?'Confidence screen fix verified for this example.':'Show a lyric slide after applying Lyrics to its Intro action.'}
+ else {if(act==='next-slide')previewIndex=Math.min(previewIndex+1,rehearsal.slides(item).length-1);feedback=rehearsal.trigger(run,item,previewIndex)?'Slide sent to the three simulated screens.':'Choose a linked presentation slide first.'}
+ render();return;
+}
+if(el.dataset.remove!==undefined){const i=Number(el.dataset.remove);const selectedId=state.items[state.selected]?.id;state.items.splice(i,1);const preserved=state.items.findIndex(x=>x.id===selectedId);state.selected=preserved>=0?preserved:Math.max(0,Math.min(i,state.items.length-1));previewIndex=0;feedback='Removed from the simulated playlist only.';save();render();return}
 if(el.dataset.preview!==undefined){previewIndex=Number(el.dataset.preview);render();return}
 if(el.dataset.choose!==undefined){previewIndex=0;state.selected=Number(el.dataset.choose);feedback='';save();render();return}
 if(el.dataset.tab){state.tab=el.dataset.tab;feedback='';save();render();return}
 if(el.dataset.add){state.counter=(state.counter||50)+1;let item={id:'s-'+state.counter,type:el.dataset.add,title:'New '+el.dataset.add,source:'Placeholder',ready:false};state.items.push(item);state.selected=state.items.length-1;state.query='';feedback='Added a new practice item.';save();render();return}
-if(el.dataset.pick!==undefined){previewIndex=0;const sample=originals.find(x=>x.title===el.dataset.pick);if(!sample)return;if(!state.items.length){state.items=defaults();state.selected=2;}state.items[state.selected]={...state.items[state.selected],title:sample.title,type:sample.kind,source:state.tab==='Library'?'Example Library':'Example MultiTracks Import',ready:true};feedback=state.tab==='Library'?`Used ${sample.title} from the simulated existing library.`:`Simulated importing ${sample.title}. In real ProPresenter, confirm subscription and choose import options.`;save();render();return}
-if(el.dataset.action==='custom'){let value=root.querySelector('#builder-custom-title').value.trim();if(!value)return;value=value.slice(0,120);if(!state.items.length){state.items=defaults();state.selected=2;}state.items[state.selected]={...state.items[state.selected],title:value,type:'Song',source:'Custom sample',ready:true};feedback='Practice title added. This does not create a real ProPresenter song.';save();render();return}
-if(el.dataset.action==='reset'){if(!confirm('Reset only this simulated Sunday playlist?'))return;state={name:'Sunday service — practice',items:defaults(),selected:2,tab:'Library',query:'',counter:50};feedback='Practice playlist reset. No real files changed.';save();render();return}
+if(el.dataset.pick!==undefined){previewIndex=0;const sample=originals.find(x=>x.title===el.dataset.pick);if(!sample)return;if(!state.items.length){state.counter=(state.counter||50)+1;state.items.push({id:'s-'+state.counter,type:'Song',title:'New Song',ready:false,source:'Placeholder'});state.selected=0;}state.items[state.selected]={...state.items[state.selected],title:sample.title,type:sample.kind,stageActions:state.items[state.selected].title===sample.title?state.items[state.selected].stageActions:{},source:state.tab==='Library'?'Example Library':'Example MultiTracks Import',ready:true};feedback=state.tab==='Library'?`Used ${sample.title} from the simulated existing library.`:`Simulated importing ${sample.title}. In real ProPresenter, confirm subscription and choose import options.`;save();render();return}
+if(el.dataset.action==='custom'){let value=root.querySelector('#builder-custom-title').value.trim();if(!value)return;value=value.slice(0,120);if(!state.items.length){state.counter=(state.counter||50)+1;state.items.push({id:'s-'+state.counter,type:'Song',title:'New Song',ready:false,source:'Placeholder'});state.selected=0;}state.items[state.selected]={...state.items[state.selected],title:value,type:'Song',stageActions:{},source:'Custom sample',ready:true};feedback='Practice title added. This does not create a real ProPresenter song.';save();render();return}
+if(el.dataset.action==='reset'){if(!confirm('Reset only this simulated Sunday playlist?'))return;state={name:'Sunday service — practice',items:defaults(),selected:2,tab:'Library',query:'',counter:50};feedback='Practice playlist reset. No real files changed.';previewIndex=0;mobilePane='playlist';run=rehearsal?.create();save();render();return}
 if(el.dataset.action==='copy'){const text='# '+state.name+'\n\n'+state.items.map((x,i)=>`${i+1}. ${x.title} [${x.type}]${x.ready?'':' (needs content)'}`).join('\n')+'\n\nTraining example only — verify actual ProPresenter items before service.';try{await navigator.clipboard.writeText(text);feedback='Practice service order copied.'}catch{feedback='Clipboard unavailable; use browser copy options.'}render();return}
 });
 // A dedicated grip allows normal page scrolling outside the drag target.
@@ -167,9 +176,13 @@ root.addEventListener('pointermove',e=>{
 root.addEventListener('pointerup',e=>{if(drag?.pointer===e.pointerId){drag.x=e.clientX;drag.y=e.clientY;markDrop();endDrag(true)}});
 root.addEventListener('pointercancel',e=>{if(drag?.pointer===e.pointerId)endDrag()});
 root.addEventListener('lostpointercapture',e=>{if(drag?.pointer===e.pointerId)endDrag()});
-root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-index]'))e.preventDefault()});
+root.addEventListener('contextmenu',e=>{
+ if(e.target.closest('[data-drag-index]'))e.preventDefault();
+ const tile=e.target.closest('.rehearsal-tile');
+ if(tile&&rehearsal){e.preventDefault();previewIndex=Number(tile.dataset.preview);render();const control=root.querySelector('#builder-stage-action');control?.focus();control?.scrollIntoView({block:'nearest'});}
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag)endDrag()});
-root.addEventListener('change',e=>{if(e.target.id==='builder-ready'&&state.items[state.selected]){state.items[state.selected].ready=e.target.checked;feedback='Simulated item readiness updated.';save();render();}});
+root.addEventListener('change',e=>{if(e.target.id==='builder-stage-action'&&rehearsal){if(rehearsal.setAction(state.items[state.selected],previewIndex,e.target.value)){run.verified=false;feedback='Action saved to this practice slide. Show it to apply the layout.';save();render()}return}if(e.target.id==='builder-ready'&&state.items[state.selected]){state.items[state.selected].ready=e.target.checked;feedback='Simulated item readiness updated.';save();render();}});
 window.UCITY_OPEN_BUILDER=()=>{const nav=document.querySelector('[data-page="builder"]');if(nav)nav.click();};
 render();
 })();

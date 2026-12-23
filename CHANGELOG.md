@@ -136,3 +136,10 @@
 - Added a twelfth interactive practice lab: missing singers in the Keys personal ME-1 mix. The example uses fictional key assignments and two distinct faults (unassigned source and muted/off-center source). Includes comparison with another musician, symbolic volume controls, source assignment, mute, pan, two-ear visual signal check, verification and reset.
 - Linked applicable ME-1 guides to the new lab, using the actual UCity ME-1 photo on the practice card. No real audio or mixer changes; model levels are not hearing-exposure measurements. Linked the manufacturer's ME-1 Getting Started Guide.
 - Added a searchable technical glossary inside Guides & videos, using the same 125 definitions as the inline tap-to-explain feature. Exact terms rank first, with related meanings searchable too.
+
+## v1.18 — December 23, 2026
+
+- Build Sunday now has distinct Playlist, Find content, and Slides & outputs areas on phones and tablets; the full work area is visible on larger screens. Existing mouse/hold-drag playlist ordering and arrow controls are preserved.
+- Added a cue rehearsal: choose slide thumbnails, set a per-slide Confidence stage action, show slides, step forward and clear sample screens. Independently preview the Projector, Confidence and Lower Thirds feed. The first opening song has a fictional Intro action that mirrors the projector until the trainee fixes it and sends the following lyric slide.
+- Embedded the two real UCity ProPresenter photos with the actual Stage → Confidence → Lyrics workflow and the official Stage Screen guide. Illustrations and output text are original, simplified examples, not connected to the real software.
+- Redesigned the ME-1 practice faceplate and dLive mix exercise with physical cues (numbered illuminated keys, yellow status display, rotary markers, vertical faders and channel labels); all labs have an expandable equipment photo reference. Real controls/routing may differ, levels remain symbolic.
