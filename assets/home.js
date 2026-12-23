@@ -155,7 +155,10 @@
     button.addEventListener('click', () => categoryLibrary(button.dataset.homeCategory));
   });
   document.querySelectorAll('[data-home-page]').forEach(button => {
-    button.addEventListener('click', () => navigate(button.dataset.homePage));
+    button.addEventListener('click', () => {
+      if(button.dataset.homePage==='library'){input.value='';prepareLibrary('');}
+      else navigate(button.dataset.homePage);
+    });
   });
   document.querySelectorAll('[data-home-saved]').forEach(button => button.addEventListener('click', () => {
     prepareLibrary('');input.value='';

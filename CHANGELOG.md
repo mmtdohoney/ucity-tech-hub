@@ -162,3 +162,7 @@
 - Added 15 general troubleshooting guides (110 total) and five official external references (77 total). New topics include dLive group mute and mix selection, gain, channel layers, one-sided sound, Stage Only, confidence timers/next lyrics, Bible passages, ATEM recording and multiview, Mac displays, and Hog Grand Master/programming.
 - Organized all guides into 16 task collections under four departments; added compact, fully tappable result rows, a Saved guides shortcut, expandable filters and concise related links.
 - Kept search, navigation, safe steps, troubleshooting details, bookmarks, local notes and practice tools available. Added specific search intent for stage timers and next lyrics to avoid incorrectly presenting the mirroring repair.
+
+## v1.21.1 — December 23, 2026
+
+- Made the All help guides shortcut reset old filters, and paginated the official reference shelf so only 12 resources appear at once.
