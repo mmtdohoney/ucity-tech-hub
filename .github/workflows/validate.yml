@@ -33,6 +33,8 @@ jobs:
         run: node tests/plain_builder_check.js
       - name: Validate inline glossary and accessibility state
         run: node tests/glossary_check.js
+      - name: Check ME-1 practice model and searchable glossary
+        run: node tests/me1_lab_check.js
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py
 

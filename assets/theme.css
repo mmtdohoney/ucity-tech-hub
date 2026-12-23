@@ -418,3 +418,58 @@ html[data-theme="dark"] .release-status[data-state="update"] #release-reload {co
 .glossary-location{display:inline;color:var(--app-text)}
 .pill .glossary-definition{white-space:normal}
 @media(pointer:coarse){.glossary-term{padding-block:5px;margin-block:-5px}}
+
+/* Personal monitor practice: original, touch-first teaching surface. */
+.me1-scope{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--app-line);background:var(--surface-alt);border-radius:10px;padding:12px;margin-bottom:12px}
+.me1-scope>div{flex:1;min-width:115px;display:flex;flex-direction:column;gap:3px}
+.me1-scope>div b{font-size:.87rem;color:var(--app-text)}.me1-scope>div span{font-size:.78rem;color:var(--app-muted)}
+.me1-workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:14px;align-items:start}
+.me1-device{background:#172632;border:1px solid #364d60;color:#f0f6fb;border-radius:16px;padding:14px;min-width:0}
+.me1-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.me1-title b,.me1-title small{display:block}.me1-title b{font-size:1rem}.me1-title small{font-size:.75rem;color:#b4c7d5}
+.me1-mode{padding:5px 9px;background:#294a55;border:1px solid #4b7380;color:#d7f1ea;border-radius:6px;font-size:.72rem;font-weight:750}
+.me1-screen{background:#0c1921;border:1px solid #4c6975;border-radius:10px;padding:12px;margin-bottom:12px;min-height:90px;display:grid;gap:4px}
+.me1-screen>span{font-size:.7rem;color:#b0c9d3;font-weight:700;letter-spacing:.06em}
+.me1-screen>strong{font-size:1.35rem;color:#c9eecc;overflow-wrap:anywhere}
+.me1-screen>div{display:flex;gap:12px;flex-wrap:wrap;font-size:.77rem;color:#b4d4db}
+.me1-keygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.me1-key{display:flex;flex-direction:column;text-align:left;align-items:flex-start;gap:3px;min-width:0;min-height:70px;background:#253746;color:#e6f1fa;border:1px solid #496273;padding:7px;border-radius:8px;overflow-wrap:anywhere;line-height:1.25}
+.me1-key-num{font-size:.72rem;font-weight:800;color:#b4d4df}.me1-key b{font-size:.8rem;line-height:1.3}.me1-key small{font-size:.65rem;color:#bacdd8}
+.me1-key.selected{background:#3b5f64;border-color:#bce8c7;box-shadow:0 0 0 1px #bce8c7}
+.me1-key.muted small{color:#ffd0af;font-weight:bold}
+.me1-main-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.me1-field{display:grid;gap:6px;min-width:0;font-size:.78rem;font-weight:650;color:inherit}
+.me1-field select{min-height:44px;width:100%;min-width:0;border:1px solid #6a8390;background:#203744;color:#fff;border-radius:8px;padding:8px;font-size:.88rem}
+.me1-field select:disabled{opacity:.55}
+.me1-selected-controls{background:#0f202b;border-radius:10px;padding:11px;border:1px solid #3a5266}
+.me1-control-heading{display:flex;gap:7px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.me1-selected-controls p,.me1-note{font-size:.78rem;line-height:1.5;margin:8px 0}
+.me1-device .me1-note,.me1-selected-controls p{color:#b4c9d7}
+.me1-btn{border:1px solid var(--app-strong-line);background:var(--surface);color:var(--app-text);min-height:44px;border-radius:8px;padding:8px 11px;font-size:.8rem;font-weight:700;text-align:center}
+.me1-device .me1-btn{background:#2b4453;color:#fff;border-color:#6b8793}
+.me1-device .me1-muted{color:#ffdfbe;border-color:#ffcb9f}
+.me1-monitor{background:var(--surface);border:1px solid var(--app-line);border-radius:12px;padding:14px;min-width:0}
+.me1-monitor h3{font-size:1rem;margin:0 0 12px;color:var(--app-text)}
+.me1-monitor .me1-field select{background:var(--surface);color:var(--app-text);border-color:var(--app-strong-line)}
+.me1-monitor .me1-note{color:var(--app-muted)}
+.me1-hearing{margin:10px 0;display:grid;gap:6px}
+.me1-hearing-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.78fr));gap:6px;align-items:center;font-size:.79rem}
+.me1-ear{background:var(--surface-alt);border:1px solid var(--app-line);border-radius:6px;text-align:center;padding:7px 4px;color:var(--app-muted);font-size:.72rem;font-weight:650}
+.me1-ear.present{background:var(--app-accent-soft);color:var(--app-accent);border-color:var(--app-strong-line)}
+.me1-table-head{font-size:.69rem;color:var(--app-muted);text-align:center}.me1-table-head span:first-child{text-align:left}
+.me1-primary{background:#246f88;border-color:#246f88;color:white;width:100%;margin:3px 0 6px}
+.me1-monitor a{font-size:.8rem}
+@media(max-width:850px){.me1-workspace{grid-template-columns:1fr}}
+@media(max-width:380px){.me1-device{padding:9px}.me1-keygrid{gap:4px}.me1-key{padding:5px;min-height:64px}.me1-key b{font-size:.71rem}.me1-key small{font-size:.61rem}.me1-main-controls{gap:6px}.me1-field select{padding:5px}}
+.glossary-directory{margin:18px 0;background:var(--surface);border:1px solid var(--app-line);border-radius:11px}
+.glossary-directory>summary{padding:14px 16px;font-weight:750;min-height:48px;cursor:pointer;color:var(--app-accent)}
+.glossary-directory[open]>summary{border-bottom:1px solid var(--app-line)}
+.glossary-directory-body{padding:14px 16px}
+.glossary-directory-body label{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px}
+.glossary-directory-body input{width:100%;min-height:44px;border-radius:8px;padding:9px 12px;background:var(--surface);color:var(--app-text);border:1px solid var(--app-strong-line)}
+#glossary-result-count{font-size:.77rem;color:var(--app-muted);margin:9px 0}
+.glossary-directory-item{border-bottom:1px solid var(--app-line)}
+.glossary-directory-item summary{cursor:pointer;padding:10px 4px;color:var(--app-text);font-weight:700;min-height:44px}
+.glossary-directory-item p{margin:5px 6px 12px;font-size:.88rem;line-height:1.5;color:var(--app-muted)}
+#glossary-more{margin-top:12px;min-height:44px}
+#glossary-more[hidden]{display:none}

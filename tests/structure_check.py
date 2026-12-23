@@ -7,14 +7,14 @@ root=Path(__file__).resolve().parents[1]
 app=(root/'index.html').read_text()
 labs=(root/'assets/labs.js').read_text()
 lab_ids=re.findall(r"\{id:'([^']+)',cat:", labs)
-assert len(lab_ids)==11, (len(lab_ids),lab_ids)
+assert len(lab_ids)==12, (len(lab_ids),lab_ids)
 assert len(set(lab_ids))==len(lab_ids)
 for name in ('data.js','app.js','resources.js','labs.js'):
     assert re.search(r'src="assets/'+re.escape(name)+r'(?:\?[^"]*)?"',app),name
 for name in ('style.css','labs.css'):
     assert re.search(r'href="assets/'+re.escape(name)+r'(?:\?[^"]*)?"',app),name
 for img in re.findall(r"pic:'([^']+)'", labs):
-    assert (root/'assets/images'/f'{img}.jpg').is_file(),img
+    assert (root/'assets/images'/(img+('.webp' if img=='me1-keys' else '.jpg'))).is_file(),img
 assert 'screen-looks' in labs and 'renderScreenLooks' in labs
 for name in ('labs.js','app.js','resources.js','data.js'):
     result=subprocess.run(['node','--check',str(root/'assets'/name)],capture_output=True,text=True)
@@ -33,5 +33,5 @@ for photo in ('confidence-add-action.webp','confidence-lyrics-layout.webp'):
 assert not (root/'dist/.github').exists()
 assert not (root/'dist/docs').exists()
 assert not (root/'dist/tests').exists()
-print('PASS: 11 labs, required JS/CSS, 19 JPG photos + original ME-1 WebP, safe holding/full build isolation.')
+print('PASS: 12 labs, required JS/CSS, 19 JPG photos + original ME-1 WebP, safe holding/full build isolation.')
 

@@ -4,7 +4,7 @@
 const $=s=>document.querySelector(s);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const checked=x=>x?'checked':'';const sel=(a,b)=>a===b?'selected':'';
-const img=name=>'assets/images/'+name+'.jpg';
+const img=name=>'assets/images/'+name+(name==='me1-keys'?'.webp':'.jpg');
 const labs=[
  {id:'lower-thirds',cat:'VIDEO + PROPRESENTER',duration:'7 min',title:'Bring back Lower Thirds',desc:'Repair mirrored displays, choose the correct screen output, and key lyrics over a camera.',pic:'disconnected',caseId:'VID-001',difficulty:'Beginner',hints:[
  'First inspect the Mac display mode. In our actual incident, BMD HDMI was mirroring another display.',
@@ -22,6 +22,11 @@ const labs=[
  'First select the Lower Thirds output in the simulated Screen Looks panel. The Projector is already correct; do not change it.',
  'Choose the Lower Thirds Theme, leave the Slide layer on, and disable the unwanted Media layer on Lower Thirds only.',
  'Confirm the Lower Thirds screen goes to BMD HDMI with a green background, then inspect both output previews before completing the lab.' ]},
+ {id:'me1-vocals',cat:'AUDIO + IN-EARS',duration:'6 min',title:'Fix missing vocals in the Keys in-ears',desc:'Trace missing voices, choose the correct ME-1 source, and check mute, level and pan without touching the house mix.',pic:'me1-keys',caseId:'AUD-006',difficulty:'Beginner',hints:[
+ 'First use Check another musician. If the other mixes work, leave the main console alone.',
+ 'Turn the practice Master Level to Minimum and Local Mic to Off. Select the first unassigned key, enter Setup (Shift + Group) and assign Vocal B.',
+ 'Exit Setup. Select Vocal B and set its example Level to Balanced, then select Vocal C, unmute it and center its Pan.',
+ 'Choose both earpieces and Low master output for this model. Check both ear indicators and Verify personal mix. Real hearing safety depends on actual ear-level sound, not these labels.' ]},
  {id:'stream-audio',cat:'AUDIO',duration:'6 min',title:'Hear every singer on the stream',desc:'Compare the room mix with a simulated independent Aux used for broadcast.',pic:'dlive',caseId:'AUD-001',difficulty:'Beginner',hints:[
  'Both singers are present in the room, so avoid raising the house faders to fix a stream-only issue.',
  'In this specific exercise the stream is an AUX. Select the Stream Aux mix to reveal its send faders.',
@@ -52,6 +57,7 @@ const labs=[
  'Keep the intended dLive audio source on, switch off the unintended camera audio, and confirm the stream sounds clean. Actual UCity cause is unconfirmed.' ]}
 ];
 const defaults={
+ 'me1-vocals':()=>window.UCITY_ME1_LAB.create(),
  'lower-thirds':()=>({extended:false,output:'Disconnected: Display 3',program:'1',key:false,media:false}),
  'pastor-camera':()=>({cable:'2',preview:'1',program:'1',lcd:false,checkedOriginal:false}),
  'propresenter':()=>({mode:'Show',selected:0,labels:['Verse 1','','','','','',''],font:'Avenir',fontSize:36,slides:[{text:'You are the light / that leads us home',f:'Avenir',size:36},{text:'In the quiet we will sing',f:'Avenir',size:36},{text:'Your mercy meets us / in the morning',f:'Avenir',size:36},{text:'We lift our hearts / to the coming King',f:'Avenir',size:36},{text:'Hope will rise / beyond the shadow',f:'Avenir',size:36},{text:'Every voice will join the song',f:'Avenir',size:36},{text:'The light is shining still',f:'Avenir',size:36}],clip:null,edited:false,pasted:false,expanded:false,arrangement:['Verse 1']}),
@@ -78,6 +84,7 @@ const feedback=(status,text)=>`<div class="lab-feedback ${status}" role="status"
 const stepBox=(title,desc)=>`<div class="lab-brief"><b>${esc(title)}</b><p>${desc}</p></div>`;
 const control=(label,content)=>`<div class="lab-control"><label>${label}</label>${content}</div>`;
 function evaluate(){const s=run, id=current;
+ if(id==='me1-vocals')return window.UCITY_ME1_LAB.evaluate(s);
  if(id==='lower-thirds'){
   if(!s.extended)return ['danger','Input 4 is getting a mirrored copy of the full-screen slides. Extend the BMD HDMI display first.'];
   if(s.output!=='BMD HDMI')return ['warn','The Mac wallpaper is visible on HDMI 4, but ProPresenter has not been assigned to that screen.'];
@@ -204,7 +211,7 @@ return stepBox('The real report','Pastor headset sounded like a crackling record
 `<div class="lab-dual"><div class="lab-cpanel"><h3>Shure receiver + pastor bodypack</h3><div class="lab-segment">${B(s.rfChecked?'✓ RF checked':'1. Inspect RF + battery','mic-rf','',s.rfChecked?'lab-ok':'')}${B(s.movementTest?'✓ Movement test done':'2. Gentle movement test','mic-move','',s.movementTest?'lab-ok':'')}${B(s.retuned?'Restore radio channel':'Retune live — wrong choice','mic-retune','',s.retuned?'lab-key-on':'')}</div>${control('Headset cable connected to bodypack',O('headset',['Original headset cable','Known-good headset cable'],s.headset))}${B(s.cleanCheck?'✓ Clear audio verified':'3. Confirm clean audio','mic-verify')}<p class="lab-help">A stable RF meter with bad audio can indicate a capsule, connector, bodypack input or audio cable problem. It does not prove which one without isolation.</p></div><div class="lab-cpanel"><h3>Simulated signal indicators</h3><div class="lab-meter-row"><span>RF level</span><div><i style="width:${s.retuned?'2':'83'}%"></i></div><b>${s.retuned?'LOST':'GOOD'}</b></div><div class="lab-meter-row"><span>Audio</span><div><i style="width:${!s.movementTest?'40':clean?'77':'17'}%;background:${s.movementTest&&!clean?'#e4a258':'linear-gradient(90deg,#60c4a3,#bce589)'}"></i></div><b>${!s.movementTest?'idle':clean?'clean':'crackle'}</b></div><div class="lab-status-card ${s.movementTest&&!clean?'warn':'good'}"><b>${s.retuned?'RF LOST':s.movementTest?(clean?'Clean audio during movement':'Crackle as cable moves'):'Waiting for movement test'}</b><span>${s.retuned?'A retune can disrupt the performer.':s.movementTest&&!clean?'Audio-chain fault in this example; verify connectors, headset and bodypack one at a time.':'Do not change console EQ to fix hardware crackle.'}</span></div></div></div>`}
 function renderEcho(){const s=run;const duplicated=s.dLive&&s.camera;const clean=s.dLive&&!s.camera&&s.fx==='Normal';return stepBox('The real report','Livestream vocals sounded echoey. The exact UCity cause was never isolated. This simulated failure has two slightly delayed audio feeds in the ATEM: a dLive feed plus a camera microphone.')+
 `<div class="lab-dual"><div class="lab-cpanel"><h3>ATEM · Virtual Audio Mixer</h3>${B(s.monitored?'✓ Stream monitored':'1. Listen to stream output','echo-monitor','',s.monitored?'lab-ok':'')}<label class="lab-switch"><input type="checkbox" data-lchange="echo-dlive" ${checked(s.dLive)}> dLive audio feed (intended)</label><label class="lab-switch"><input type="checkbox" data-lchange="echo-camera" ${checked(s.camera)}> Camera HDMI audio (extra source)</label>${control('Simulated vocal FX return',O('echo-fx',['Normal','Excessive'],s.fx))}${B(s.verified?'✓ Result verified':'2. Listen again and verify','echo-verify')}<p class="lab-help">Real systems can also echo because of acoustic bleed, excessive reverb returns, duplicated OBS inputs or other timing issues. The diagnosis must follow the actual UCity signal chain.</p></div><div class="lab-cpanel"><h3>Stream monitor</h3><div class="lab-waveform" aria-label="Simulated waveform"><div class="lab-wave ${s.dLive?'active':''}">dLive <span>▁▃▆█▆▃▂▅▇▅▃▁</span></div><div class="lab-wave delayed ${s.camera?'active':''}">Camera <span>▁▁▁▃▆█▆▃▂▅▇▅▃▁</span></div></div><div class="lab-status-card ${duplicated||!s.dLive||s.fx==='Excessive'?'warn':'good'}"><b>${!s.dLive?'Intended feed missing':s.fx==='Excessive'?'Reverb tail dominates':duplicated?'Two copies of audio: delayed echo':clean?'One audio path: clear in this exercise':'Monitor still needs checking'}</b><span>${duplicated?'Hearing two slightly offset sources can sound like slapback, doubling or echo.':clean?'The simulated camera mic is off while dLive remains on.':'Choose the audio source you actually intend to send.'}</span></div></div></div>`}
-const renderers={'lower-thirds':renderLower,'pastor-camera':renderCamera,'propresenter':renderProPresenter,'screen-looks':renderScreenLooks,'stream-audio':renderStreamAudio,'vocal-dynamics':renderDynamics,'lighting':renderLighting,'youtube-event':renderYoutube,'tv-transmitter':renderTV,'headset-crackle':renderHeadset,'stream-echo':renderEcho};
+const renderers={'me1-vocals':()=>window.UCITY_ME1_LAB.render(run),'lower-thirds':renderLower,'pastor-camera':renderCamera,'propresenter':renderProPresenter,'screen-looks':renderScreenLooks,'stream-audio':renderStreamAudio,'vocal-dynamics':renderDynamics,'lighting':renderLighting,'youtube-event':renderYoutube,'tv-transmitter':renderTV,'headset-crackle':renderHeadset,'stream-echo':renderEcho};
 function showList(){const completed=Object.keys(successes).filter(k=>successes[k]).length;
  $('#lab-list').classList.remove('hidden');$('#lab-workspace').classList.add('hidden');current=null;run=null;
  $('#lab-list').innerHTML=`<div class="lab-countline"><strong>${completed} of ${labs.length} labs completed</strong><span>Progress saved on this browser only.</span></div><div class="lab-cards">${labs.map((l,i)=>`<article class="lab-card"><div class="lab-card-img" style="background-image:linear-gradient(0deg,#101722dd,transparent 60%),url('${img(l.pic)}')"><span class="lab-module-number">LAB ${String(i+1).padStart(2,'0')}</span></div><div class="lab-card-body"><div class="lab-tags"><span>${l.cat}</span><span>${l.duration} · ${l.difficulty}</span></div><h2>${esc(l.title)}</h2><p>${esc(l.desc)}</p><div class="lab-card-footer">${successes[l.id]?'<span class="lab-done">✓ Completed</span>':'<span class="lab-notdone">○ Not completed</span>'}${B(successes[l.id]?'Practice again →':'Start lab →','startLab',l.id,'lab-primary')}</div></div></article>`).join('')}</div>`;
@@ -220,6 +227,7 @@ function draw(){if(!run||!current)return;const lab=labs.find(x=>x.id===current);
 }
 function snapshot(){if(run&&current==='propresenter'){const j=JSON.stringify({...run,_undo:[]});run._undo.push(j);if(run._undo.length>15)run._undo.shift()}}
 function action(act,v){if(!run)return;const s=run;const a=t=>s._feedback=t;
+ if(current==='me1-vocals'&&act.startsWith('me1-')){a(window.UCITY_ME1_LAB.update(s,act.slice(4),v));draw();return;}
  switch(act){
  case 'back':showList();return;
  case 'startLab':startLab(v);return;
@@ -262,7 +270,7 @@ function action(act,v){if(!run)return;const s=run;const a=t=>s._feedback=t;
  case 'echo-verify':s.verified=s.monitored&&s.dLive&&!s.camera&&s.fx==='Normal';a(s.verified?'Monitor check: one intended audio feed, no duplicated echo.':'Monitor still reveals missing or doubled audio / excess effects.');break;
  }
  draw();}
-function change(name,v,kind){if(!run)return;const s=run;switch(name){
+function change(name,v,kind){if(!run)return;const s=run;if(current==='me1-vocals'&&name.startsWith('me1-')){s._feedback=window.UCITY_ME1_LAB.update(s,name.slice(4),v);draw();return;}switch(name){
  case 'display':s.extended=v==='Extended';break;
  case 'output':s.output=v;break;
  case 'program':s.program=v.startsWith('4')?'4':'1';break;

@@ -200,5 +200,16 @@ function addHint(parent,before=null){
  hint.textContent='Tap or click underlined terms to see what they mean. Tap again to close.';
  if(before)parent.insertBefore(hint,before);else parent.append(hint);
 }
-window.UCITY_GLOSSARY={definitions,segments,decorate,makeTerm,addHint};
+// Search the glossary itself while keeping the main symptom search unchanged.
+function lookup(query){
+ const q=String(query||'').trim().toLowerCase();
+ if(!q)return ['FOH','Aux','DCA','PAFL','ME-1','HDMI','Confidence screen','DMX'].map(alias=>definitions.find(d=>d.aliases.some(a=>a.toLowerCase()===alias.toLowerCase()))).filter(Boolean);
+ const words=q.split(/\s+/).filter(Boolean);
+ return definitions.map(d=>{
+  const aliases=d.aliases.map(a=>a.toLowerCase()),hay=[...aliases,d.meaning.toLowerCase(),d.where.toLowerCase(),(d.category||'').toLowerCase()].join(' ');
+  if(!words.every(w=>hay.includes(w)))return {d,score:0};
+  return {d,score:aliases.includes(q)?100:aliases.some(a=>a.startsWith(q))?75:aliases.some(a=>a.includes(q))?50:words.every(w=>aliases.some(a=>a.includes(w)))?35:10};
+ }).filter(x=>x.score).sort((a,b)=>b.score-a.score||a.d.aliases[0].localeCompare(b.d.aliases[0])).map(x=>x.d);
+}
+window.UCITY_GLOSSARY={definitions,segments,decorate,makeTerm,addHint,lookup};
 })();

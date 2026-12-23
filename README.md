@@ -208,3 +208,9 @@ In **Build Sunday**, the original training workspace now includes a service play
 ## v1.16 — Tap-to-explain glossary
 
 Underlined technical terms in help guides, lab instructions and Sunday workshop reference steps are ordinary buttons: tap or click once to reveal a short explanation and location hint, and the same term again to close it. The glossary uses context-sensitive whole-word matching and prefers complete phrases; original guide text, safety notes, links, and search data are unchanged. No overlay or equipment command is involved.
+
+## v1.17 — Personal monitor practice and term lookup
+
+The **Fix missing vocals in the Keys in-ears** lab uses a fictional ME-1 source map informed by UCity's documented incident and the [manufacturer's Getting Started Guide](https://support.allen-heath.com/hc/en-gb/articles/40901208174481-ME-1-Getting-Started-Guide). Compare another musician's mix, turn down practice controls, assign the missing voice, check mute and pan, and verify both ear indicators without changing the house. Symbolic levels and indicators demonstrate signal flow, not safe exposure or exact hardware settings. No actual audio is played. There are now 12 labs, 95 guides, 72 resource entries and 125 glossary definitions.
+
+Open **Guides & videos → Look up a technical term** to search the glossary separately from issue search. It shares its definitions with the inline terminology controls.

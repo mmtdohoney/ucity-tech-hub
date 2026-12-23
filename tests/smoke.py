@@ -9,8 +9,8 @@ def load(page):
     html=sub(r'<script src="assets/[^>]+></script>','',html)
     html=sub(r'<link rel="stylesheet" href="assets/[^>]+>','',html)
     page.set_content(html, wait_until='load')
-    for f in ['style.css','labs.css']: page.add_style_tag(path=str(root/'assets'/f))
-    for f in ['data.js','resources.js','app.js','labs.js']:page.add_script_tag(path=str(root/'assets'/f))
+    for f in ['style.css','labs.css','theme.css']: page.add_style_tag(path=str(root/'assets'/f))
+    for f in ['data.js','resources.js','app.js','me1_lab.js','labs.js']:page.add_script_tag(path=str(root/'assets'/f))
     page.click('[data-page="training"]')
 
 def start(page,id):
@@ -25,8 +25,8 @@ with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox'])
     d=browser.new_page(viewport={"width":1280,"height":800});d.on('pageerror',lambda e:errors.append(str(e)))
     load(d)
-    assert d.locator('#lab-list .lab-card').count()==11, d.locator('#lab-list .lab-card').count()
-    print('11 cards visible')
+    assert d.locator('#lab-list .lab-card').count()==12, d.locator('#lab-list .lab-card').count()
+    print('12 cards visible')
     start(d,'tv-transmitter')
     status(d,'warn');d.click('[data-lact="tv-source"]');d.click('[data-lact="tv-inspect"]')
     d.select_option('[data-lchange="tvhdmi"]','Known-good HDMI connected')
@@ -63,17 +63,33 @@ with sync_playwright() as p:
     d.click('[data-lact="looks-verify"]')
     status(d,'success')
     print('Independent Projector + Lower Thirds Looks recovery PASS')
+    start(d,'me1-vocals')
+    d.click('[data-lact="me1-compare"]');status(d,'danger')
+    d.select_option('[data-lchange="me1-master"]','Minimum')
+    d.select_option('[data-lchange="me1-local"]','Off')
+    d.click('[data-lact="me1-select"][data-val="3"]')
+    d.click('[data-lact="me1-setup"]')
+    d.select_option('[data-lchange="me1-source"]','Vocal B')
+    d.click('[data-lact="me1-setup"]')
+    d.select_option('[data-lchange="me1-level"]','Balanced')
+    d.click('[data-lact="me1-select"][data-val="4"]')
+    d.click('[data-lact="me1-mute"]')
+    d.select_option('[data-lchange="me1-pan"]','Center')
+    d.select_option('[data-lchange="me1-master"]','Low')
+    d.select_option('[data-lchange="me1-ears"]','Both earpieces')
+    d.click('[data-lact="me1-verify"]');status(d,'success')
+    print('Personal monitor recovery PASS')
     start(d,'stream-audio');d.click('[data-lact="mix"][data-val="Stream Aux"]');d.locator('input[data-lchange="vocal2"]').fill('65');d.locator('input[data-lchange="vocal2"]').dispatch_event('change');status(d,'success')
     start(d,'vocal-dynamics');d.click('[data-lact="phrase"][data-val="Soft"]');d.click('[data-lact="phrase"][data-val="Belt"]');d.locator('input[data-lchange="makeup"]').fill('0');d.locator('input[data-lchange="makeup"]').dispatch_event('change');status(d,'success')
     start(d,'lighting');d.click('[data-lact="room"][data-val="Lowered"]');d.locator('input[data-lchange="backwall"]').uncheck();d.select_option('[data-lchange="group"]','Front Wash');[d.click('[data-lact="record"]') for _ in range(4)];status(d,'success')
     start(d,'youtube-event');d.click('[data-lact="studio"]');d.select_option('[data-lchange="obs"]','Upcoming service · Dec 27');d.click('[data-lact="verify"]');d.click('[data-lact="start"]');status(d,'success')
     d.click('[data-lact="back"]')
     text=d.locator('#lab-list .lab-countline').inner_text()
-    assert '11 of 11 labs completed' in text,text
-    print('Regression tests: 11 of 11 completed')
+    assert '12 of 12 labs completed' in text,text
+    print('Regression tests: 12 of 12 completed')
     for width in [390,320]:
         m=browser.new_page(viewport={"width":width,"height":800});m.on('pageerror',lambda e:errors.append(str(e)))
-        load(m);start(m,'tv-transmitter');m.screenshot(path=str(Path('/tmp') / f'ucity_v11_tv_mobile_{width}.png'),full_page=True)
+        load(m);start(m,'me1-vocals');m.screenshot(path=str(Path('/tmp') / f'ucity_v11_tv_mobile_{width}.png'),full_page=True)
         metrics=m.evaluate('({window:innerWidth,doc:document.documentElement.scrollWidth})')
         print('Mobile',width,metrics)
         assert metrics['doc']<=metrics['window']+1,metrics
@@ -82,3 +98,4 @@ with sync_playwright() as p:
     assert not errors,errors
     print('No JS errors:',errors)
     browser.close()
+
