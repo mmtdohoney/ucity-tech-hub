@@ -15,7 +15,14 @@ assert html.index('href="assets/home.css') < html.index('href="assets/theme.css'
 
 for ident in ('theme-toggle', 'home-search', 'home-page', 'library-page', 'browse-more'):
     assert 'id="' + ident + '"' in html, ident
-assert html.count('<svg ') >= 10, 'Missing outline icons'
+# The compact homepage has icons on the four departments and three primary
+# practice tools; secondary resources are intentionally plain text links.
+assert html.count('class="home-topic-icon"') == 4
+assert html.count('class="home-feature-ico"') == 3
+assert html.count('<svg ') >= 7, 'Missing primary action outline icons'
+assert 'class="home-secondary"' in html
+assert 'data-home-saved' in html
+assert 'id="resource-more"' in html and 'rows.slice(0,resourceVisible)' in app
 assert 'data-theme="dark"' in css and 'data-theme="light"' in css
 for component in ('.home-hero', '.case', '.detail', '.lab-card', '.builder-panel', '.resource', '.check', '.side', '.home-topic'):
     assert component in css, component
