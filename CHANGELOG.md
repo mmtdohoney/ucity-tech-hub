@@ -97,3 +97,10 @@
 - Made missing in-ear vocals a quick search on Home and Help, with natural-language search coverage and a new personal-monitor check appended to the service checklist.
 - 91 guides, 68 resource entries, 11 existing labs; no change to live equipment or shared patching.
 - Added locally adaptive common-problem suggestions on Home and Help. Repeated guide opens in the last 30 days replace less-used default prompts; no raw search text or shared telemetry is collected. Browser history and reload do not inflate counts.
+
+## v1.12 — December 22, 2026
+
+- Context-first house/monitor/stream/input troubleshooting and output-aware video search. Fixes the actual query “Can't hear keys in house” being matched to the ME-1 incident.
+- Clarify ambiguous audio searches; show results rather than opening weak or near-tied free-text matches.
+- Added 3 audio reference guides (AUD-121–123), curated related-guide navigation, and contextual official tutorials.
+- Prominent live-site link in README. 94 guides and 71 resources.

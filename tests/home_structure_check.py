@@ -27,7 +27,8 @@ assert 'openGuide(matches[0].id)' in js
 assert 'openFirst(input.value)' in js
 assert 'data-home-query' in html
 assert 'window.UCITY_OPEN_FIRST_SEARCH' in js
-assert 'UCITY_OPEN_FIRST_SEARCH(b.dataset.query)' in app
+assert 'UCITY_OPEN_FIRST_SEARCH(b.dataset.query,true)' in app
+assert 'response.clarify' in js and 'response.autoOpen' in js
 assert '.site-searchbar' in (root/'assets/theme.css').read_text(encoding='utf-8')
 
 

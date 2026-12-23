@@ -16,7 +16,7 @@ console.log('PASS: UCity search synonym/typo/ranking scenarios');
 // Search the full real library, not just a synthetic fixture, for the live ME-1 incident.
 for(const file of ['data','common_cases','advanced_cases'])require('../assets/'+file+'.js');
 for(const [q,expected] of [
- ['missing vocals in in-ears','AUD-006'],
+ ['missing vocals in in-ears','AUD-108'],
  ['keyboard player cant hear singers in ears','AUD-006'],
  ['ME-1 no sound at all','AUD-117'],
  ['one ear right ear loud','AUD-118'],
@@ -27,3 +27,59 @@ for(const [q,expected] of [
  assert.equal(found,expected,'Misranked ME-1 search: '+q+' -> '+found);
 }
 console.log('PASS: real ME-1 incident and related troubleshooting searches');
+
+// Real user feedback: the affected output takes precedence over a coincidental
+// word in a diagnosis, monitoring contrast, recent case, or popular suggestion.
+for(const [q,id,scope] of [
+ ["Can't hear keys in house",'AUD-121','House PA / FOH'],
+ ["Can’t hear guitar in the house mix",'AUD-121','House PA / FOH'],
+ ['vocalist not coming through FOH','AUD-121','House PA / FOH'],
+ ['cannot hear the pastor in the sanctuary','AUD-121','House PA / FOH'],
+ ['keys in in-ears but not in the house','AUD-121','House PA / FOH'],
+ ['can hear keys in the house but not in ears','AUD-108','In-ear / stage monitor'],
+ ['keys player cannot hear singers in ears','AUD-006','In-ear / stage monitor'],
+ ['no sound in house','AUD-123','House PA / FOH'],
+ ['no keys in the house','AUD-121','House PA / FOH'],
+ ['can hear keys in ears but not house','AUD-121','House PA / FOH'],
+ ['no signal from keys in house','AUD-121','House PA / FOH'],
+ ['no sound at all on ME-1','AUD-117','In-ear / stage monitor'],
+ ['keys missing on livestream','AUD-122','Livestream audio'],
+ ['cant hear vocals on livestream','AUD-001','Livestream audio'],
+ ['microphone no input meter','AUD-101','Input / stage-to-console signal'],
+]){
+ const found=search(window.UCITY_CASES,q);
+ assert.equal(found.results[0]?.item.id,id,q);
+ assert.equal(found.scope,scope,q);
+ assert.equal(found.autoOpen,true,q);
+ if(scope==='House PA / FOH')assert.ok(!found.results.some(r=>['AUD-006','AUD-108','AUD-117'].includes(r.item.id)),q);
+}
+for(const q of ["can't hear keys",'missing microphone','no audio','cant hear keys in house or in ears']){
+ const found=search(window.UCITY_CASES,q);
+ assert.equal(found.clarify,true,q);assert.equal(found.autoOpen,false,q);
+ assert.ok(found.results.some(r=>r.item.id==='AUD-121'));
+ assert.ok(found.results.some(r=>r.item.id==='AUD-108'));
+}
+const tv=search(window.UCITY_CASES,'TV no signal');
+assert.equal(tv.scope,'TV / HDMI distribution');
+assert.notEqual(tv.results[0]?.item.category,'Audio');
+assert.equal(search(window.UCITY_CASES,'unicorn trampoline').autoOpen,false);
+assert.equal(search(window.UCITY_CASES,'AUD-006').results[0].item.id,'AUD-006');
+console.log('PASS: destination-aware FOH, IEM, stream and input routing, contrasting clauses and ambiguity handling');
+for(const [q,id] of [
+ ['TV no signal','VID-004'],
+ ['projector black screen','SLD-104'],
+ ['OBS black screen','VID-202'],
+ ['pastor camera black on ATEM','VID-002'],
+ ['ATEM program fine but YouTube black','VID-106'],
+ ['no lyrics on livestream','VID-001'],
+ ['lights flickering on back wall','LGT-001'],
+ ['house lighting washes out projector','LGT-002']
+]){
+ const found=search(window.UCITY_CASES,q);
+ assert.equal(found.results[0]?.item.id,id,q);
+ assert.equal(found.autoOpen,true,q);
+}
+assert.equal(search(window.UCITY_CASES,'black screen').autoOpen,false);
+const related=window.UCITY_SMART_SEARCH.relatedGuides(window.UCITY_CASES,'AUD-121');
+assert.deepEqual(related.map(x=>x.id),['AUD-101','AUD-107','AUD-123','AUD-108','AUD-122']);
+console.log('PASS: video output and lighting context, ambiguous screen and related guides');

@@ -1,5 +1,7 @@
 # UCity Tech Hub
 
+**[Open the live UCity Tech Hub website](https://mmtdohoney.github.io/ucity-tech-hub/)** — use this link in a web browser (including from GitHub Mobile). No GitHub account required to read the public site.
+
 A mobile-friendly, offline-viewable starter for UCity Church worship-production support, inspired by the user's interactive Bible-study library concept.
 
 ## What's here
@@ -176,3 +178,11 @@ Help articles became ordinary navigable pages; Home, global search, library resu
 - Equipment inventory includes a UCity photo of Keys' ME-1 and links to its official manuals. The exact ME network/patch map is not yet confirmed.
 - New quick search and service checklist step. **91 help articles** (14 local incidents + 77 general references), 68 resource entries and 11 labs. See [ME-1 stage monitoring notes](docs/ME1_MONITORS.md).
 - Common-problem prompts adapt per device after two opens of a guide within 30 days; most-used guides take priority over curated defaults. This is localStorage-only, with no central analytics or raw search logging.
+
+## v1.12 — Context-first troubleshooting
+
+- Establish whether missing audio affects house PA, personal monitors, stream or upstream input, including contrasting phrases such as “heard in house but not in ears.” Distinguish black projector/TV/ATEM/OBS/stream outputs and lyrics/lighting issues.
+- Free-text search opens a guide only when an explicit context or sufficiently strong lexical match supports it. Otherwise show choices; missing audio with no stated destination asks which signal path is affected. Curated shortcuts remain direct where unambiguous. This is an offline rules-and-ranking engine, not a language model or diagnosis of the equipment.
+- Added AUD-121 (individual FOH source), AUD-122 (stream audio path), and AUD-123 (entire house PA). Reference guides, not confirmed UCity incidents.
+- In-guide cross-links offer alternate signal paths and related issues; relevant manufacturer tutorial/manual links open separately. ME-1 official operation/setup videos and dLive Routing guide added to the resource library.
+- 94 guides, 71 resources, 11 practice labs. Popularity remains separate from relevance.

@@ -1,4 +1,4 @@
-/* Regression test: sticky search and common prompts open the first ranked guide. */
+/* Regression test: sticky search opens high-confidence matches and curated prompts, not uncertain guesses. */
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
@@ -58,7 +58,7 @@ const window = {
   UCITY_SMART_SEARCH: {
     search: (_, query) => {
       searchCalls.push(query);
-      return {results: query === 'no such issue' ? [] : [{item:{id:'A'}}, {item:{id:'B'}}]};
+      return {results: query === 'no such issue' ? [] : [{item:{id:'A'}}, {item:{id:'B'}}], autoOpen: query !== 'ambiguous issue', clarify:query === 'cannot hear keys'};
     },
   },
   UCITY_OPEN_CASE: id => visited.push(id),
@@ -92,7 +92,12 @@ submit();
 assert.equal(visited.length, visitsBefore);
 assert.equal(libraryField.value, 'no such issue');
 assert.equal(typeof window.UCITY_OPEN_FIRST_SEARCH, 'function');
-assert.ok(searchCalls.length >= 3);
+for(const query of ['ambiguous issue','cannot hear keys']){
+ input.value=query;submit();
+ assert.equal(visited.length, visitsBefore,'uncertain queries must not open the first guide');
+ assert.equal(libraryField.value,query);
+}
+assert.ok(searchCalls.length >= 5);
 console.log('PASS: search submit, prompt selection, first-ranked article and no-match fallback');
 
 
@@ -138,7 +143,7 @@ console.log('PASS: search submit, prompt selection, first-ranked article and no-
  const cases=[{id:'AUD-003',title:'Wireless headset crackle',category:'Audio',date:'2026-12-22',status:'confirmed',summary:'Mic cutting out',equipment:['Shure'],symptoms:['Crackle'],diagnosis:'Cable',steps:['Check cable'],safety:'Verify first'},
  {id:'VID-001',title:'Lower thirds missing',category:'Video',date:'2026-12-22',status:'reference',summary:'No lyrics',equipment:[],symptoms:[],diagnosis:'Check overlay',steps:['Check key'],safety:'Verify first'}];
  const counted=[];
- const win={UCITY_POPULAR_GUIDES:{record:id=>counted.push(id)},UCITY_CASES:cases,UCITY_RESOURCES:[],UCITY_SMART_SEARCH:{tokens:()=>[],search:(data,q)=>({results:data.filter(x=>x.summary.toLowerCase().includes(q.toLowerCase())).map(item=>({item})),suggestions:[]})}};
+ const win={UCITY_POPULAR_GUIDES:{record:id=>counted.push(id)},UCITY_CASES:cases,UCITY_RESOURCES:[],UCITY_SMART_SEARCH:{tokens:()=>[],relatedGuides:(data,id)=>data.filter(x=>x.id!==id),search:(data,q)=>({results:data.filter(x=>x.summary.toLowerCase().includes(q.toLowerCase())).map(item=>({item})),suggestions:[]})}};
  const document={
   querySelector:get,
   querySelectorAll:s=>s==='[data-page]'?nav:s==='[data-cat]'?cats:[],
@@ -159,6 +164,7 @@ console.log('PASS: search submit, prompt selection, first-ranked article and no-
  assertPage('guide');
  assert.equal(location.hash,'#guide/AUD-003');
  assert.match(get('#detail-content').innerHTML,/Wireless headset crackle/);
+ assert.match(get('#detail-content').innerHTML,/data-related-guide="VID-001"/);
  get('#save-toggle').click();
  assert.match(store.get('ucity:saved'),/AUD-003/);
  get('#case-notes').dispatchEvent({type:'input',target:{value:'Verified cable'}});
@@ -189,6 +195,9 @@ console.log('PASS: search submit, prompt selection, first-ranked article and no-
  assertPage('library');
  assert.deepEqual(counted,['AUD-003','VID-001','AUD-003']);
  assert.match(get('#equip-grid').innerHTML,/assets\/images\/me1-keys\.webp/);
+ win.UCITY_OPEN_CASE('AUD-003');
+ get('#detail-content').dispatchEvent({type:'click',target:{closest:()=>({dataset:{relatedGuide:'VID-001'}})},preventDefault(){}});
+ assertPage('guide');assert.equal(location.hash,'#guide/VID-001');
  console.log('PASS: real guide routes, persistent navigation, Back/Forward, notes, bookmarks, and Escape');
 }
 

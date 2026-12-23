@@ -37,14 +37,15 @@
     prepareLibrary(query);
   }
 
-  // Enter or tapping a common prompt opens the top-ranked help guide directly.
-  // If there are no matches, show the full library instead of guessing.
-  function openFirst(phrase) {
+  // Only a high-confidence free-text match opens automatically. A curated
+  // shortcut can still open directly. Ambiguous destinations show choices.
+  function openFirst(phrase, curated = false) {
     const query = String(phrase || '').trim();
     if (!query) { input.focus(); return; }
     input.value = query;
-    const matches = currentMatches(query);
-    if (!matches.length) { searchLibrary(query); return; }
+    const response = searchResponse(query);
+    const matches = response.results.map(x => x.item);
+    if (!matches.length || response.clarify || response.needsChoice || (!response.autoOpen && (!curated || query.split(/\s+/).length<2))) { searchLibrary(query); return; }
     prepareLibrary(query);
     openGuide(matches[0].id);
   }
@@ -68,11 +69,15 @@
     }
   }
 
-  function currentMatches(query) {
+  function searchResponse(query) {
     const dataset = window.UCITY_CASES || [];
     const engine = window.UCITY_SMART_SEARCH;
-    if (!engine || !dataset.length) return [];
-    return engine.search(dataset, query).results.slice(0, 5).map(x => x.item);
+    if (!engine || !dataset.length) return {results: [], autoOpen: false};
+    return engine.search(dataset, query);
+  }
+
+  function currentMatches(query) {
+    return searchResponse(query).results.slice(0, 5).map(x => x.item);
   }
 
   function renderMatches() {
@@ -82,9 +87,10 @@
     results.hidden = false;
     const intro = document.createElement('div');
     intro.className = 'home-search-result-heading';
-    intro.textContent = 'Best matches';
+    const response = searchResponse(q);
+    intro.textContent = response.clarify ? 'Where is the audio missing? Choose a signal path.' : response.scope ? response.scope + ' · matching guides' : 'Best matches';
     results.append(intro);
-    const matches = currentMatches(q);
+    const matches = response.results.slice(0, 5).map(x => x.item);
     if (!matches.length) {
       const fallback = document.createElement('p');
       fallback.className = 'home-search-empty';
@@ -141,7 +147,7 @@
   document.querySelectorAll('[data-home-query]').forEach(button => {
     button.addEventListener('click', () => {
       input.value = button.dataset.homeQuery;
-      openFirst(input.value);
+      openFirst(input.value, true);
     });
   });
   document.querySelectorAll('[data-home-category]').forEach(button => {
