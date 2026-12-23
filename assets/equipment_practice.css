@@ -106,3 +106,42 @@ html[data-theme="dark"] .rehearsal-danger{color:#ffce80}
 .lab-equipment-reference img{display:block;width:100%;max-height:320px;object-fit:contain;border-radius:6px;background:#1b252d;margin:10px auto}
 .lab-equipment-reference p{font-size:.78rem;color:var(--app-muted)}
 @media(max-width:420px){.builder-pane-tabs~.builder-layout{padding:4px}.builder-pane-tabs~.builder-layout .builder-panel{padding:8px}}
+
+/* Photo-sourced fader cap: UCity's S5000 JPEG is 1300x601.
+   At 3x CSS scale, isolate x=616..632, y=408..429; use only the moving cap.
+   The track is a separate, clean teaching surface, so the old photographed
+   cap never remains under the mobile cap when it is moved. */
+.dlive-instruction{font-size:.83rem;color:#dbe8ee;margin:10px 0 8px;font-weight:650}
+.dlive-training-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#303236;border:2px solid #6d7071;border-radius:9px;padding:8px;box-shadow:inset 0 0 14px #0d1117a0}
+.dlive-strip{max-width:none;min-width:0;background:linear-gradient(90deg,#37393a,#414343 45%,#36383b);border:1px solid #686c6e;border-radius:4px;padding:7px 4px;gap:9px;display:flex;align-items:center}
+.dlive-scribble{background:linear-gradient(#b8d2d2,#8eaeaf);color:#142829;border:2px solid #232b2d;border-radius:3px;box-shadow:inset 0 0 5px #253b3b66;font:750 .78rem/1.25 system-ui,sans-serif;min-height:40px;display:grid;place-items:center}
+.dlive-strip-body{height:224px;align-self:stretch;display:flex;align-items:stretch;justify-content:center;gap:2px;min-width:0;padding:0}
+.dlive-leds{display:flex;flex-direction:column;justify-content:space-between;gap:3px;background:#141b1c;border:1px solid #616567;border-radius:3px;padding:4px 3px;margin:31px 0 31px;width:13px;flex:0 0 13px}
+.dlive-leds i{height:100%;min-height:3px;border-radius:1px;background:#263a33}
+.dlive-leds i:nth-child(-n+2){background:#442b29}
+.dlive-leds i:nth-child(3),.dlive-leds i:nth-child(4){background:#474029}
+.dlive-leds i.lit{background:#62d18a;box-shadow:0 0 4px #50de79a0}
+.dlive-leds i:nth-child(3).lit,.dlive-leds i:nth-child(4).lit{background:#efcb75;box-shadow:0 0 4px #efcb7580}
+.dlive-leds i:nth-child(-n+2).lit{background:#e76c63;box-shadow:0 0 4px #e76c6390}
+.dlive-fader-bed{position:relative;width:min(92px,100%);max-width:92px;min-width:51px;flex:1;margin:0;isolation:isolate}
+.dlive-fader-slot{position:absolute;z-index:0;top:31px;bottom:31px;width:7px;left:50%;transform:translateX(-50%);background:#080b0d;border:1px solid #181e21;border-radius:2px;box-shadow:1px 0 1px #777a7b}
+.dlive-tick-scale{position:absolute;top:31px;bottom:31px;left:0;right:0;opacity:.8;background:repeating-linear-gradient(to bottom,#d4d7d6 0 1px,transparent 1px 14px) left 4px top / 16% 100% no-repeat,repeating-linear-gradient(to bottom,#d4d7d6 0 1px,transparent 1px 14px) right 4px top / 16% 100% no-repeat;pointer-events:none}
+.dlive-fader-bed input.dlive-photo-fader{position:absolute;inset:0;display:block;z-index:2;-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:100%;height:100%;padding:0;margin:0;touch-action:none;background:transparent;border:0;border-radius:3px;cursor:ns-resize}
+.dlive-photo-fader::-webkit-slider-runnable-track{width:48px;height:100%;background:transparent;border:0}
+.dlive-photo-fader::-moz-range-track{width:48px;height:100%;background:transparent;border:0}
+.dlive-photo-fader::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:48px;height:63px;background-color:#bdbbb1;background-image:url("images/dlive.jpg");background-repeat:no-repeat;background-size:3900px 1803px;background-position:-1848px -1224px;clip-path:polygon(9% 2%,94% 2%,92% 93%,4% 99%,1% 64%);border:0;border-radius:2px;cursor:ns-resize;filter:drop-shadow(0 2px 2px #000b)}
+.dlive-photo-fader::-moz-range-thumb{appearance:none;width:48px;height:63px;background-color:#bdbbb1;background-image:url("images/dlive.jpg");background-repeat:no-repeat;background-size:3900px 1803px;background-position:-1848px -1224px;clip-path:polygon(9% 2%,94% 2%,92% 93%,4% 99%,1% 64%);border:0;border-radius:2px;cursor:ns-resize}
+.dlive-photo-fader:focus-visible{outline:2px solid #a8ddf1;outline-offset:2px}
+.dlive-level{color:#dfe8e9;font-size:.85rem;font-variant-numeric:tabular-nums;font-weight:750}
+.dlive-training-photo a{color:#9cdaee!important}
+.dlive-photo-credit{color:#b7c9d5;font-size:.76rem;line-height:1.4;margin-bottom:0}
+@media(max-width:365px){.dlive-training-bank{gap:5px;padding:5px}.dlive-strip{padding:5px 2px}.dlive-strip-body{height:204px}.dlive-leds{flex-basis:9px;width:9px;padding:3px 1px}.dlive-fader-bed{min-width:48px}.dlive-scribble{font-size:.71rem}}
+/* Actual local-mic knob, cropped in CSS from the UCity Keys photograph.
+   Approx source circle: x135..211, y875..951, 710x1536 image, scale 52/76.
+   The transparent native range is the input; the actual cutout rotates with it. */
+.me1-photo-rotary{position:relative;flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#181b1e;box-shadow:0 2px 4px #0008;isolation:isolate}
+.me1-photo-knob{position:absolute;inset:0;background:radial-gradient(circle at 35% 30%,#45494a,#1d2223 75%);border-radius:50%;overflow:hidden;pointer-events:none}
+.me1-photo-knob::before{content:"";position:absolute;inset:0;border-radius:50%;background-image:url("images/me1-keys.webp");background-size:486px 1051px;background-position:-92px -599px;background-repeat:no-repeat;transform:rotate(calc(var(--knob-angle) + 130deg));box-shadow:inset 0 0 4px #161716}
+.me1-photo-rotary input[type="range"]{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+.me1-photo-rotary:focus-within{outline:2px solid #a8ddf1;outline-offset:3px}
+@media(max-width:390px){.me1-photo-rotary{flex-basis:46px;width:46px;height:46px}.me1-photo-knob::before{background-size:430px 930px;background-position:-82px -530px}}

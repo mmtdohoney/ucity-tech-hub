@@ -143,3 +143,10 @@
 - Added a cue rehearsal: choose slide thumbnails, set a per-slide Confidence stage action, show slides, step forward and clear sample screens. Independently preview the Projector, Confidence and Lower Thirds feed. The first opening song has a fictional Intro action that mirrors the projector until the trainee fixes it and sends the following lyric slide.
 - Embedded the two real UCity ProPresenter photos with the actual Stage → Confidence → Lyrics workflow and the official Stage Screen guide. Illustrations and output text are original, simplified examples, not connected to the real software.
 - Redesigned the ME-1 practice faceplate and dLive mix exercise with physical cues (numbered illuminated keys, yellow status display, rotary markers, vertical faders and channel labels); all labs have an expandable equipment photo reference. Real controls/routing may differ, levels remain symbolic.
+
+## v1.19 — December 23, 2026
+
+- Replaced generic dLive sliders with a close-up virtual fader bank: the silver moving cap is a CSS-isolated section of the existing real UCity S5000 photograph. The fixed black track and tick markings are original training graphics. Native vertical range input, touch drag and keyboard support remain.
+- Channel level, segmented indicators and both simulated output readouts now follow the fader as it moves; completion and feedback update when released. Both house faders must remain unchanged to complete the stream-only fault exercise.
+- Added rotatable photo cutouts of the actual Keys ME-1 volume knob for Local Mic and Master Level, with simple dropdowns retained. The photo is from UCity, and the exercise uses symbolic volume values only.
+- Linked the official S5000 images and documentation page without copying or modifying manufacturer stock photography. Existing UCity photos remain the image source for the manipulable parts.

@@ -37,6 +37,8 @@ jobs:
         run: node tests/me1_lab_check.js
       - name: Verify Sunday output rehearsal and equipment practice controls
         run: node tests/sunday_rehearsal_check.js
+      - name: Check photo-based faders and volume knobs
+        run: node tests/photo_controls_check.js
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py
 
