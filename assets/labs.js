@@ -211,6 +211,12 @@ function showList(){const completed=Object.keys(successes).filter(k=>successes[k
 }
 function startLab(id){if(!defaults[id])return;current=id;run=defaults[id]();run._undo=[];run._hint=0;run._feedback='';$('#lab-list').classList.add('hidden');$('#lab-workspace').classList.remove('hidden');draw();$('#training-page').scrollIntoView({behavior:'smooth',block:'start'});}
 function draw(){if(!run||!current)return;const lab=labs.find(x=>x.id===current);const [status,msg]=evaluate();if(status==='success'&&!successes[current]){successes[current]=true;save()};const hints=lab.hints.slice(0,run._hint||0);$('#lab-workspace').innerHTML=`<div class="lab-toolbar">${B('← All labs','back')}<div class="lab-toolbar-right"><span>LAB ${labs.indexOf(lab)+1} / ${labs.length} · ${lab.duration}</span>${B('Reset this lab ↺','reset')}</div></div><div class="lab-heading"><div><div class="eyebrow">${lab.cat} · ${lab.difficulty}</div><h2>${esc(lab.title)}</h2><p>${esc(lab.desc)}</p></div>${successes[current]?'<span class="lab-finished">✓ COMPLETED</span>':''}</div><div class="lab-running">${renderers[current]()}</div>${feedback(status,msg)}${run._feedback?`<div class="lab-inline-note">${esc(run._feedback)}</div>`:''}<div class="lab-footer"><div>${B('Give me a hint','hint')}${B('Reset ↺','reset')}</div><div>${lab.caseId?B('Read real UCity incident →','case',lab.caseId):'<span class="lab-help">Review OBS and YouTube references in Guides & videos.</span>'}</div></div>${hints.length?`<div class="lab-hints"><b>Hints revealed</b><ol>${hints.map(h=>`<li>${esc(h)}</li>`).join('')}</ol></div>`:''}<p class="lab-disclaimer">This is a deliberately simplified learning model. No external requests, no production control, no real mixer audio, and no automatic sharing of your results.</p>`;
+ if(window.UCITY_GLOSSARY){
+  const root=$('#lab-workspace'),glossary=window.UCITY_GLOSSARY;
+  const category=lab.cat.includes('AUDIO')?'Audio':lab.cat.includes('VIDEO')?'Video':lab.cat.includes('LIGHT')?'Lighting':'ProPresenter';
+  let count=0;for(const part of root.querySelectorAll('.lab-heading p,.lab-brief p,.lab-feedback,.lab-inline-note,.lab-hints li'))count+=glossary.decorate(part,category);
+  if(count)glossary.addHint(root.querySelector('.lab-heading > div'));
+ }
 }
 function snapshot(){if(run&&current==='propresenter'){const j=JSON.stringify({...run,_undo:[]});run._undo.push(j);if(run._undo.length>15)run._undo.shift()}}
 function action(act,v){if(!run)return;const s=run;const a=t=>s._feedback=t;
@@ -297,3 +303,4 @@ labRoot.addEventListener('change',e=>{const el=e.target.closest('[data-lchange]'
 window.UCITY_START_LAB=(id)=>{const btn=document.querySelector('[data-page="training"]');if(btn)btn.click();startLab(id);};
 showList();
 })();
+

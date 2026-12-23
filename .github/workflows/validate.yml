@@ -31,6 +31,8 @@ jobs:
         run: node tests/release_check.js
       - name: Check plain guide views and touch playlist interactions
         run: node tests/plain_builder_check.js
+      - name: Validate inline glossary and accessibility state
+        run: node tests/glossary_check.js
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py
 

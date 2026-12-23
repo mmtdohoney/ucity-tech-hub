@@ -108,6 +108,11 @@ $('#detail-content').innerHTML='<div class="detail-pad"><div class="detail-h"><s
  '<h4>Your notes (this device only)</h4><textarea aria-label="Your notes" class="notes" id="case-notes" placeholder="What worked? What still needs checking?">'+escape(notes()[id]||'')+'</textarea><div class="detail-actions">'+
  (builderMatch?'<button class="primary-btn" id="practice-builder">Practice Sunday builder ↗</button>':'')+(labId?'<button class="primary-btn" id="practice-this">Try safe simulator ↗</button>':'')+
  '<button class="outline-btn" id="copy-case">Copy full guide</button><button class="outline-btn" id="close-bottom">← Back to help guides</button><button class="outline-btn" id="guide-home-bottom">⌂ Home</button></div></div>';
+if(window.UCITY_GLOSSARY){
+ const panel=$('#detail-content'), glossary=window.UCITY_GLOSSARY;
+ const count=glossary.decorate(panel,x.category);
+ if(count){const pad=panel.querySelector('.detail-pad');glossary.addHint(pad,pad.querySelector('.guide-summary'))}
+}
 showPage('guide',{mode,id});$('#detail-title').focus({preventScroll:true});$('#close-bottom').onclick=closeCase;$('#guide-home-bottom').onclick=()=>showPage('home');$('#save-toggle').onclick=()=>{let ss=saved();ss=ss.includes(id)?ss.filter(y=>y!==id):[...ss,id];storage('ucity:saved',ss);$('#save-toggle').textContent=ss.includes(id)?'★ Saved':'☆ Save';renderCases()};$('#case-notes').addEventListener('input',e=>{const ns=notes();ns[id]=e.target.value;storage('ucity:notes',ns)});if(builderMatch)$('#practice-builder').onclick=()=>showPage('builder');if(labId)$('#practice-this').onclick=()=>{if(typeof window.UCITY_START_LAB==='function')window.UCITY_START_LAB(labId)};$('#copy-case').onclick=()=>copyText('# '+x.title+'\n\nStatus: '+statuses[x.status]+'\n\nSymptom: '+x.summary+'\n\nWhat we know: '+x.diagnosis+'\n\nSteps:\n'+x.steps.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\nCaution: '+x.safety+(x.sources?.length?'\n\nReferences:\n'+x.sources.map(v=>v.label+': '+v.url).join('\n'):'' )).then(()=>notify('Guide copied'))}
 function closeCase(){if(history.state?.from==='library'){history.back();return;}showPage('library');$('#library-page h1').setAttribute('tabindex','-1');$('#library-page h1').focus({preventScroll:true})}
 $('#close-detail').addEventListener('click',closeCase);

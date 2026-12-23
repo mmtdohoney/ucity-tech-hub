@@ -393,3 +393,28 @@ html[data-theme="dark"] .release-status[data-state="update"] #release-reload {co
 }
 .builder-thumb{padding:0;text-align:left;color:var(--app-text)}
 .builder-thumb[aria-pressed="true"]{outline:2px solid var(--app-accent);outline-offset:1px}
+
+/* In-place glossary: no overlays, no scrolling lock, no route changes.
+   Native buttons work on touch, mouse and keyboard. */
+.glossary-hint{color:var(--app-muted)!important;font-size:.82rem!important;line-height:1.5!important;margin:7px 0 12px!important}
+.glossary-unit{display:inline;overflow-wrap:anywhere}
+.glossary-term{
+ display:inline;max-width:100%;font:inherit!important;font-weight:650!important;line-height:inherit;
+ color:var(--app-accent);background:none;border:0;border-radius:3px;box-shadow:none;
+ padding:3px 1px;margin:-3px 0;cursor:pointer;text-align:inherit;
+ text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1px;
+ vertical-align:baseline;overflow-wrap:anywhere;
+}
+.glossary-term:hover,.glossary-term[aria-expanded="true"]{background:var(--app-accent-soft);color:var(--app-accent-hover)}
+.glossary-term:focus-visible{outline:2px solid var(--app-accent);outline-offset:2px}
+.glossary-definition[hidden]{display:none!important}
+.glossary-definition{
+ display:inline;color:var(--app-text);font:400 .91em/1.55 var(--app-font,system-ui,sans-serif);
+ background:var(--app-accent-soft);border:1px solid var(--app-strong-line);border-radius:6px;
+ padding:2px 6px;margin:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ overflow-wrap:anywhere;white-space:normal;
+}
+.glossary-definition strong{font-weight:750}
+.glossary-location{display:inline;color:var(--app-text)}
+.pill .glossary-definition{white-space:normal}
+@media(pointer:coarse){.glossary-term{padding-block:5px;margin-block:-5px}}

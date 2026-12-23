@@ -81,6 +81,14 @@ ${selected?`<div class="builder-slot"><label><input id="builder-ready" type="che
 ${samplePreview(selected)}<button type="button" class="builder-find-mobile outline-btn" data-action="playlist">↑ Back to playlist</button></section></div>
 ${feedback?`<div class="builder-feedback" role="status">${esc(feedback)}</div>`:''}
 <div class="builder-help"><h2>Before Sunday, verify these</h2><ul><li>Correct scheduled date and service order; no leftover slides from last week.</li><li>Songs use existing prepared UCity presentations wherever possible.</li><li>Song arrangements match worship leader's plan; each repeat uses the right verse/chorus order.</li><li>Announcements, Community Break, Sermon, Closing Worship and Benediction are present.</li><li>No missing media, wrong timers, accidental audio tracks or unnecessary transitions.</li><li>Projector, confidence screen and Lower Thirds each show their intended Looks.</li><li>OBS/YouTube planned event date is independently confirmed.</li></ul></div>`;
+if(window.UCITY_GLOSSARY){
+ const glossary=window.UCITY_GLOSSARY;
+ for(const selector of ['.builder-guide','.builder-help']){
+  const panel=root.querySelector(selector);if(!panel)continue;
+  let count=0;for(const item of panel.querySelectorAll('li'))count+=glossary.decorate(item,'ProPresenter');
+  if(count){const target=panel.querySelector('details')||panel;glossary.addHint(target,target.querySelector('ol,ul'))}
+ }
+}
 root.querySelector('#builder-name').addEventListener('change',e=>{state.name=e.target.value;save();render()});
 root.querySelector('#builder-search').addEventListener('input',e=>{state.query=e.target.value;save(); // keep keyboard focus and cursor while refreshing the result list
 const section=root.querySelector('.builder-library');const rows=available();section.innerHTML=rows.length?rows.map(x=>`<div class="builder-result"><div><b>${esc(x.title)}</b><small>${esc(x.kind)} · ${state.tab==='Library'?'existing presentation example':'catalog example'}</small></div><button type="button" data-pick="${esc(x.title)}">${state.tab==='Library'?'Use':'Import sample'}</button></div>`).join(''):'<p class="builder-muted">No sample match; try a different title or the other tab.</p>';});

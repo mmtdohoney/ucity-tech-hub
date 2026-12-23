@@ -204,3 +204,7 @@ The permanent live URL stays the same. The current release number appears beneat
 Help guides put the safety note and practical steps first. 26 of the priority guides have a shorter plain-language version; open **Full step-by-step instructions** for the preserved detailed procedure. All 95 guides retain their original technical details, photos and links. The Home page includes direct symptom choices for common sound and screen destinations.
 
 In **Build Sunday**, the original training workspace now includes a service playlist, library search and example slide preview (not live songs or a reproduction of the ProPresenter interface). Use the grip to reorder items: click and drag on a computer, or hold the grip then slide it to another row on touchscreens. The up/down arrows remain an accessible alternative. Select a sample slide thumbnail to change the preview. All practice is local, independent of live systems.
+
+## v1.16 — Tap-to-explain glossary
+
+Underlined technical terms in help guides, lab instructions and Sunday workshop reference steps are ordinary buttons: tap or click once to reveal a short explanation and location hint, and the same term again to close it. The glossary uses context-sensitive whole-word matching and prefers complete phrases; original guide text, safety notes, links, and search data are unchanged. No overlay or equipment command is involved.

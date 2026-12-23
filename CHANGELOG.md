@@ -124,3 +124,9 @@
 - Added direct symptom shortcuts on Home for sound and display destinations.
 - Redesigned the Sunday practice workspace with a service playlist, library search, illustrative presentation preview and sample slide thumbnails.
 - Touch hold-and-drag and mouse/trackpad playlist reordering with drop indicators and scrolling; move arrows remain available. No connection to live equipment.
+
+## v1.16 — December 23, 2026
+
+- Added 125 inline glossary entries for audio, video, ProPresenter and lighting. Definitions explain the term and where to look for it, with installation-specific routing caveats.
+- Tap/click an underlined term to reveal, then tap/click the same term to collapse. Native button keyboard support, expanded state and Escape-to-close; no modal, route change, or scrolling lock.
+- Applied to all 95 guides and the instructional portions of practice labs and the Sunday workshop. Actual simulator controls and source links remain unchanged.
