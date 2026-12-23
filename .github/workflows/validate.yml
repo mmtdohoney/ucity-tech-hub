@@ -29,6 +29,8 @@ jobs:
         run: node tests/search_behavior_check.js
       - name: Verify cache-busting and published-version detection
         run: node tests/release_check.js
+      - name: Check plain guide views and touch playlist interactions
+        run: node tests/plain_builder_check.js
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py
 

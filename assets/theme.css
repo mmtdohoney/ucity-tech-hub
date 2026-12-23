@@ -332,3 +332,64 @@ html[data-theme="dark"] .site-searchbar .home-search-form button {color:#101722}
 .release-status[data-state="update"] #release-reload {background:var(--app-accent);color:var(--surface);border-color:transparent}
 html[data-theme="dark"] .release-status[data-state="update"] #release-reload {color:#101722}
 @media(max-width:420px){.release-status{gap:4px 8px;margin-top:-4px}.release-status > div{flex-basis:140px}.release-status button{min-height:36px}}
+
+/* Fast, readable help at arm’s length, with original technical notes preserved. */
+.guide-article .guide-summary{font-size:1.06rem;line-height:1.55;color:var(--app-text)}
+.guide-article .guide-caution{margin:16px 0;padding:13px 15px;font-size:.91rem;line-height:1.5}
+.guide-article .guide-step-title{font-size:1.2rem;margin-top:22px}
+.guide-article .guide-steps{margin:8px 0 18px;padding-left:28px}
+.guide-article .guide-steps li{padding:6px 0 9px 5px;line-height:1.5;color:var(--app-text)}
+.guide-steps li::marker{color:var(--app-accent);font-weight:800}
+.guide-disclosure,.home-triage{border:1px solid var(--app-line);background:var(--surface-alt);border-radius:10px;margin:12px 0}
+.guide-disclosure summary,.home-triage summary{cursor:pointer;padding:14px 16px;color:var(--app-text);font-weight:750;min-height:48px}
+.guide-disclosure[open] summary,.home-triage[open] summary{border-bottom:1px solid var(--app-line)}
+.guide-disclosure-body,.home-triage-inner{padding:4px 16px 14px}
+.guide-disclosure-body h4{margin-top:12px}
+.guide-related{list-style:none;padding-left:0}
+.guide-related li{margin:5px 0}
+.guide-related a{display:block;border:1px solid var(--app-line);border-radius:9px;padding:12px;color:var(--app-accent);font-weight:650;line-height:1.4;min-height:44px}
+.guide-related a:hover,.triage-options button:hover{background:var(--surface-hover)}
+.home-triage{margin:10px 0 22px;background:var(--surface)}
+.home-triage-inner h3{font-size:14px;margin:12px 0 8px}
+.triage-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.triage-options button{min-height:44px;border:1px solid var(--app-strong-line);background:var(--surface);color:var(--app-text);border-radius:8px;font-weight:650;padding:8px;line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:380px){.triage-options{grid-template-columns:1fr}.guide-disclosure-body{padding-inline:10px}}
+
+/* Practice workspace with a playlist, library and illustrative slide thumbnails. */
+.builder-workspace-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--app-text);color:var(--surface);border-radius:12px 12px 0 0;font-size:13px;padding:12px 16px;font-weight:700}
+.builder-workspace-bar+.builder-layout{border:1px solid var(--app-line);border-top:0;border-radius:0 0 12px 12px;padding:8px;background:var(--surface-alt);gap:8px}
+.builder-workspace-bar+.builder-layout .builder-panel{border-radius:8px;padding:13px}
+.builder-item{gap:7px;padding:7px;position:relative;cursor:default}
+.builder-item-copy{color:var(--app-text);background:none;border:0;padding:6px 0;text-align:left;min-height:44px}
+.builder-item-copy:focus-visible,.builder-grip:focus-visible{outline:2px solid var(--app-accent);outline-offset:2px}
+.builder-grip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:38px;min-height:48px;border:1px solid var(--app-line);background:var(--surface);color:var(--app-muted);border-radius:7px;cursor:grab;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:22px;line-height:1}
+.builder-grip small{font-size:11px;line-height:1.2;font-weight:700}
+.builder-grip-active{cursor:grabbing;background:var(--app-accent-soft);color:var(--app-accent)}
+.builder-dragging{opacity:.42}
+.builder-drop-before{box-shadow:0 -4px 0 var(--app-accent)!important}
+.builder-drop-after{box-shadow:0 4px 0 var(--app-accent)!important}
+.builder-drag-ghost{position:fixed;pointer-events:none;width:200px;z-index:1000;background:var(--app-accent);color:#fff;border-radius:8px;padding:10px;font-weight:700;font-size:12px;box-shadow:0 5px 18px #0004;overflow-wrap:anywhere}
+.builder-buttons button{min-width:35px;min-height:42px}
+.builder-preview{margin:18px 0 8px;padding:11px;border:1px solid var(--app-line);border-radius:9px;background:var(--surface-alt)}
+.builder-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;font-size:13px}.builder-preview-heading small{color:var(--app-muted);font-size:11px}
+.builder-preview-screen{aspect-ratio:16/9;border-radius:6px;background:linear-gradient(155deg,#193647,#0c1724 75%);color:#edf6ff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:15px;font-weight:650;overflow-wrap:anywhere}
+.builder-preview-screen small{font-size:11px;color:#a9c8dc;margin-top:8px}
+.builder-thumbnails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.builder-thumb{min-width:0;border:1px solid var(--app-line);border-radius:5px;overflow:hidden;background:var(--surface)}
+.builder-thumb-screen{aspect-ratio:16/9;display:grid;place-items:center;background:#162637;color:#eee;font-size:10px;text-align:center;padding:4px}
+.builder-thumb small{display:block;padding:3px 4px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:3px solid #90a7c6;color:var(--app-text)}
+.builder-thumb:nth-child(2n) small{border-color:#9d78cf}
+.builder-mobile-jump,.builder-find-mobile{display:none}
+#builder-content-panel,.builder-workspace-bar{scroll-margin-top:180px}
+@media(max-width:940px){.builder-mobile-jump,.builder-find-mobile{display:block}.builder-mobile-jump button{width:100%;text-align:center}.builder-mobile-jump{margin:8px 0}}
+@media(max-width:420px){
+ .builder-workspace-bar+.builder-layout{padding:4px}
+ .builder-workspace-bar+.builder-layout .builder-panel{padding:8px}
+ .builder-item{display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 7px}
+ .builder-grip{grid-row:span 2;align-self:stretch}
+ .builder-buttons{grid-column:2;justify-content:flex-end}
+ .builder-buttons button{min-width:40px;min-height:36px}
+ .builder-item-copy{min-height:40px}
+}
+.builder-thumb{padding:0;text-align:left;color:var(--app-text)}
+.builder-thumb[aria-pressed="true"]{outline:2px solid var(--app-accent);outline-offset:1px}

@@ -116,3 +116,11 @@
 - Added SLD-115: UCity volunteer's confidence-lyrics Stage Layout fix with two original UCity photos; reference procedure rather than an independently confirmed output test.
 - Confidence-screen context search, related SLD-110 output diagnosis, official Stage Screen documentation, and rehearsal checklist.
 - 95 troubleshooting guides and 72 resources.
+
+## v1.15 — December 23, 2026
+
+- All 95 help guides put the safety note and action steps first. Detailed causes, symptoms and manuals remain available in expandable sections.
+- Added plain-language summaries and quick steps to 26 high-use troubleshooting guides, while preserving their complete original procedures.
+- Added direct symptom shortcuts on Home for sound and display destinations.
+- Redesigned the Sunday practice workspace with a service playlist, library search, illustrative presentation preview and sample slide thumbnails.
+- Touch hold-and-drag and mouse/trackpad playlist reordering with drop indicators and scrolling; move arrows remain available. No connection to live equipment.

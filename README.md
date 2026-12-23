@@ -198,3 +198,9 @@ The permanent live URL stays the same. The current release number appears beneat
 - New **SLD-115** UCity volunteer-documented procedure with both supplied photos: right-click background or intro slide → Add Action → Stage → Stage Layouts → Confidence → Lyrics. Edit the existing Stage action when present. Stage Layout selection is separate from Slide Destination, Audience Look and physical output mirroring.
 - SLD-110 distinguishes actual Stage output/connection/desktop problems from a working confidence screen with the wrong layout. Search routes confidence-screen symptoms to the appropriate guide and links between them.
 - Added a confidence-screen rehearsal check and one-tap confidence lyrics search. Linked Renewed Vision's official Stage Screen guide. 95 help guides, 72 references, 11 labs.
+
+## v1.15 — Plain-language help and touch-friendly practice
+
+Help guides put the safety note and practical steps first. 26 of the priority guides have a shorter plain-language version; open **Full step-by-step instructions** for the preserved detailed procedure. All 95 guides retain their original technical details, photos and links. The Home page includes direct symptom choices for common sound and screen destinations.
+
+In **Build Sunday**, the original training workspace now includes a service playlist, library search and example slide preview (not live songs or a reproduction of the ProPresenter interface). Use the grip to reorder items: click and drag on a computer, or hold the grip then slide it to another row on touchscreens. The up/down arrows remain an accessible alternative. Select a sample slide thumbnail to change the preview. All practice is local, independent of live systems.

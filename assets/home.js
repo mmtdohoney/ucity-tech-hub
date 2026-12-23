@@ -88,13 +88,13 @@
     const intro = document.createElement('div');
     intro.className = 'home-search-result-heading';
     const response = searchResponse(q);
-    intro.textContent = response.clarify ? 'Where is the audio missing? Choose a signal path.' : response.scope ? response.scope + ' · matching guides' : 'Best matches';
+    intro.textContent = response.clarify ? 'Where can’t you hear the sound?' : response.scope ? response.scope + ' · matching guides' : 'Best matches';
     results.append(intro);
     const matches = response.results.slice(0, 5).map(x => x.item);
     if (!matches.length) {
       const fallback = document.createElement('p');
       fallback.className = 'home-search-empty';
-      fallback.textContent = 'No quick matches yet. Press Find help to search all topics.';
+      fallback.textContent = 'No quick matches. Press Search to try all guides.';
       results.append(fallback);
       return;
     }
@@ -108,7 +108,7 @@
       category.textContent = item.category || 'Guide';
       const title = document.createElement('span');
       title.className = 'home-suggestion-title';
-      title.textContent = item.title || 'Help article';
+      title.textContent = window.UCITY_PLAIN_GUIDES?.[item.id]?.title || item.title || 'Help article';
       const arrow = document.createElement('span');
       arrow.className = 'home-suggestion-arrow';
       arrow.textContent = '↗';
@@ -200,7 +200,7 @@
         btn.type = 'button';
         if (home) btn.className = 'home-chip';
         btn.dataset.popularGuide = item.id;
-        btn.textContent = item.title;
+        btn.textContent = window.UCITY_PLAIN_GUIDES?.[item.id]?.title || item.title;
         btn.title = 'Frequently opened on this device';
         btn.addEventListener('click', () => openSuggested(item));
         root.append(btn);
