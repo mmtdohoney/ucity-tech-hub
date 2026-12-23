@@ -156,3 +156,9 @@
 - Upgraded the dLive livestream exercise with the supplied close-up's silver fader cap and hardware-style Mute, Sel, Mix and PAFL keys.
 - Added independent direct mute and Vocal DCA mute, channel-level group mute LEDs, input Mix send mode, channel selection and visual headphone solo.
 - Added concise explanations, larger touch targets, live output feedback and a full close-up reference. The training routing and levels remain examples, not a live console connection.
+
+## v1.21 — December 23, 2026
+
+- Added 15 general troubleshooting guides (110 total) and five official external references (77 total). New topics include dLive group mute and mix selection, gain, channel layers, one-sided sound, Stage Only, confidence timers/next lyrics, Bible passages, ATEM recording and multiview, Mac displays, and Hog Grand Master/programming.
+- Organized all guides into 16 task collections under four departments; added compact, fully tappable result rows, a Saved guides shortcut, expandable filters and concise related links.
+- Kept search, navigation, safe steps, troubleshooting details, bookmarks, local notes and practice tools available. Added specific search intent for stage timers and next lyrics to avoid incorrectly presenting the mirroring repair.

@@ -230,3 +230,7 @@ Photo sources: existing UCity equipment photos (`assets/images/dlive.jpg`, `asse
 ## v1.20 — dLive channel-strip practice
 
 The livestream audio lab uses the supplied fader close-up for its movable silver cap and button-face texture. Tap Mute, Sel, Mix or PAFL to change the simulated channel state. The Vocal DCA master Mute is separate from a channel's direct Mute and illuminates the small Muted indicator on both assigned channels. Main LR and Stream Aux master Mix keys switch the fader roles; input Mix adds the selected channel's Aux send. PAFL is visual headphone monitoring only. The exercise uses illustrative routing and values, not confirmed UCity bus assignments.
+
+## v1.21 — Task-based help library
+
+The homepage remains search-first, with high-use shortcuts and four departments. Department collections cover every guide and can be opened from related articles; filter/search state is preserved in browser history. Guide rows are fully tappable, the first three related guides stay visible, and videos/manuals/notes are expandable. 15 new articles are general references, not confirmed local incident fixes. All source links are manufacturer or official documentation.

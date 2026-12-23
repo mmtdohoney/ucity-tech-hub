@@ -54,6 +54,7 @@
   function categoryLibrary(category) {
     navigate('library');
     const field = $('#search');
+    input.value = '';
     if (field) { field.value = ''; field.dispatchEvent(new Event('input', {bubbles: true})); }
     const status = $('#status-filter');
     if (status) status.value = 'all';
@@ -156,6 +157,10 @@
   document.querySelectorAll('[data-home-page]').forEach(button => {
     button.addEventListener('click', () => navigate(button.dataset.homePage));
   });
+  document.querySelectorAll('[data-home-saved]').forEach(button => button.addEventListener('click', () => {
+    prepareLibrary('');input.value='';
+    const status=$('#status-filter');if(status){status.value='saved';status.dispatchEvent(new Event('change',{bubbles:true}));}
+  }));
   document.querySelectorAll('[data-home-article]').forEach(button => {
     button.addEventListener('click', () => openGuide(button.dataset.homeArticle));
   });

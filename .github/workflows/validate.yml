@@ -41,6 +41,8 @@ jobs:
         run: node tests/photo_controls_check.js
       - name: Test dLive channel-strip controls and mix isolation
         run: node tests/dlive_strip_check.js
+      - name: Verify task collections and new troubleshooting search
+        run: node tests/guide_paths_check.js
       - name: Look for accidentally committed credential patterns
         run: python tests/public_content_check.py
 

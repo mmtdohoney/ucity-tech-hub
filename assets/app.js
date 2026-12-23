@@ -1,13 +1,14 @@
 
-(()=>{'use strict';const data=window.UCITY_CASES||[];const $=x=>document.querySelector(x),storage=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};let currentCategory='All',visibleCount=12;const pages=['home','library','training','builder','equipment','resources','checklist','report','guide'];const statuses={confirmed:'Confirmed',workaround:'Workaround',open:'Open',reference:'Reference'};const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const saved=()=>storage('ucity:saved')||[];const notes=()=>storage('ucity:notes')||{};const imageLabels={disconnected:'Disconnected display assignment',desktop:'Mac desktop on ATEM input 4',preview:'Internal Lower Thirds preview',flow:'Signal-flow diagram',audio:'dLive compressor settings',hog:'HedgeHog 4 lighting controls',atem:'ATEM video switching','me1-keys':'UCity Keys station: Allen & Heath ME-1 personal monitor mixer','confidence-add-action':'1. UCity ProPresenter: right-click the intro/background slide, then Add Action → Stage (or Edit Action: Stage if already present).','confidence-lyrics-layout':'2. In Stage Layouts set the Confidence dropdown to Lyrics; Projector and No Change are other options.'};const imageFile=i=>'assets/images/'+i+(['me1-keys','confidence-add-action','confidence-lyrics-layout'].includes(i)?'.webp':'.jpg');let openId=null,currentPage='home';
+(()=>{'use strict';const data=window.UCITY_CASES||[];const $=x=>document.querySelector(x),storage=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};let currentCategory='All',currentPath='',visibleCount=12;const paths=window.UCITY_GUIDE_PATHS||[];const pages=['home','library','training','builder','equipment','resources','checklist','report','guide'];const statuses={confirmed:'Confirmed',workaround:'Workaround',open:'Open',reference:'Reference'};const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const saved=()=>storage('ucity:saved')||[];const notes=()=>storage('ucity:notes')||{};const imageLabels={disconnected:'Disconnected display assignment',desktop:'Mac desktop on ATEM input 4',preview:'Internal Lower Thirds preview',flow:'Signal-flow diagram',audio:'dLive compressor settings',hog:'HedgeHog 4 lighting controls',atem:'ATEM video switching','me1-keys':'UCity Keys station: Allen & Heath ME-1 personal monitor mixer','confidence-add-action':'1. UCity ProPresenter: right-click the intro/background slide, then Add Action → Stage (or Edit Action: Stage if already present).','confidence-lyrics-layout':'2. In Stage Layouts set the Confidence dropdown to Lyrics; Projector and No Change are other options.'};const imageFile=i=>'assets/images/'+i+(['me1-keys','confidence-add-action','confidence-lyrics-layout'].includes(i)?'.webp':'.jpg');let openId=null,currentPage='home';
 function notify(msg){const n=$('#toast');n.textContent=msg;n.classList.remove('hidden');setTimeout(()=>n.classList.add('hidden'),2300)}
 // Routes are ordinary pages, not modal overlays. Store only navigation state
 // (never personal notes) so Back/Forward return to the correct guide or results.
-function browseState(){return {query:$('#search').value,status:$('#status-filter').value,category:currentCategory,count:visibleCount}}
+function browseState(){return {query:$('#search').value,status:$('#status-filter').value,category:currentCategory,path:currentPath,count:visibleCount}}
 function restoreBrowse(state){
  if(!state)return;
  $('#search').value=state.query||'';$('#home-search').value=$('#search').value;$('#status-filter').value=state.status||'all';
  currentCategory=cats.includes(state.category)?state.category:'All';
+ currentPath=paths.some(p=>p.id===state.path&&p.category===currentCategory)?state.path:'';
  visibleCount=Math.max(12,Number(state.count)||12);
  document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===currentCategory));
  renderCases();
@@ -22,6 +23,7 @@ function showPage(page,{mode='push',id=null}={}){
  if(mode==='push')rememberBrowse();
  pages.forEach(p=>$('#'+p+'-page').classList.toggle('hidden',p!==page));
  const previousPage=currentPage;
+ if(page==='home'&&mode==='push')$('#home-search').value='';
  currentPage=page;openId=page==='guide'?id:null;
  const navPage=page==='guide'?'library':page;
  document.querySelectorAll('[data-page]').forEach(b=>{
@@ -41,7 +43,7 @@ function showPage(page,{mode='push',id=null}={}){
 }
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 $('#copy-report-top').addEventListener('click',()=>showPage('report'));
-const cats=['All','Video','Audio','Lighting','ProPresenter'];$('#filters').innerHTML=cats.map(c=>'<button data-cat="'+c+'" class="'+(c==='All'?'on':'')+'">'+c+'</button>').join('');$('#filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;currentCategory=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));resetBrowse()});$('#search').addEventListener('input',resetBrowse);$('#status-filter').addEventListener('change',resetBrowse);
+const cats=['All','Video','Audio','Lighting','ProPresenter'];$('#filters').innerHTML=cats.map(c=>'<button data-cat="'+c+'" class="'+(c==='All'?'on':'')+'">'+c+'</button>').join('');$('#filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;currentCategory=b.dataset.cat;currentPath='';document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));resetBrowse()});$('#search').addEventListener('input',()=>{currentPath='';resetBrowse()});$('#status-filter').addEventListener('change',resetBrowse);
 const quick=$('#quick-searches');
 if (quick) quick.addEventListener('click',e=>{
  const b=e.target.closest('button[data-query]');if(!b)return;
@@ -58,21 +60,34 @@ function highlightText(text,q){
 function resetBrowse(){visibleCount=12;renderCases()}
 $('#browse-more').addEventListener('click',()=>{visibleCount+=12;renderCases()});
 const plainGuide=x=>window.UCITY_PLAIN_GUIDES?.[x.id]||x;
+function selectPath(id){
+ const path=paths.find(p=>p.id===id);if(!path)return;
+ if(currentPage!=='library')showPage('library');
+ currentCategory=path.category;currentPath=id;$('#search').value='';$('#home-search').value='';$('#status-filter').value='all';
+ document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===currentCategory));
+ resetBrowse();rememberBrowse();
+}
+$('#library-paths')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(!b)return;if(b.dataset.path===currentPath){currentPath='';resetBrowse();rememberBrowse()}else selectPath(b.dataset.path)});
+$('#library-reset')?.addEventListener('click',()=>{$('#search').value='';$('#home-search').value='';$('#status-filter').value='all';currentPath='';currentCategory='All';document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat==='All'));resetBrowse();rememberBrowse()});
 function renderCases(){
  const q=$('#search').value.trim(),stat=$('#status-filter').value;
+ const path=paths.find(p=>p.id===currentPath),pathPanel=$('#library-paths'),reset=$('#library-reset');
+ if(pathPanel){pathPanel.hidden=!!q||stat!=='all'||currentCategory==='All';pathPanel.innerHTML=pathPanel.hidden?'':'<h2>Browse by task</h2><div class="library-path-grid">'+paths.filter(p=>p.category===currentCategory).map(p=>'<button type="button" data-path="'+escape(p.id)+'" aria-pressed="'+(p.id===currentPath)+'">'+escape(p.label)+' <span>'+p.ids.length+'</span></button>').join('')+'</div>'}
+ if(reset)reset.hidden=!q&&stat==='all'&&currentCategory==='All';
  const queryResult=q&&window.UCITY_SMART_SEARCH
   ? window.UCITY_SMART_SEARCH.search(data,q)
   : {results:data.map(item=>({item,score:0})),suggestions:[]};
  const rows=queryResult.results.map(x=>x.item).filter(x=>
-   (currentCategory==='All'||x.category===currentCategory)&&
+   (currentCategory==='All'||x.category===currentCategory)&&(!path||q||stat!=='all'||path.ids.includes(x.id))&&
    (stat==='all'||(stat==='saved'?saved().includes(x.id):x.status===stat)));
+ if(path&&!q&&stat==='all')rows.sort((a,b)=>path.ids.indexOf(a.id)-path.ids.indexOf(b.id));
  const shown=rows.slice(0,visibleCount);
  const more=$('#browse-more');more.hidden=rows.length<=visibleCount;more.textContent='Show more guides ('+Math.min(12,rows.length-visibleCount)+' of '+(rows.length-visibleCount)+' remaining) ↓';
  const correction=queryResult.suggestions.length?queryResult.suggestions.map(s=>
  '<button type="button" data-correct-from="'+escape(s.from)+'" data-correct-to="'+escape(s.to)+'">'+escape(s.from)+' → '+escape(s.to)+'</button>').join(''):'';
- const note=q?(queryResult.clarify?'Where is the audio missing? Choose the guide for the affected signal path.':queryResult.scope?'Context: '+escape(queryResult.scope):!queryResult.autoOpen?'Choose the guide that best matches your symptom.':'Best matching guides')+' · '+rows.length+' result'+(rows.length===1?'':'s')+' for “'+escape(q)+'”':'Browse all UCity cases and general troubleshooting references.';
+ const note=q?(queryResult.clarify?'Where is the audio missing? Choose the guide for the affected signal path.':queryResult.scope?'Context: '+escape(queryResult.scope):!queryResult.autoOpen?'Choose the guide that best matches your symptom.':'Best matching guides')+' · '+rows.length+' result'+(rows.length===1?'':'s')+' for “'+escape(q)+'”':(path&&stat==='all'?escape(path.label)+' · ':stat==='saved'?'Saved guides · ':currentCategory==='All'?'All guides · ':escape(currentCategory)+' · ')+rows.length+' guide'+(rows.length===1?'':'s');
  $('#search-insights').innerHTML='<span>'+note+'</span>'+(correction?'<span>Try spelling: '+correction+'</span>':'');
- $('#case-grid').innerHTML=rows.length?shown.map(x=>'<article class="case"><div class="case-top"><span class="code">'+escape(x.id)+' • '+escape(x.category)+'</span><span class="status '+x.status+'">'+statuses[x.status]+'</span></div><h3>'+highlightText(plainGuide(x).title,q)+'</h3><p>'+highlightText(plainGuide(x).summary,q)+'</p><div class="case-foot"><span>'+escape(x.date)+'</span><button type="button" class="plain-btn" data-open="'+escape(x.id)+'">View fix →</button></div></article>').join('')
+ $('#case-grid').innerHTML=rows.length?shown.map(x=>'<article class="case case-row"><button type="button" class="case-open-row" data-open="'+escape(x.id)+'"><span class="case-row-copy"><span class="case-row-meta">'+escape(x.category)+(x.status==='reference'?'':' · '+statuses[x.status])+'</span><strong>'+highlightText(plainGuide(x).title,q)+'</strong><span class="case-row-summary">'+highlightText(plainGuide(x).summary,q)+'</span></span><span class="case-row-arrow" aria-hidden="true">›</span></button></article>').join('')
  : '<div class="empty">No matches found with these filters. Try describing a symptom such as “TV says check TX”, “no lyrics over camera”, or “OBS wrong Sunday”.'+(correction?'<p>Maybe try a suggested spelling above.</p>':'')+'</div>';
 }
 $('#search-insights').addEventListener('click',e=>{const b=e.target.closest('[data-correct-from]');if(!b)return;const field=$('#search');const rx=new RegExp('\\b'+b.dataset.correctFrom+'\\b','ig');field.value=field.value.replace(rx,b.dataset.correctTo);resetBrowse();const globalField=$('#home-search');if(globalField){globalField.value=field.value;globalField.focus()}});
@@ -88,11 +103,12 @@ function guideTutorials(x){
  return [];
 }
 $('#detail-content').addEventListener('click',e=>{
+ const task=e.target.closest('[data-guide-path]');if(task&&task.dataset.guidePath){e.preventDefault();selectPath(task.dataset.guidePath);return;}
  const link=e.target.closest('[data-related-guide]');
  if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();openCase(link.dataset.relatedGuide);
 });
-window.UCITY_OPEN_CASE=(id)=>openCase(id);function openCase(id,mode='push'){const x=data.find(y=>y.id===id);if(!x)return;if(mode==='push'&&(currentPage!=='guide'||openId!==id)){window.UCITY_POPULAR_GUIDES?.record(id);window.UCITY_REFRESH_SUGGESTIONS?.()}const labMatches={'AUD-006':'me1-vocals','AUD-108':'me1-vocals','AUD-118':'me1-vocals','AUD-119':'me1-vocals','VID-001':'lower-thirds','VID-002':'pastor-camera','VID-003':'lower-thirds','VID-004':'tv-transmitter','LGT-001':'lighting','LGT-002':'lighting','LGT-003':'lighting','SLD-001':'propresenter','AUD-001':'stream-audio','AUD-002':'vocal-dynamics','AUD-003':'headset-crackle','AUD-004':'stream-echo','AUD-005':'vocal-dynamics','SLD-103':'screen-looks','SLD-107':'propresenter','SLD-108':'propresenter','VID-101':'pastor-camera','VID-103':'lower-thirds','VID-105':'stream-echo','VID-112':'youtube-event','AUD-110':'stream-echo','AUD-111':'vocal-dynamics','AUD-112':'vocal-dynamics','LGT-105':'lighting','LGT-107':'lighting','LGT-108':'lighting'};const labId=labMatches[id];const builderMatch=['SLD-201','SLD-202','SLD-203','SLD-204','SLD-205','SLD-208','SLD-211','SLD-212'].includes(id);const sources=(x.sources||[]).filter(y=>/^https:\/\//.test(y.url)).map(y=>'<li><a href="'+escape(y.url)+'" target="_blank" rel="noopener noreferrer">'+escape(y.label)+' ↗</a></li>').join('');const img=(x.images||[]).map(i=>'<figure><a href="'+imageFile(i)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+imageFile(i)+'" alt="'+escape(imageLabels[i]||i)+'"></a><figcaption>'+escape(imageLabels[i]||i)+'</figcaption></figure>').join('');const lines=a=>(a||[]).map(y=>'<li>'+escape(y)+'</li>').join('');const related=(window.UCITY_SMART_SEARCH?.relatedGuides?.(data,id)||[]).map(y=>'<li><a href="#guide/'+encodeURIComponent(y.id)+'" data-related-guide="'+escape(y.id)+'">'+escape(plainGuide(y).title)+'</a></li>').join('');const tutorialLinks=guideTutorials(x).map(y=>'<li><a href="'+escape(y.url)+'" target="_blank" rel="noopener noreferrer">'+escape(y.label)+' ↗</a></li>').join('');const easy=plainGuide(x),quick=easy!==x;
+window.UCITY_OPEN_CASE=(id)=>openCase(id);function openCase(id,mode='push'){const x=data.find(y=>y.id===id);if(!x)return;if(mode==='push'&&(currentPage!=='guide'||openId!==id)){window.UCITY_POPULAR_GUIDES?.record(id);window.UCITY_REFRESH_SUGGESTIONS?.()}const labMatches={'AUD-006':'me1-vocals','AUD-108':'me1-vocals','AUD-118':'me1-vocals','AUD-119':'me1-vocals','VID-001':'lower-thirds','VID-002':'pastor-camera','VID-003':'lower-thirds','VID-004':'tv-transmitter','LGT-001':'lighting','LGT-002':'lighting','LGT-003':'lighting','SLD-001':'propresenter','AUD-001':'stream-audio','AUD-002':'vocal-dynamics','AUD-003':'headset-crackle','AUD-004':'stream-echo','AUD-005':'vocal-dynamics','SLD-103':'screen-looks','SLD-107':'propresenter','SLD-108':'propresenter','VID-101':'pastor-camera','VID-103':'lower-thirds','VID-105':'stream-echo','VID-112':'youtube-event','AUD-110':'stream-echo','AUD-111':'vocal-dynamics','AUD-112':'vocal-dynamics','LGT-105':'lighting','LGT-107':'lighting','LGT-108':'lighting'};const labId=labMatches[id];const builderMatch=['SLD-201','SLD-202','SLD-203','SLD-204','SLD-205','SLD-208','SLD-211','SLD-212'].includes(id);const sources=(x.sources||[]).filter(y=>/^https:\/\//.test(y.url)).map(y=>'<li><a href="'+escape(y.url)+'" target="_blank" rel="noopener noreferrer">'+escape(y.label)+' ↗</a></li>').join('');const img=(x.images||[]).map(i=>'<figure><a href="'+imageFile(i)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+imageFile(i)+'" alt="'+escape(imageLabels[i]||i)+'"></a><figcaption>'+escape(imageLabels[i]||i)+'</figcaption></figure>').join('');const lines=a=>(a||[]).map(y=>'<li>'+escape(y)+'</li>').join('');const adjacent=paths.filter(p=>p.ids.includes(id));const relatedIds=[...(x.related||[]),...(window.UCITY_SMART_SEARCH?.relatedGuides?.(data,id)||[]).map(y=>y.id),...adjacent.flatMap(p=>p.ids)].filter(v=>v!==id);const related=[...new Set(relatedIds)].map(v=>data.find(y=>y.id===v)).filter(Boolean).slice(0,3).map(y=>'<li><a href="#guide/'+encodeURIComponent(y.id)+'" data-related-guide="'+escape(y.id)+'">'+escape(plainGuide(y).title)+'</a></li>').join('');const tutorialLinks=guideTutorials(x).map(y=>'<li><a href="'+escape(y.url)+'" target="_blank" rel="noopener noreferrer">'+escape(y.label)+' ↗</a></li>').join('');const easy=plainGuide(x),quick=easy!==x;
 const disclosure=(title,body)=>'<details class="guide-disclosure"><summary>'+escape(title)+'</summary><div class="guide-disclosure-body">'+body+'</div></details>';
 $('#detail-content').innerHTML='<div class="detail-pad"><div class="detail-h"><span class="code">'+x.id+' • '+x.category+' • '+x.date+'</span></div>'+
  '<h2 id="detail-title" tabindex="-1">'+escape(easy.title)+'</h2><div class="statusline"><span class="status '+x.status+'">'+statuses[x.status]+'</span><button id="save-toggle" class="outline-btn">'+(saved().includes(id)?'★ Saved':'☆ Save')+'</button></div>'+
@@ -101,11 +117,12 @@ $('#detail-content').innerHTML='<div class="detail-pad"><div class="detail-h"><s
  '<h4 class="guide-step-title">'+(quick?'Start here':'What to do')+'</h4><ol class="guide-steps">'+lines(quick?easy.steps:x.steps)+'</ol>'+
  (quick?disclosure('Full step-by-step instructions','<ol class="guide-steps">'+lines(x.steps)+'</ol>'):'')+
  (img?'<h4>Photos from our troubleshooting</h4><div class="photos">'+img+'</div>':'')+
- (related?'<h4>Still having trouble? Try these guides</h4><ul class="case-sources guide-related">'+related+'</ul>':'')+
- (tutorialLinks?'<h4>Watch or learn</h4><ul class="case-sources">'+tutorialLinks+'</ul>':'')+
+ (related?'<h4>Related guides</h4><ul class="case-sources guide-related">'+related+'</ul>':'')+
+ (adjacent.length?'<div class="guide-path-links">'+adjacent.slice(0,2).map(p=>'<button type="button" data-guide-path="'+escape(p.id)+'">More: '+escape(p.label)+' ›</button>').join('')+'</div>':'')+
+ (tutorialLinks?disclosure('Videos & illustrated guides','<ul class="case-sources">'+tutorialLinks+'</ul>'):'')+
  disclosure('What causes this? More technical details',(quick?'<p>'+escape(x.summary)+'</p>':'')+'<div class="pillset">'+x.equipment.map(v=>'<span class="pill">'+escape(v)+'</span>').join('')+'</div><h4>Common signs</h4><ul>'+lines(x.symptoms)+'</ul><h4>What we know</h4><p>'+escape(x.diagnosis)+'</p>')+
  (sources?disclosure('Official manuals and extra help','<ul class="case-sources">'+sources+'</ul>'):'')+
- '<h4>Your notes (this device only)</h4><textarea aria-label="Your notes" class="notes" id="case-notes" placeholder="What worked? What still needs checking?">'+escape(notes()[id]||'')+'</textarea><div class="detail-actions">'+
+ disclosure('Your notes (this device only)','<textarea aria-label="Your notes" class="notes" id="case-notes" placeholder="What worked? What still needs checking?">'+escape(notes()[id]||'')+'</textarea>')+'<div class="detail-actions">'+
  (builderMatch?'<button class="primary-btn" id="practice-builder">Practice Sunday builder ↗</button>':'')+(labId?'<button class="primary-btn" id="practice-this">Try safe simulator ↗</button>':'')+
  '<button class="outline-btn" id="copy-case">Copy full guide</button><button class="outline-btn" id="close-bottom">← Back to help guides</button><button class="outline-btn" id="guide-home-bottom">⌂ Home</button></div></div>';
 if(window.UCITY_GLOSSARY){

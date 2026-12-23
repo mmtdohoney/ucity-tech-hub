@@ -125,6 +125,8 @@
   // congregation projector and the camera/livestream lyrics overlay.
   const confidence=/\b(?:confidence(?: screen| monitor| display)?|stage (?:screen|monitor|display|layout|layouts|action)|musician(?:s)? screen|worship team screen)\b/.test(q);
   if(confidence){
+   if(/\b(?:timer|countdown|clock)\b/.test(q))return choose(['SLD-216','SLD-213','SLD-110'],'Confidence screen timer');
+   if(/\b(?:next (?:lyrics?|slide|line|verse)|current and next)\b/.test(q)&&!/\b(?:mirrors?|mirrored|mirroring|background|projector)\b/.test(q))return choose(['SLD-217','SLD-115','SLD-110'],'Current and next lyrics on stage');
    const hardware=/\b(?:no signal|disconnected|desktop|wallpaper|not detected|not connected|cable|hdmi|mac display|system settings|display settings|display arrangement|resolution)\b/.test(q);
    const layout=/\b(?:background|intro slide|media slide|mirr(?:or|ors|ored|oring)|projector|audience|layout|layouts|stage action|wrong content|wrong lyrics|lyrics|words|next lyric|next slide)\b/.test(q);
    if(hardware||black&&!layout)return choose(['SLD-110','SLD-115','SLD-113'],'Confidence / Stage display output');
@@ -184,7 +186,8 @@
   'SLD-110':['SLD-115','SLD-104','SLD-113','SLD-114']
  };
  function relatedGuides(items,id){
-  const ids=directRelations[id]||relationSets.filter(group=>group.includes(id)).flat().filter(x=>x!==id);
+  const explicit=items.find(item=>item.id===id)?.related;
+  const ids=explicit||directRelations[id]||relationSets.filter(group=>group.includes(id)).flat().filter(x=>x!==id);
   return [...new Set(ids)].map(key=>items.find(item=>item.id===key)).filter(Boolean).slice(0,5);
  }
  function search(items,query){
