@@ -166,3 +166,9 @@
 ## v1.21.1 — December 23, 2026
 
 - Made the All help guides shortcut reset old filters, and paginated the official reference shelf so only 12 resources appear at once.
+
+## v1.22 — December 24, 2026
+
+- Added 20 dLive guides, 8 directly linked official PDFs, 3 curated Audio collections and 13 tap-to-explain terms.
+- Added context-specific console task routes and search regression checks; preserved the existing home navigation and offline training.
+- Marked firmware, show backup, multi-surface and remote integration material as tech lead or advanced reference. No live configuration, credentials or console show files are included.

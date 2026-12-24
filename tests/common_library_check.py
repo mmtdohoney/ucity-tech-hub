@@ -22,7 +22,7 @@ def main():
     assert len(local) == 14, f"Expected 14 local incidents, got {len(local)}"
     assert len(references) >= 54, f"Expected at least 54 references, got {len(references)}"
     cases = local + references + parse_js_array("assets/advanced_cases.js", "window.UCITY_CASES.push(...")
-    assert len(cases) == 110
+    assert len(cases) == 130
     assert next(x for x in cases if x["id"] == "AUD-006")["status"] == "workaround"
     for id in ("AUD-117", "AUD-118", "AUD-119", "AUD-120", "AUD-121", "AUD-122", "AUD-123", "SLD-115"):
         assert any(x["id"] == id for x in references), id
@@ -43,7 +43,7 @@ def main():
         assert c.get("sources"), f"Reference guide {c['id']} missing sources"
         for source in c["sources"]:
             assert source["label"] and source["url"].startswith("https://"), c["id"]
-    assert len(resources) == 77, "Resource list unexpectedly shrank"
+    assert len(resources) == 85, "Resource list unexpectedly shrank"
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     order = ("assets/data.js", "assets/common_cases.js", "assets/resources.js", "assets/common_resources.js", "assets/app.js")
     assert all(x in html for x in order), "Missing expected scripts"

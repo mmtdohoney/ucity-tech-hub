@@ -234,3 +234,7 @@ The livestream audio lab uses the supplied fader close-up for its movable silver
 ## v1.21 — Task-based help library
 
 The homepage remains search-first, with high-use shortcuts and four departments. Department collections cover every guide and can be opened from related articles; filter/search state is preserved in browser history. Guide rows are fully tappable, the first three related guides stay visible, and videos/manuals/notes are expandable. 15 new articles are general references, not confirmed local incident fixes. All source links are manufacturer or official documentation.
+
+## v1.22 — dLive learning library
+
+Twenty concise audio guides from eight official Allen & Heath documents, with direct PDF links and page references. Audio now includes Learn the dLive console, Mixes, sends & routing, and Save settings & tech lead reference. The new guides distinguish booth PAFL from performer monitoring and safe inspection from configuration changes. 130 guides, 85 references and 19 task collections. Actual UCity routing, firmware, optional integrations and local button assignments remain to be verified.

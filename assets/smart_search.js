@@ -190,6 +190,39 @@
   const ids=explicit||directRelations[id]||relationSets.filter(group=>group.includes(id)).flat().filter(x=>x!==id);
   return [...new Set(ids)].map(key=>items.find(item=>item.id===key)).filter(Boolean).slice(0,5);
  }
+
+ // Explicit console tasks should not be mistaken for a missing room/monitor mix.
+ // Only match narrow, recognizable tasks; broad missing-audio queries still
+ // use the existing affected-destination logic.
+ function consoleLookup(items,query,base){
+  if(!items.some(x=>x.id==='AUD-129'))return null;
+  const q=normalized(query);
+  const audio=/\b(?:dlive|s5000|mixrack|console|soundboard|sound board|audio|foh|gigaace)\b/.test(q);
+  const choose=(ids,scope)=>({...base,results:ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).map((item,i)=>({item,score:100-i*10,coverage:1,why:scope})),scope,autoOpen:true});
+  const rules=[
+   [/\b(?:pafl|pfl|afl|booth headphones?|engineer headphones?|operator headphones?)\b.*\b(?:listen|hear|sound|check|headphones?|clear|monitor|solo)\b|\b(?:listen|hear|check|solo)\b.*\b(?:pafl|pfl|afl|booth headphones?|engineer headphones?|operator headphones?)\b/,['AUD-131','AUD-130','AUD-101'],'Booth headphone listening'],
+   [/\b(?:mute sel mix|sel mix pafl|pafl buttons?|channel strip buttons?|mute mix pafl)\b/,['AUD-130','AUD-131','AUD-124'],'dLive channel controls'],
+   [/\b(?:gigaace|mixrack)\b.*\b(?:link|error|offline|not responding|connection|failed|disconnected|lost|sync)\b|\b(?:connection failed|link error)\b.*\b(?:dlive|mixrack|s5000)\b/,['AUD-143','AUD-129','AUD-123'],'Surface / MixRack connection'],
+   [/\b(?:rf info|shure integration|shure battery on (?:the )?dlive|wireless status on (?:the )?dlive)\b/,['AUD-144','AUD-115','AUD-116'],'Wireless receiver status'],
+   [/\b(?:dlive|s5000|mixrack)\b.*\b(?:firmware|upgrade|downgrade)\b|\b(?:firmware|upgrade|downgrade)\b.*\b(?:dlive|s5000|mixrack)\b/,['AUD-142','AUD-141','AUD-139'],'Firmware preparation'],
+   [/\b(?:show backup|backup (?:a |the |my )?(?:user )?show|export (?:a |the |my )?show|save user show|usb backup)\b/,['AUD-141','AUD-139','AUD-142'],'dLive show backup'],
+   [/\b(?:scene vs show|show vs scene|scene show library|scene versus show)\b/,['AUD-139','AUD-140','AUD-141'],'Scene / show / library'],
+   [/\b(?:dlive|s5000|mixrack|console)\b.*\b(?:scene recall|auto store|scene safe|recall filter|undo recall)\b|\b(?:scene recall|auto store|scene safe|recall filter|undo recall)\b.*\b(?:dlive|s5000|mixrack|console)\b/,['AUD-140','AUD-139','AUD-141'],'Scene recall recovery'],
+   [/\b(?:pre fader|post fader|pre post)\b.*\b(?:send|monitor|stream|mix|fader)\b|\b(?:monitor|stream|mix|send)\b.*\b(?:pre fader|post fader|pre post)\b|\b(?:monitor|stream)\b.*\b(?:follows|changes when)\b.*\b(?:house|main|foh)\b/,['AUD-134','AUD-127','AUD-125'],'Send follows house fader'],
+   [/\b(?:strip rotary|rotary mode|knob above the fader|knob changing wrong)\b/,['AUD-133','AUD-130','AUD-125'],'Strip rotary controls'],
+   [/\b(?:softkeys?|soft keys?)\b/,['AUD-138','AUD-130','AUD-129'],'Assignable console keys'],
+   [/\b(?:layer peak|red peak light on (?:a |the )?layer|peak warning on (?:a |the )?layer)\b/,['AUD-136','AUD-102','AUD-126'],'Hidden-layer peak warning'],
+   [/\b(?:multi surface|two dlive consoles|shared mixrack|surface roles|gain tracking)\b/,['AUD-145','AUD-127','AUD-143'],'Shared mix engine'],
+   [/\b(?:midi over tcp|dlive midi|midi tcp)\b/,['AUD-146','AUD-145','AUD-143'],'Authorized remote control'],
+  ];
+  for(const [pattern,ids,scope] of rules)if(pattern.test(q))return choose(ids,scope);
+  if(audio&&/\b(?:home button|return to normal|back to normal|lost on (?:the )?board)\b/.test(q))return choose(['AUD-132','AUD-125','AUD-126'],'Return to normal console view');
+  if(audio&&/\b(?:dimensions|weight|measurements|how big|how heavy)\b/.test(q))return choose(['AUD-147','AUD-129','AUD-143'],'Physical equipment reference');
+  if(audio&&/\b(?:usb port|usb ports|usb recording|usb playback)\b/.test(q))return choose(['AUD-148','AUD-141','AUD-129'],'Console USB functions');
+  if(audio&&/\b(?:copy|paste|reset)\b/.test(q)&&/\b(?:channel|eq|settings|processing)\b/.test(q))return choose(['AUD-137','AUD-139','AUD-140'],'Copy or reset scope');
+  if(audio&&/\b(?:beginner|learn|getting started|new to|overview|what is the)\b/.test(q)&&!missingPattern.test(q))return choose(['AUD-129','AUD-130','AUD-131'],'Learn the dLive');
+  return null;
+ }
  function search(items,query){
   const base=lexicalSearch(items,query);
   const phrase=normalized(query);
@@ -199,6 +232,8 @@
   // Only the case library uses audio-path routing; equipment/resource searches
   // retain lexical matching and never substitute a troubleshooting article.
   if(items.some(x=>x.id==='AUD-121')){
+   const consoleTask=consoleLookup(items,query,base);
+   if(consoleTask)return consoleTask;
    const intent=detectIntent(query);
    if(intent)return contextLookup(items,query,base,intent);
    const visual=visualLookup(items,query,base);

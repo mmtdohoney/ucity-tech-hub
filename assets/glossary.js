@@ -5,6 +5,19 @@
 'use strict';
 const terms=[
  // [spellings separated by |, meaning, where to look, category (optional)]
+ ["MixRack","The central audio engine that mixes and processes signals. The large soundboard controls it.","Look for the dLive MixRack in the equipment rack; its exact UCity location is not yet documented.","Audio"],
+ ["gigaACE","The dedicated dLive link that carries digital audio and control between the Surface and MixRack.","Look for the labeled gigaACE ports and link indicators. Do not unplug a live link.","Audio"],
+ ["control surface|Surface","The physical console used to control the mixing engine.","Our S5000 is the control surface; it is not the same as the MixRack.","Audio"],
+ ["strip rotary|rotary mode","The knob above a fader, whose job changes depending on the selected mode.","Look for the strip rotary mode keys and channel display.","Audio"],
+ ["SoftKeys|SoftKey|Soft Keys|Soft Key","User-assigned console buttons; their purpose depends on the installed setup.","Inspect Surface / Control / SoftKeys with the lead; avoid pressing unknown keys.","Audio"],
+ ["User Show|Show file|Show Manager","A saved set of broad console settings, including scenes, layouts and libraries.","Look in Show Manager; do not recall one without the lead’s approval.","Audio"],
+ ["scene recall|scene safes|scene safe|recall filter|recall filters","Scene recall loads saved settings; safes and filters protect selected settings from recall.","Look in the dLive Scenes menu. Verify what a recall would change.","Audio"],
+ ["Auto Store","A feature that can automatically save the current scene when another scene is recalled.","Inspect the Auto Store indicator near the scene navigation controls.","Audio"],
+ ["RF Info","An optional display of wireless receiver status, including battery, RF and receiver audio.","Select the wireless channel and inspect its Preamp page if integration is enabled.","Audio"],
+ ["gain tracking","A feature for managing shared preamp gain changes across surfaces.","Ask the lead to explain the installed multi-surface configuration, if any.","Audio"],
+ ["Surface Roles|Surface Role","Settings that help separate control responsibilities when surfaces share a MixRack.","Technician setup only; see the Multi-Surface manual.","Audio"],
+ ["firmware","The internal software that runs equipment hardware.","Check installed version and official instructions; updates are maintenance tasks.","Audio"],
+ ["MIDI over TCP|TCP MIDI","An optional way for approved external controllers to send mixing commands over a network.","Technician reference only; the training site never connects to the console.","Audio"],
  ['FOH|front of house','Front of house: the sound for people sitting in the room, or the sound booth that controls it.','On the dLive, look for the Main/LR house mix. The booth is at the rear of the sanctuary.'],
  ['Main/LR|Main LR|Main L/R|Main mix|LR mix','The main left and right audio mix feeding the house sound system. It is different from a musician’s monitor or stream mix.','Look for the main mix and its output meters on the dLive. Verify the actual routing.'],
  ['IEMs|IEM|in-ear monitors|in-ear monitor|in-ears','In-ear monitors: earphones musicians use to hear their own mix on stage.','Find the musician’s earphones and personal monitor mixer, such as the ME-1.'],
